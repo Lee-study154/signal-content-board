@@ -1,0 +1,84 @@
+/* One material system for the navigation, page panels and transient layers. */
+html[data-material="glass"] {
+  --glass-canvas:var(--paper);
+  --glass-shell:var(--surface);
+  --glass-panel:var(--surface);
+  --glass-feature:var(--selected);
+  --glass-layer:var(--surface);
+  --glass-shine:transparent;
+  --glass-edge:var(--line);
+  --glass-shadow:var(--shadow);
+  --glass-scrim:color-mix(in srgb,var(--paper) 64%,#0005);
+  --glass-light:transparent;
+  --glass-tint:transparent;
+  --glass-haze:transparent;
+}
+/* A positive feature test also gives older engines an opaque fallback. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  @media not (prefers-reduced-transparency:reduce) {
+    html[data-material="glass"] {
+      .app {
+        background-color:var(--glass-canvas);
+        background-image: radial-gradient(ellipse 57vw 30vh at 32% 0%, var(--glass-light), transparent 83%),
+                          radial-gradient(ellipse 28vw 55vh at 96% 23%, var(--glass-tint), transparent 88%),
+                          radial-gradient(ellipse 27vw 65vh at 1% 87%, var(--glass-haze), transparent 89%);
+        background-attachment:fixed;
+      }
+      .sidebar, .topbar {
+        background:linear-gradient(118deg, var(--glass-shine), transparent 38%), var(--glass-shell);
+        -webkit-backdrop-filter:blur(21px) saturate(145%);
+        backdrop-filter:blur(21px) saturate(145%);
+        border-color:transparent;
+      }
+      .sidebar { box-shadow:none; }
+      .topbar { box-shadow:0 2px 10px color-mix(in srgb,var(--glass-shadow) 35%,transparent); }
+      .topbar :is(.search,.theme-control) { background:var(--glass-panel); border-color:var(--glass-edge); }
+      .sidebar .nav.active {
+        background:color-mix(in srgb,var(--mint) 26%,var(--glass-shell));
+        border-color:var(--glass-edge);
+        box-shadow:0 2px 6px var(--glass-shadow) !important;
+      }
+      #board-page :is(.home-brief.card,.home-calendar.card,.github-trending.card,.home-shortlist.card),
+      #saved-page .saved-list, #trends-page :is(.weekly-content,.weekly-topics), #calendar-page :is(.month-panel,.agenda-tasks) {
+        --panel-fill:var(--glass-panel);
+        background:linear-gradient(155deg, var(--glass-shine), transparent 36%), var(--panel-fill);
+        border-color:var(--glass-edge);
+        -webkit-backdrop-filter:blur(12px) saturate(120%);
+        backdrop-filter:blur(12px) saturate(120%);
+        box-shadow:0 var(--home-shadow-y,3px) 12px var(--glass-shadow);
+      }
+      #board-page .home-brief.card { --panel-fill:var(--glass-feature); }
+      dialog:not(.post-morphing), .library-facet-menu, .post-hover-preview {
+        background:linear-gradient(140deg,var(--glass-shine),transparent 34%),var(--glass-layer);
+        color:var(--ink); border-color:var(--glass-edge);
+        box-shadow:0 12px 45px var(--glass-shadow);
+        -webkit-backdrop-filter:blur(16px) saturate(125%);
+        backdrop-filter:blur(16px) saturate(125%);
+      }
+      dialog::backdrop {
+        background:var(--glass-scrim);
+        -webkit-backdrop-filter:blur(5px);
+        backdrop-filter:blur(5px);
+      }
+      @media(max-width:700px) {
+        .sidebar { box-shadow:none; }
+        #accounts-footer { background:var(--glass-layer); box-shadow:0 8px 22px var(--glass-shadow); }
+      }
+    }
+  }
+}
+@media (prefers-reduced-transparency:reduce) {
+  html[data-material="glass"] dialog::backdrop { -webkit-backdrop-filter:none; backdrop-filter:none; }
+}
+
+/* Small metadata stays legible against the daylight material's colored backdrop. */
+html[data-theme="light"][data-material="glass"] {
+  .search kbd, .repo-title > span, .repo-row p, .repo-meta small, .rank-order, .ranking-heading > span,
+  .demo-label, .ranking-note, .home-weekdays, .home-aside-heading > button, .feed-meta, .feed-date,
+  .tag, .home-creators-note, .home-creators-heading > span, .home-creator p, .home-creator-profile small,
+  .home-follow, .home-creator-initials, .weekly-snapshot, .weekly-snapshot > span, .weekly-topic > span, .weekly-activity > header > span,
+  .weekly-resources h3 > span, .weekly-resource-meta, .weekly-resource p, #board-page .filters button:not(.selected),
+  #calendar-page .calendar-day.outside { color:var(--muted); }
+  .weekly-topic[aria-pressed=true] > span { color:var(--muted); }
+  .sidebar .nav.active { color:var(--ink); }
+}

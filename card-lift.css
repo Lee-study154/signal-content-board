@@ -1,0 +1,49 @@
+/* Allan #081. Each lift responds to its own hit area. */
+#board-page :is(.home-calendar.card, .github-trending.card, .home-shortlist.card) {
+  transform: translateY(var(--home-lift-y, 0px));
+  box-shadow: 0 var(--home-shadow-y, 3px) 0 var(--ink);
+  transition: transform 300ms cubic-bezier(.2,.7,.2,1), box-shadow 300ms cubic-bezier(.2,.7,.2,1);
+}
+
+#board-page :is(.home-calendar, .github-trending, .home-shortlist) { position: relative; }
+
+@media (hover: hover) and (pointer: fine) {
+  #board-page :is(.home-calendar:hover, .github-trending:hover, .home-shortlist:hover) {
+    --home-lift-y: -8px;
+    --home-shadow-y: 11px;
+  }
+  /* Keep the original bottom edge clickable while the panel is raised. */
+  #board-page :is(.home-calendar:hover, .github-trending:hover, .home-shortlist:hover)::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 8px;
+  }
+}
+
+#board-page :is(.home-calendar:has(:focus-visible), .github-trending:has(:focus-visible), .home-shortlist:has(:focus-visible)) {
+  --home-lift-y: -8px;
+  --home-shadow-y: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #board-page :is(.home-calendar.card, .github-trending.card, .home-shortlist.card) {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #board-page .home-brief { position:relative; isolation:isolate; transition:transform 330ms ease-out,box-shadow 260ms ease-out; }
+  #board-page .home-brief.tilting {
+    transform:perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition:transform 100ms ease-out,box-shadow 260ms ease-out;
+    box-shadow:0 7px 0 #193225,0 12px 18px #19322525;
+  }
+  .home-brief::after {
+    content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+    background:radial-gradient(ellipse at var(--glare-x,50%) var(--glare-y,50%),#ffffffe0,transparent 62%);
+    opacity:0; transition:opacity 250ms ease-out;
+  }
+  .home-brief.tilting::after { opacity:.45; }
+}

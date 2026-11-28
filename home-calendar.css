@@ -1,0 +1,75 @@
+.home-lead { display:grid; grid-template-columns:minmax(0,1fr) minmax(290px,.88fr); gap:16px; align-items:stretch; }
+.home-lead .home-brief { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; min-height:0; padding:20px 22px; }
+.home-brief .brief-top { display:flex; justify-content:space-between; width:100%; gap:10px; font-size:11px; font-weight:650; color:var(--muted); }
+.home-lead .home-brief h2 { font-size:clamp(20px,2vw,28px); line-height:1.22; letter-spacing:-.035em; margin:12px 0 6px; }
+.home-lead .home-brief h2 br { display:initial; }
+.home-brief p { color:var(--muted); font-size:12px; line-height:1.65; margin:0; max-width:44em; }
+.home-brief .brief-link { margin-top:14px; padding:7px 11px; }
+.home-lead .home-brief .brief-source img { max-height:126px; object-fit:contain; }
+.home-calendar { display:flex; flex-direction:column; gap:12px; min-width:0; padding:17px 16px 12px; background:var(--surface); }
+.home-calendar > header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.home-calendar h2 { margin:0; color:var(--ink); font-size:15px; line-height:1.3; letter-spacing:-.03em; }
+.mini-month-nav { display:flex; align-items:center; gap:2px; }
+.home-calendar .mini-month-nav button { height:25px; min-width:22px; padding:0 3px; background:transparent; border:0; border-radius:4px; font:500 19px/1 var(--sans,sans-serif); color:var(--ink); }
+.home-calendar .mini-month-nav [data-home-today] { padding:0 4px; margin-right:2px; font-size:11px; }
+.home-planner-body { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr); gap:13px; flex:1; }
+#home-month-view { min-width:0; }
+.home-weekdays,.home-month-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; }
+.home-weekdays { font-size:11px; line-height:20px; color:var(--muted); font-weight:500; margin:0 0 3px; }
+.home-month-days button { position:relative; justify-self:center; width:100%; max-width:27px; height:25px; line-height:1; color:var(--ink); border:0; border-radius:5px; font-size:11px; font-variant-numeric:tabular-nums; background:transparent; padding:0; }
+.home-calendar button { cursor:pointer; }
+.home-calendar button:hover { background:var(--raised); }
+.home-month-days button[aria-current="date"] { background:var(--mint); color:var(--on-accent); font-weight:700; }
+.home-month-days button.has-task::after { position:absolute; bottom:2px; left:calc(50% - 1.5px); content:""; width:3px; height:3px; border-radius:50%; background:currentColor; }
+.home-calendar button:focus-visible { outline:2px solid var(--palette-accent); outline-offset:2px; }
+.home-deadlines { border-left:1px solid var(--line); padding-left:12px; min-width:0; }
+.home-deadlines-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:23px; }
+.home-deadlines h3 { margin:0; color:var(--ink); font-size:12px; line-height:1.4; font-weight:650; }
+.home-deadlines-heading button { width:23px; height:23px; padding:0; border:0; background:transparent; border-radius:4px; color:var(--muted); font-size:15px; }
+.home-deadline { display:grid; grid-template-columns:1fr; width:100%; padding:11px 0; gap:3px; border:0; border-top:1px solid var(--line); background:transparent; text-align:left; color:var(--ink); }
+.home-deadline:first-child { border-top:0; }
+.home-deadline strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; font-size:12px; font-weight:600; line-height:1.45; }
+.home-deadline time { color:var(--muted); font-size:11px; line-height:1.45; }
+.home-deadline time[data-urgency=late] { color:var(--danger,#a53636); font-weight:650; }
+.home-deadline time[data-urgency=soon] { color:var(--palette-accent); font-weight:650; }
+.home-deadline > span { color:var(--muted); font-size:11px; line-height:1.3; font-variant-numeric:tabular-nums; }
+.home-deadline-empty { margin:11px 0; color:var(--muted); font-size:12px; line-height:1.6; }
+.home-calendar > footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:7px 12px; margin:0; padding:9px 0 0; border-top:1px solid var(--line); }
+.home-calendar > footer button { min-height:26px; padding:2px 0; background:transparent; border:0; border-radius:3px; color:var(--ink); font:500 11px/1.4 var(--sans,sans-serif); }
+.home-month-disclosure { display:none; }
+@media(max-width:1150px) and (min-width:731px) {
+  .home-lead { grid-template-columns:minmax(0,1fr) minmax(290px,.9fr); gap:14px; }
+  .home-lead .home-brief { padding:17px 18px; }
+  .home-lead .home-brief .brief-preview-body { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .home-lead .home-brief .brief-source { display:none; }
+  .home-lead .home-brief h2 { font-size:23px; }
+  .home-calendar { padding:14px 13px 10px; gap:10px; }
+  .home-planner-body { gap:9px; }
+  .home-deadlines { padding-left:9px; }
+}
+@media(max-width:730px) {
+  .home-lead { grid-template-columns:1fr; gap:12px; }
+  .home-lead .home-brief { padding:17px 16px; }
+  .home-lead .home-brief h2 br { display:none; }
+  .home-lead .home-brief h2 { font-size:21px; margin:8px 0 6px; }
+  .home-calendar { padding:13px 16px 10px; gap:9px; }
+  .home-calendar > header { flex-wrap:wrap; gap:8px; }
+  .home-calendar h2 { margin-right:auto; }
+  .home-calendar .home-month-disclosure { display:block; min-height:26px; padding:4px 6px; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:5px; font:500 11px/1.2 var(--sans,sans-serif); }
+  .home-calendar.is-collapsed #home-month-view { display:none; }
+  .home-calendar.is-collapsed .home-planner-body { display:block; }
+  .home-calendar.is-collapsed .home-deadlines { border-left:0; padding-left:0; }
+  .home-calendar.is-collapsed .home-deadlines-heading { display:none; }
+  .home-calendar.is-collapsed .home-deadline { grid-template-columns:minmax(0,1fr) auto; column-gap:12px; padding:7px 0; }
+  .home-calendar.is-collapsed .home-deadline strong { grid-row:1 / 3; align-self:center; -webkit-line-clamp:1; }
+  .home-calendar.is-collapsed .home-deadline time, .home-calendar.is-collapsed .home-deadline > span { text-align:right; }
+  .home-calendar.is-collapsed .home-deadline > span { grid-column:2; }
+  .home-month-days button { max-width:36px; height:28px; font-size:12px; }
+}
+@media(max-width:415px) {
+  .home-lead .home-brief .brief-preview-body { grid-template-columns:minmax(0,1fr) 86px; gap:12px; }
+  .home-lead .home-brief .brief-source img { height:96px; max-height:96px; object-fit:cover; object-position:left; }
+  .home-lead .home-brief .brief-source > span { display:block; font-size:11px; line-height:1.5; }
+  .home-lead .home-brief h2 { font-size:18px; }
+  .home-calendar h2 { font-size:14px; }
+}

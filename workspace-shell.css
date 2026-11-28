@@ -1,0 +1,46 @@
+/* Workspace is the return link, the current view is the page heading. */
+.sidebar .logo {
+  display:inline-flex; align-items:center; gap:9px; width:max-content;
+  font-size:21px; line-height:1; letter-spacing:-.65px; color:var(--ink);
+}
+.sidebar .logo strong { font-weight:600; }
+.signal-mark { display:inline-flex; align-items:center; justify-content:center; gap:2px; width:21px; height:22px; }
+.signal-mark i { width:4px; border-radius:2px; background:currentColor; transform:skew(-13deg); }
+.signal-mark i:nth-child(1) { height:8px; }
+.signal-mark i:nth-child(2) { height:19px; }
+.signal-mark i:nth-child(3) { height:13px; }
+.topbar #title { display:flex; align-items:center; gap:11px; line-height:1.15; }
+.topbar #title a {
+  min-height:36px; color:var(--ink); font-size:clamp(20px,1.7vw,25px);
+  font-weight:650; letter-spacing:-.035em; text-decoration:underline;
+  text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);
+  text-underline-offset:4px; text-decoration-thickness:1px;
+}
+.topbar #title a::after { bottom:calc(50% - .61em); }
+.topbar #title .crumb-divider { color:var(--muted); font-size:18px; font-weight:400; }
+.topbar #title b { color:var(--muted); font-size:15px; font-weight:600; letter-spacing:-.01em; }
+html[data-theme=light] .topbar #title b { color:#516657; }
+@media(min-width:701px) {
+  .sidebar { width:clamp(178px,14vw,212px); padding:0 16px 20px; }
+  .sidebar .logo { height:72px; padding-left:12px; }
+  .side-nav { margin-top:clamp(16px,3.5vh,34px); gap:5px; }
+  .side-nav .nav { min-height:43px; padding-inline:12px; }
+  @media(max-height:610px) {
+    .sidebar { overflow-y:auto; }
+    .side-nav { margin-top:4px; gap:2px; }
+    #accounts-footer { padding-top:14px; }
+  }
+}
+@media(max-width:700px) {
+  .sidebar .logo { font-size:17px; gap:5px; padding-left:0; }
+  .signal-mark { width:15px; gap:1px; }
+  .signal-mark i { width:3px; }
+  .topbar #title { gap:8px; }
+  .topbar #title a { font-size:18px; }
+  .topbar #title b { font-size:13px; }
+}
+@media(min-width:701px) and (max-width:920px) {
+  .topbar { padding-inline:20px; gap:12px; }
+  .topbar .search { flex:0 1 265px; min-width:0; }
+  .topbar .search input { min-width:0; width:100%; }
+}

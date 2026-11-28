@@ -1,0 +1,76 @@
+/* Opaque reading surfaces double as the fallback when transparency is reduced. */
+html[data-theme="dark"] {
+  #saved-page .saved-list, #trends-page :is(.weekly-topics, .weekly-content),
+  #calendar-page :is(.month-panel, .agenda-tasks), .library-facet-menu, .summary-hover {
+    color:var(--ink); background:var(--surface); border-color:var(--line); box-shadow:0 3px 10px #0d171238;
+  }
+  .nav:hover:not(.active), .save.favorite-button:hover, .theme-control button:hover,
+  .library-facet-menu button:is(:hover,:focus-visible) { color:var(--ink); background:var(--raised); }
+  .save.favorite-button { color:var(--muted); }
+  .save.favorite-button.on { color:#ff92a7; }
+  .digest-creators a, .digest-insight .insight-source a, .home-follow-feedback { color:var(--mint); }
+  .brief-dialog .insight-kicker, .digest-insight .insight-source, .digest-creators small,
+  .summary-hover p, .home-source-row :is(dt,dd,p), .home-source-name > span, .home-status-intro,
+  .home-status-header > div > span, .home-retry-result, .home-source-hint, .home-source-entry,
+  .search-group > h3 span, .empty { color:var(--muted); }
+  .home-source-entry :is(strong,b), .home-status-close { color:var(--ink); }
+  .home-source-row, .home-retry, .home-creator-initials, .home-follow.is-following { background:var(--selected); border-color:var(--rim); color:var(--mint); }
+  .brief-dialog .digest-header .modal-close:hover { background:var(--selected); }
+  .saved-drawer .source-figure img, .home-source-entry, .digest-insight, .digest-creators a { border-color:var(--line); }
+  .saved-drawer .source-figure img { background-color:var(--paper); }
+
+  /* Saved library, facets and editors. */
+  .saved-resource-mark, .saved-tag, .saved-list-head, .facet-total, .saved-source,
+  .saved-collection, .saved-collection-summary { background:var(--raised); border-color:var(--line); color:var(--ink); }
+  .saved-button, .saved-state, .facet-trigger, .saved-status-filter select, .saved-filters select,
+  .saved-field :is(input,textarea,select), .saved-inline-new input, .saved-candidate input:not([type=checkbox]) {
+    background:var(--surface); border-color:var(--rim); color:var(--ink);
+  }
+  .saved-field :is(input,textarea)::placeholder, #todo-input::placeholder { color:var(--muted); }
+  .saved-button.primary, .saved-button.primary:not(:disabled):hover { color:var(--paper); background:var(--mint); border-color:var(--mint); }
+  .saved-button:not(:disabled):hover, .saved-state:hover, .facet-trigger:is(:hover,[aria-expanded=true],.is-active),
+  .facet-reset:hover, .saved-state.tried { color:var(--mint); background:var(--selected); border-color:var(--rim); }
+  #saved-platforms button[aria-pressed=true] { background:var(--selected); color:var(--mint); box-shadow:inset 0 0 0 1px var(--rim); }
+  .saved-views button[aria-pressed=true] { color:var(--mint); border-color:var(--mint); }
+  .saved-folder, .saved-secondary button, .saved-drawer-top > span { color:var(--mint); }
+  .saved-resource :is(small,p), .saved-context small, .saved-untagged, .saved-notice, .saved-muted,
+  .saved-footnote, .saved-breadcrumb > span, .saved-collection-summary p, .saved-views button,
+  .saved-dialog-heading p, .saved-drawer-summary, .saved-source :is(small,p), .saved-candidate small,
+  .share-intake .saved-field small, .saved-filters label, .facet-reset, .facet-trigger i, .facet-empty,
+  .library-facet-menu small, #library-result-count { color:var(--muted); }
+  .saved-checks { border-color:var(--line); }
+  .saved-checks input[type=checkbox], .saved-candidate-check input { accent-color:var(--mint); }
+  .saved-form-error, .saved-candidate.invalid small { color:#f0a6a1; }
+  .library-facet-menu button[aria-checked=true] i { background:var(--mint); color:var(--paper); border-color:var(--mint); }
+  .saved-dialog-heading button:not(.detail-close), .saved-drawer-top button:not(.detail-close) { background:var(--raised); color:var(--ink); border-color:var(--line); }
+
+  /* The legend and date grid share one platform palette. */
+  #calendar-page [data-source] { --marker:#91c4a4; }
+  #calendar-page [data-source="TikTok"] { --marker:#d398ad; }
+  #calendar-page [data-source="X"] { --marker:#b4bfcc; }
+  #calendar-page [data-source="Websites"] { --marker:#92b6df; }
+  #calendar-page [data-source="Direct"] { --marker:#dcbb85; }
+  #calendar-page :is(.weekdays,.month-controls button) { color:var(--muted); background:var(--raised); border-color:var(--line); }
+  #calendar-page .calendar-day { background:transparent; border-color:var(--line); color:var(--ink); }
+  #calendar-page .calendar-day.outside { background:#19221d; color:var(--muted); }
+  #calendar-page .calendar-day:hover { background:var(--raised); }
+  #calendar-page .calendar-day.selected { background:var(--selected); }
+  #calendar-page .calendar-day.selected .day-number { background:var(--mint); color:var(--paper); }
+  #calendar-page .calendar-day:focus-visible, #planner-sources label:has(:focus-visible) { outline-color:var(--mint); }
+  #calendar-page .month-entry { color:var(--paper); }
+  #calendar-page .month-entry img { filter:brightness(0); }
+  #calendar-page .range-bar { color:#cdeedb; background:#3b5c47; }
+  #calendar-page .range-bar.done { color:var(--muted); background:var(--raised); }
+  #calendar-page :is(#calendar-summary,#selected-total,#todo-count,.checklist-group header > span,
+    .todo-item.done > span,.todo-item time,.agenda-when,.agenda-empty,.sample-task,.planner-copy small,
+    .month-overflow,#planner-sources label,#todo-form label) { color:var(--muted); }
+  #calendar-page :is(.exit-checklist-preview,.task-composer summary) { color:var(--mint); }
+  #calendar-page .todo-item time.late { color:#f0a6a1; }
+  #calendar-page .todo-item time.due { color:#e1c288; }
+  #calendar-page :is(.todo-item,.day-task-row) input { color-scheme:dark; accent-color:var(--mint); }
+  #calendar-page #todo-form input, #calendar-page #todo-form button { background:var(--raised); border-color:var(--rim); color:var(--ink); }
+  #todo-progress, #todo-progress::-webkit-progress-bar { background:var(--raised); }
+  #todo-progress::-webkit-progress-value { background:var(--mint); }
+  #todo-progress::-moz-progress-bar { background:var(--mint); }
+}
+html[data-theme="dark"] .repo-title > span { color:var(--muted); }

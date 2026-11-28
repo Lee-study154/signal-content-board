@@ -1,0 +1,12 @@
+/* Allan #093. Native fragments retain browser history and stop below the sticky header. */
+html { --section-inset:84px; }
+@media (max-width:700px) { html { --section-inset:72px; } }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+#fresh-finds, #github-title, #home-creators-title, #selected-day { scroll-margin-top:var(--section-inset); }
+#fresh-finds:focus:not(:focus-visible), #title:focus:not(:focus-visible) { outline:none; }
+.back-to-top { position:fixed; right:max(18px,env(safe-area-inset-right)); bottom:max(18px,env(safe-area-inset-bottom)); z-index:12; width:42px; height:42px; display:grid; place-items:center; border:1px solid #68806e; border-radius:50%; background:#fffef8; color:#294e37; box-shadow:0 2px 0 #9caf9e; }
+.back-to-top[hidden] { display:none; }
+.back-to-top svg { width:19px; height:19px; }
+@media(hover:hover) { .back-to-top:hover { background:#e3f3e8; } }
+.back-to-top:focus-visible { outline:2px solid #286947; outline-offset:3px; }
+@media(pointer:coarse) { .back-to-top { width:44px; height:44px; } }

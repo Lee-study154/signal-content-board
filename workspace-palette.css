@@ -1,0 +1,177 @@
+/* Geist by Vercel, licensed under SIL OFL 1.1 in assets/fonts/OFL.txt.
+   Source: https://github.com/vercel/geist-font/tree/main/fonts/Geist/webfonts */
+@font-face {
+  font-family:Geist;
+  src:url("assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+/* Green surfaces pair with neutral foregrounds in both appearances. */
+:root, :root[data-theme="light"] {
+  color-scheme:light;
+  --palette-canvas:#d4e7df;
+  --palette-reading:#eaf4ef;
+  --palette-accent:#174b3a;
+  --ink:#18181b;
+  --muted:#52525b;
+  --on-accent:#fafafa;
+  --avatar-background:#000;
+  --avatar-foreground:#fff;
+  --urgency-late:#993447;
+  --urgency-soon:#865010;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --palette-canvas:#102a23;
+  --palette-reading:#1c3b30;
+  --palette-accent:#a8ddc4;
+  --ink:#f4f4f5;
+  --muted:#d4d4d8;
+  --on-accent:#18181b;
+  --avatar-background:#fff;
+  --avatar-foreground:#000;
+  --urgency-late:#f2a2ad;
+  --urgency-soon:#e3ba7d;
+}
+:root[data-theme] {
+  --sans:Geist,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --paper:var(--palette-canvas);
+  --surface:var(--palette-reading);
+  --raised:color-mix(in srgb,var(--palette-accent) 7%,var(--palette-reading));
+  --selected:color-mix(in srgb,var(--palette-accent) 13%,var(--palette-reading));
+  --mint:var(--palette-accent);
+  --danger:var(--urgency-late);
+  --line:color-mix(in srgb,var(--palette-accent) 20%,var(--palette-reading));
+  --rim:color-mix(in srgb,var(--palette-accent) 42%,var(--palette-reading));
+  --shadow:color-mix(in srgb,var(--palette-accent) 18%,var(--palette-canvas));
+  --glass-canvas:var(--palette-canvas);
+  --glass-light:color-mix(in srgb,var(--palette-reading) 64%,transparent);
+  --glass-tint:color-mix(in srgb,var(--palette-accent) 7%,transparent);
+  --glass-haze:color-mix(in srgb,var(--palette-reading) 24%,transparent);
+  --glass-shell:color-mix(in srgb,var(--palette-reading) 70%,transparent);
+  --glass-panel:color-mix(in srgb,var(--palette-reading) 92%,transparent);
+  --glass-feature:var(--selected);
+  --glass-layer:color-mix(in srgb,var(--palette-reading) 98%,transparent);
+  --glass-shine:color-mix(in srgb,var(--palette-reading) 24%,transparent);
+  --glass-edge:var(--line);
+  --glass-shadow:color-mix(in srgb,var(--palette-canvas) 80%,#0003);
+  --glass-scrim:color-mix(in srgb,var(--palette-canvas) 64%,#0005);
+  background:var(--paper);
+}
+html[data-theme] {
+  body { color:var(--ink); background:var(--paper); font-family:var(--sans); }
+  button, input, textarea, select, kbd { font-family:var(--sans); }
+  .app { background-color:var(--paper); }
+  .sidebar, .topbar { color:var(--ink); background-color:var(--surface); border-color:var(--line); }
+  .nav { color:var(--muted); }
+  .nav:hover:not(.active), .theme-control button:hover { color:var(--ink); background:var(--raised); }
+  .sidebar .nav.active { color:var(--ink); background:var(--selected); border-color:var(--rim); }
+  .theme-control, .search { color:var(--ink); background:var(--surface); border-color:var(--line); }
+  .theme-control button, .nav-icon { color:var(--ink); }
+  .theme-control button[aria-pressed=true] { color:var(--on-accent); background:var(--mint); }
+  .search input, .topbar #title a { color:var(--ink); }
+  .search input::placeholder, .search kbd, .topbar #title b, .topbar #title .crumb-divider { color:var(--muted); }
+  .search kbd { border-color:var(--line); }
+  .avatar, .top-avatar { color:var(--avatar-foreground); background:var(--avatar-background); }
+  .dot, .logo-stop { color:var(--ink); }
+  .card, .feed-card, .summary-hover, .home-status-dialog { color:var(--ink); background:var(--surface); border-color:var(--line); }
+  #board-page .home-brief { color:var(--ink); background:var(--selected); border-color:var(--rim); }
+  .home-brief h2 { color:var(--ink); }
+  .home-brief .brief-top, .home-brief p { color:var(--muted); }
+  .home-brief .brief-link, .modal-content > a, .saved-button.primary,
+  .saved-types button.selected, #board-page .filters button.selected {
+    color:var(--on-accent); background:var(--mint); border-color:var(--mint);
+  }
+  .platform-icon, .tag { color:var(--ink); background:var(--raised); }
+  .feed-card h3 button, .timeline-entry h4 button { color:var(--ink); }
+  .feed-meta, .feed-date, .tag, .eyebrow, .empty, .page-heading p, .section-intro p,
+  .snapshot-date, .section-caption, .prototype-note, footer, .modal-content p, .modal-content ul,
+  .summary-hover p, .timeline-entry small, .timeline-entry p { color:var(--muted); }
+  .home-creator, .home-source-entry, .repo-row, .github-heading, .filters, footer { border-color:var(--line); }
+  .home-source-entry, .home-source-entry :is(strong,b), .home-source-hint, .home-source-name > span,
+  .home-source-row :is(dt,dd,p), .home-status-intro, .home-status-header > div > span,
+  .home-retry-result, .home-creators-note, .home-creators-heading > span, .home-creator p,
+  .home-creator-profile small, .home-shortlist-empty, .home-liked-row small,
+  .home-weekdays, .repo-title > span, .repo-row p, .repo-meta, .repo-meta small,
+  .rank-order, .ranking-heading > span, .ranking-note, .demo-label,
+  #board-page .filters button:not(.selected), .home-discovery #result-count { color:var(--muted); }
+  .home-aside-heading > button, .github-heading a, .home-follow-feedback,
+  .digest-creators a, .digest-insight .insight-source a { color:var(--ink); }
+  .home-source-row, .home-retry, .home-creator-initials, .home-follow,
+  .home-follow.is-following { color:var(--ink); background:var(--raised); border-color:var(--line); }
+  .home-status-dot { background:var(--mint); }
+  .home-status-close { color:var(--ink); border-color:var(--line); }
+  .home-calendar button:hover { color:var(--ink); background:var(--raised); }
+  .home-month-days button[aria-current=date] { color:var(--on-accent); background:var(--mint); }
+  .home-month-days button:not([aria-current=date]) { color:var(--ink); }
+  .home-creator-initials, .home-creator-profile img { border-color:var(--line); }
+  .repo-compact-weekly > i::before { background:var(--mint); }
+  .masthead { --ticker-surface:var(--mint); --ticker-text:var(--on-accent); --ticker-edge:var(--mint); --ticker-accent:var(--on-accent); }
+  .feed-switch::before { background:var(--selected); }
+  .save.favorite-button.on, .save.favorite-button.on:hover { color:var(--ink); }
+  .save.favorite-button:hover { color:var(--ink); background:var(--raised); }
+  .save.favorite-button { color:var(--muted); }
+  .favorite-burst i { background:var(--mint); }
+  .favorite-burst i:nth-child(even) { background:var(--muted); }
+  .back-to-top { color:var(--ink); background:var(--surface); border-color:var(--rim); }
+  dialog:not(.post-morphing), .library-facet-menu, .post-hover-preview { color:var(--ink); background:var(--surface); border-color:var(--rim); }
+  .source-figure, #modal .source-figure figcaption a, .source-lightbox-footer a { color:var(--ink); }
+  .source-figure figcaption a { background:transparent; }
+  .source-figure img, .post-hover-preview img, .source-lightbox-image,
+  .source-zoom-thumb .source-thumb, #modal:not(.brief-dialog) .source-figure img,
+  .saved-drawer .source-figure img, .post-image-flight { background:var(--raised); border-color:var(--line); }
+  .brief-dialog .digest-summary { background:var(--selected); border-color:var(--rim); }
+  .brief-dialog .digest-summary :is(h3,strong), .digest-insight h3 { color:var(--ink); }
+  .brief-dialog .digest-summary p, .digest-issue, .digest-issue span:last-child,
+  .brief-dialog .insight-kicker, .digest-insight .insight-source, .digest-creators small { color:var(--muted); }
+  .digest-summary li + li, .digest-insight, .digest-creators a { border-color:var(--line); }
+  .saved-form-error, .saved-candidate.invalid small { color:var(--ink); text-decoration:underline dotted; text-underline-offset:3px; }
+  .saved-button.primary:not(:disabled):hover { color:var(--on-accent); background:var(--mint); }
+  .saved-views button[aria-pressed=true], .saved-folder, .saved-secondary button { color:var(--ink); border-color:var(--ink); }
+  .saved-types button:not(.selected) { color:var(--muted); }
+  #calendar-page .calendar-day { color:var(--ink); background:transparent; border-color:var(--line); }
+  #calendar-page .calendar-day.outside { color:var(--muted); background:var(--raised); }
+  #calendar-page .calendar-day:hover, #calendar-page .calendar-day.selected { background:var(--selected); }
+  #calendar-page .calendar-day.selected .day-number { color:var(--on-accent); background:var(--mint); }
+  #calendar-page .month-entry { color:var(--on-accent); }
+  #calendar-page .todo-item time.late { color:var(--urgency-late); font-weight:650; }
+  #calendar-page .todo-item time.due { color:var(--urgency-soon); font-weight:650; }
+  #calendar-page :is(.todo-item,.day-task-row) input { accent-color:var(--mint); }
+  #calendar-page #todo-form :is(input,button) { color:var(--ink); background:var(--surface); border-color:var(--rim); }
+  #todo-progress, #todo-progress::-webkit-progress-bar { background:var(--raised); }
+  #todo-progress::-webkit-progress-value { background:var(--mint); }
+  #todo-progress::-moz-progress-bar { background:var(--mint); }
+  #feed:has(> .timeline-day) { --timeline-ink:var(--mint); --timeline-track:var(--line); }
+  .side-digest .digest-meta, .share-intake .saved-field small,
+  .search-group > h3 span, .brief-period, .brief-sources { color:var(--muted); }
+  .side-digest .digest-recall:hover, .saved-drawer-top > span,
+  .saved-state.tried, .saved-button:not(.primary):not(:disabled):hover, .saved-state:hover,
+  .facet-reset:hover, .facet-trigger:is(:hover,[aria-expanded=true],.is-active),
+  #saved-platforms button[aria-pressed=true],
+  #calendar-page :is(.exit-checklist-preview,.task-composer summary) { color:var(--ink); }
+  .home-deadline time[data-urgency=soon] { color:var(--urgency-soon); }
+  .digest-footnote { color:var(--muted) !important; }
+  .nav-scroll-progress { --nav-fill:var(--ink); }
+  .detail-close, #feed > .timeline-day > h3 time { color:var(--ink); }
+  :focus-visible { outline-color:var(--ink); }
+}
+html[data-theme="light"] #calendar-page .month-entry img { filter:brightness(0) invert(1); }
+html[data-theme="dark"] #calendar-page .month-entry img { filter:brightness(0); }
+/* Image pixels retain their source colors. UI platform marks use the text color. */
+html[data-theme="light"] :is(.platform-icon,[data-brand]) img { filter:brightness(0); }
+html[data-theme="dark"] :is(.platform-icon,[data-brand]) img { filter:brightness(0) invert(.9); }
+html[data-theme="light"] #board-page .filters button.selected img { filter:brightness(0) invert(1); }
+html[data-theme="dark"] #board-page .filters button.selected img { filter:brightness(0); }
+
+/* Floating controls retain readable foregrounds on their accent surface. */
+@media(min-width:701px) {
+  html[data-theme] .rail-collapsed #workspace-navigation .nav.active { --dock-glyph:var(--ink); }
+  html[data-theme] .dock-hint button { color:var(--ink); }
+  html[data-theme] .rail-collapsed #workspace-sidebar .accounts-mobile,
+  html[data-theme] .rail-collapsed #workspace-sidebar .accounts-mobile[aria-expanded=true] {
+    color:var(--avatar-foreground); background:var(--avatar-background);
+  }
+}
+html[data-theme="light"] :is(.digest-story img,.account-shortcuts img) { filter:brightness(0); }
+html[data-theme="dark"] :is(.digest-story img,.account-shortcuts img) { filter:brightness(0) invert(.95); }

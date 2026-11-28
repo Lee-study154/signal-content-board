@@ -1,0 +1,21 @@
+.save.favorite-button {
+  display:inline-grid; place-items:center; flex:0 0 auto; width:34px; height:34px;
+  padding:0; border:0; border-radius:50%; color:var(--muted); background:transparent;
+  cursor:pointer; touch-action:manipulation;
+}
+.save.favorite-button svg { display:block; width:19px; height:19px; fill:transparent; stroke-width:1.8; }
+.save.favorite-button.on { color:var(--mint); }
+.save.favorite-button.on svg { fill:currentColor; }
+@media (hover:hover) { .save.favorite-button:hover { background:var(--raised); color:var(--mint); } }
+.save.favorite-button:focus-visible { outline:2px solid var(--mint); outline-offset:2px; }
+@media (pointer:coarse) { .save.favorite-button { width:44px; height:44px; } }
+.save.favorite-button.on, .save.favorite-button.on:hover { color:var(--mint); }
+.favorite-burst { position:fixed; z-index:90; pointer-events:none; width:0; height:0; }
+.favorite-burst i { position:absolute; left:-2px; top:-2px; width:4px; height:4px; background:var(--mint); border-radius:50%; animation:favorite-particle 500ms ease-out both; }
+.favorite-burst i:nth-child(even) { background:var(--muted); width:3px; height:3px; }
+@keyframes favorite-particle {
+  0% { transform:scale(.4); opacity:0; }
+  18% { opacity:1; }
+  100% { transform:translate(var(--x),var(--y)) scale(.45); opacity:0; }
+}
+@media (prefers-reduced-motion:reduce) { .favorite-burst { display:none; } }

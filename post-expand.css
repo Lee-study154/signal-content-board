@@ -1,0 +1,45 @@
+.feed-card > .source-zoom-thumb { margin-top:12px; }
+.source-zoom-thumb { cursor:pointer; }
+.source-zoom-thumb .source-thumb { object-fit:contain; object-position:center; background:var(--raised); }
+.feed-card > .source-zoom-thumb img { height:clamp(105px,13vw,165px); }
+.timeline-entry .source-zoom-thumb, .weekly-resource .source-zoom-thumb { float:right; width:clamp(72px,10vw,130px); margin:2px 0 5px 12px; }
+.weekly-resource .source-zoom-thumb { margin-top:8px; }
+#calendar-page .day-update-row:has(.source-zoom-thumb) { grid-template-columns:clamp(42px,6vw,70px) minmax(0,1fr) auto; }
+#modal:not(.brief-dialog) .source-figure { margin:12px 0; }
+#modal:not(.brief-dialog) .source-figure img { height:clamp(150px,36vh,325px); object-fit:contain; background:var(--raised); }
+#modal:not(.brief-dialog) .source-figure figcaption a { background:transparent; border:0; padding:0; margin:0; font-size:11px; font-weight:600; }
+.saved-drawer .source-figure img { height:clamp(120px,28vh,230px); background:var(--raised); }
+dialog.post-morphing { background:transparent; border-color:transparent; box-shadow:none; }
+.post-detail-surface, .post-image-flight { position:fixed; pointer-events:none; }
+.post-detail-surface { z-index:-1; }
+.post-image-flight { z-index:1; display:block; object-fit:contain; object-position:center; background:var(--raised); border:1px solid var(--line); margin:0; max-width:none; }
+.post-image-in-flight { visibility:hidden; }
+@media (prefers-reduced-motion:no-preference) {
+  dialog.post-morphing::backdrop { animation:post-detail-shade 600ms ease-out both; }
+  dialog.post-retracting::backdrop { animation:post-detail-shade 330ms ease-in reverse both; }
+  @keyframes post-detail-shade { from {opacity:0} to {opacity:1} }
+}
+@media (max-width:480px) {
+  #modal:not(.brief-dialog) { width:calc(100% - 16px); max-width:calc(100% - 16px); padding:15px; }
+}
+
+/* One optical center for post details, saved resources and image previews. */
+dialog button.detail-close, #modal .detail-close {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  line-height: 1;
+}
+dialog button.detail-close:is(:hover, :focus-visible), #modal .detail-close:is(:hover, :focus-visible) { background: color-mix(in srgb, currentColor 10%, transparent); }
+dialog .detail-close svg { display: block; width: 16px; height: 16px; pointer-events: none; }
+#modal:not(.brief-dialog) > .detail-close { position: absolute; inset: 16px 16px auto auto; float: none; }
+#modal:not(.brief-dialog) .modal-content > :first-child { margin-top: 0; padding-right: 36px; }
+.brief-dialog .digest-header { grid-template-columns: minmax(0, 1fr) 32px; }

@@ -1,0 +1,55 @@
+/* Allan #145 — one reading rail connects the date groups. */
+#feed:has(> .timeline-day) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  --timeline-ink: #317858;
+  --timeline-track: #cbd8ce;
+}
+#feed:has(> .timeline-day)::before,
+#feed.timeline-reading::after {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+  top: 8px;
+  left: 5px;
+  width: 2px;
+  border-radius: 2px;
+}
+#feed:has(> .timeline-day)::before {
+  bottom: 0;
+  background: var(--timeline-track);
+}
+#feed.timeline-reading::after {
+  height: var(--timeline-read, 0px);
+  background: var(--timeline-ink);
+}
+#feed > .timeline-day > h3 {
+  position: relative;
+  padding-left: 22px;
+  margin: 0 0 4px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#feed > .timeline-day > h3::before {
+  position: absolute;
+  z-index: 1;
+  content: '';
+  left: 2px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border: 2px solid var(--timeline-track);
+  border-radius: 50%;
+  background: var(--paper);
+}
+#feed > .timeline-day.timeline-reached > h3::before {
+  border-color: var(--timeline-ink);
+  background: var(--timeline-ink);
+}
+#feed > .timeline-day > ul { margin: 0; padding-left: 22px; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  #feed.timeline-reading::after { display: none; }
+}

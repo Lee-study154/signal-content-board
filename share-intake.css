@@ -1,0 +1,9 @@
+.share-intake { width:min(480px,calc(100% - 24px)); }
+.share-intake form { display:grid; gap:14px; }
+.share-intake .saved-field { margin:0; }
+.share-intake .saved-field small { color:#63765d; }
+.share-intake .saved-field[hidden], .share-intake .saved-form-error:empty { display:none; }
+.share-intake textarea { resize:none; }
+.share-fields { display:grid; grid-template-columns:minmax(0, .7fr) minmax(0,1fr); gap:12px; }
+.share-intake input, .share-intake select, .share-intake textarea { min-width:0; width:100%; }
+.share-intake button[type=submit] { justify-self:end; }

@@ -1,0 +1,193 @@
+const items = window.SIGNAL_DEMO.items;
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function store(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+let saved = load('signal-prototype-saved', []);
+let ideas = load('signal-prototype-ideas', []);
+let platform = 'All';
+let feedView = 'cards';
+let page = 'board';
+const pageInfo = {
+  board:['Board','Overview',''],
+  saved:['Saved','Saved',''],
+  trends:['Trends','Weekly trends',''],
+  calendar:['Calendar','Calendar','']
+};
+function favoriteButton(item) {
+  const selected = saved.includes(item.id);
+  return `<button type="button" class="save favorite-button ${selected ? 'on' : ''}" data-save="${escapeHtml(item.id)}" aria-pressed="${selected}" aria-label="Save item" title="${selected ? 'Remove from Saved' : 'Save to Saved'}">${favoriteIcon}</button>`;
+}
+function refreshFavoriteButtons() {
+  $$('[data-save]').forEach(button => {
+    const selected = saved.includes(button.dataset.save);
+    button.classList.toggle('on', selected);
+    button.setAttribute('aria-pressed', String(selected));
+    button.title = selected ? 'Remove from Saved' : 'Save to Saved';
+  });
+}
+function card(item) {
+  return `<article class="feed-card">
+    <div class="feed-meta"><span class="platform-icon">${platformIcon(item.platform)}</span><span>${escapeHtml(displaySource(item))} · ${escapeHtml(item.type)}</span>${favoriteButton(item)}</div>
+    ${sourcePreview(item.url, true)}
+    <h3><button data-detail="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></h3>
+    <div class="summary-hover"><b>SUMMARY</b><p>${escapeHtml(item.summary_zh)}</p><span>点击标题查看详情 ↗</span></div>
+    <div class="feed-bottom">${item.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}<span class="feed-date">${escapeHtml(item.date.slice(5))}</span></div>
+  </article>`;
+}
+function filtered(source) {
+  return source.filter(item => page !== 'board' || platform === 'All' || item.platform === platform);
+}
+function timelineEntry(item) {
+  const id = escapeHtml(item.id);
+  return `<li class="timeline-entry"><span class="platform-icon">${platformIcon(item.platform)}</span><div>
+    ${sourcePreview(item.url, true)}<small>${escapeHtml(platformName(item.platform))} · ${escapeHtml(displaySource(item))}</small>
+    <h4><button data-detail="${id}">${escapeHtml(item.title)}</button></h4><p>${escapeHtml(item.summary_zh)}</p>
+    </div>${favoriteButton(item)}</li>`;
+}
+function renderTimeline(visible) {
+  const days = new Map();
+  for (const item of visible) {
+    const day = item.date.slice(0, 10);
+    if (!days.has(day)) days.set(day, []);
+    days.get(day).push(item);
+  }
+  return [...days.keys()].sort().reverse().map(day => `<section class="timeline-day"><h3><time datetime="${escapeHtml(day)}">${escapeHtml(day)}</time></h3><ul>${days.get(day).map(timelineEntry).join('')}</ul></section>`).join('');
+}
+function renderFeed(visible) {
+  if (!visible.length) return '<div class="empty">没有找到相关内容。试试其他关键词。</div>';
+  if (feedView === 'timeline') return renderTimeline(visible);
+  return renderCardStacks(visible);
+}
+function render() {
+  const visible = filtered(items);
+  $('#feed').innerHTML = renderFeed(visible);
+  $('#result-count').textContent = `${visible.length} ITEMS`;
+  window.SignalSaved.render();
+  renderCalendar();
+  if (page === 'trends') window.SignalTrends.render();
+}
+function go(next) {
+  if (!pageInfo[next]) return;
+  const samePage = page === next;
+  page = next;
+  document.dispatchEvent(new CustomEvent('signal:page-changed', {detail:page}));
+  $$('.page').forEach(element => { element.hidden = element.id !== `${page}-page`; });
+  document.querySelectorAll('.nav').forEach(element => {
+    const active = element.dataset.page === page;
+    element.classList.toggle('active', active);
+    if (active) element.setAttribute('aria-current', 'page');
+    else element.removeAttribute('aria-current');
+  });
+  const [crumb] = pageInfo[page];
+  document.title = `${crumb} · Signal`;
+  window.scrollTo({top:0,behavior:samePage ? 'auto' : 'instant'});
+  render();
+}
+document.addEventListener('signal:navigate', event => go(event.detail?.page));
+window.addEventListener('storage', event => {
+  if (event.key === 'signal-prototype-saved' || event.key === null) {
+    saved = load('signal-prototype-saved', []);
+    window.SignalSaved.notifyLegacyChange();
+    refreshFavoriteButtons();
+    if (page === 'trends') window.SignalTrends.render();
+  }
+});
+function openModal(html, brief = false) {
+  const dialog = $('#modal');
+  const close = dialog.querySelector('.modal-close');
+  dialog.prepend(close);
+  dialog.classList.toggle('brief-dialog', brief);
+  $('#modal-body').innerHTML = `<div class="modal-content">${html}</div>`;
+  if (brief) {
+    dialog.querySelector('.digest-header').append(close);
+    dialog.setAttribute('aria-labelledby', 'digest-title');
+  } else {
+    dialog.removeAttribute('aria-labelledby');
+  }
+  dialog.showModal();
+  $('#modal').scrollTop = 0;
+}
+document.addEventListener('click', event => {
+  const nav = event.target.closest('[data-page], [data-go]');
+  if (nav) { event.preventDefault(); go(nav.dataset.page || nav.dataset.go); }
+  const view = event.target.closest('[data-feed-view]');
+  if (view) {
+    const scrollPosition = {left:window.scrollX, top:window.scrollY, behavior:'instant'};
+    feedView = view.dataset.feedView;
+    $$('[data-feed-view]').forEach(button => button.setAttribute('aria-pressed', String(button === view)));
+    $('#feed').innerHTML = renderFeed(filtered(items));
+    view.focus({preventScroll:true});
+    window.scrollTo(scrollPosition);
+  }
+  const filter = event.target.closest('[data-platform]');
+  if (filter) {
+    platform = filter.dataset.platform;
+    $('#search').value = '';
+    $('#search').dispatchEvent(new Event('input'));
+    $$('#filters button').forEach(element => element.classList.toggle('selected', element === filter));
+    render();
+  }
+  const save = event.target.closest('[data-save]');
+  if (save) {
+    const id = save.dataset.save;
+    const view = save.closest('dialog, .page');
+    const previous = load('signal-prototype-saved', saved);
+    const selected = !previous.includes(id);
+    saved = selected ? [...previous, id] : previous.filter(value => value !== id);
+    store('signal-prototype-saved', saved);
+    refreshFavoriteButtons();
+    window.SignalSaved.notifyLegacyChange();
+    if (page === 'trends') window.SignalTrends.render();
+    if (selected) {
+      const current = save.isConnected ? save : view?.querySelector('[data-save="' + CSS.escape(id) + '"]');
+      popFavorite(current);
+    }
+  }
+  const detail = event.target.closest('[data-detail]') || (event.target.closest('.source-zoom-thumb') && event.target.closest('.feed-card, .timeline-entry, .weekly-resource, .day-update-row')?.querySelector('[data-detail]'));
+  if (detail) {
+    const item = items.find(value => value.id === detail.dataset.detail);
+    if (item) {
+      openModal(`<span class="eyebrow">${escapeHtml(platformName(item.platform))} / ${escapeHtml(item.type)} · DEMO</span><h2 id="post-detail-title">${escapeHtml(item.title)}</h2>${sourcePreview(item.url)}<p>${escapeHtml(item.summary_zh)}</p><p>${item.tags.map(escapeHtml).join(' · ')}</p><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>`);
+      const dialog = $('#modal');
+      dialog.setAttribute('aria-labelledby', 'post-detail-title');
+      postExpansion.open(dialog, event.target.closest('button') || detail);
+    }
+  }
+  if (event.target.closest('#open-brief, [data-open-brief]')) openModal(briefContent(), true);
+});
+$('.feed-switch').addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const buttons = $$('[data-feed-view]');
+  const current = buttons.indexOf(event.target);
+  const next = {Home:0, End:buttons.length-1, ArrowLeft:(current+buttons.length-1)%buttons.length, ArrowRight:(current+1)%buttons.length}[event.key];
+  if (current < 0 || next === undefined) return;
+  event.preventDefault();
+  buttons[next].click();
+});
+$('.modal-close').addEventListener('click', () => {
+  if (!postExpansion.close($('#modal'))) $('#modal').close();
+});
+$('#modal').addEventListener('cancel', event => {
+  if (postExpansion.close(event.currentTarget)) event.preventDefault();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+    event.preventDefault();
+    $('#search').focus();
+  }
+});
+setupCalendar();
+const entryParams = new URLSearchParams(location.search);
+const initialView = entryParams.get('view');
+if (!entryParams.has('preview') && ['saved', 'trends'].includes(initialView)) go(initialView);
+else if (page === 'board') render();
+if (page === 'calendar' && entryParams.get('date')) selectDay(entryParams.get('date'));
+if (entryParams.get('preview') === 'saved-sources') {
+  window.SignalSaved.openCollection('frontend');
+}

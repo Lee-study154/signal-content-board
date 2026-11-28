@@ -1,0 +1,19 @@
+/* Shared control geometry for the Saved library. */
+#saved-platforms button, #saved-share { min-height:36px; }
+
+/* Tick labels sit on the same horizontal grid lines as the bar values. */
+.trend-chart .y-axis { position:relative; }
+.trend-chart .y-axis span { position:absolute; right:0; transform:translateY(-50%); }
+.trend-chart .y-axis { width:2ch; }
+.trend-chart .y-axis span:nth-child(1) { top:0; }
+.trend-chart .y-axis span:nth-child(2) { top:25%; }
+.trend-chart .y-axis span:nth-child(3) { top:50%; }
+.trend-chart .y-axis span:nth-child(4) { top:75%; }
+.trend-chart .y-axis span:nth-child(5) { top:100%; }
+
+.topbar .search { margin-left:auto; margin-right:0; }
+
+@media (max-width:540px) {
+  #saved-platforms { flex:1 1 100%; }
+  #saved-share { margin-left:auto; }
+}
