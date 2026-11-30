@@ -19,7 +19,7 @@
 .topbar #title a::after { bottom:calc(50% - .61em); }
 .topbar #title .crumb-divider { color:var(--muted); font-size:18px; font-weight:400; }
 .topbar #title b { color:var(--muted); font-size:15px; font-weight:600; letter-spacing:-.01em; }
-html[data-theme=light] .topbar #title b { color:#516657; }
+html[data-theme=light] .topbar #title b { color:#606060; }
 @media(min-width:701px) {
   .sidebar { width:clamp(178px,14vw,212px); padding:0 16px 20px; }
   .sidebar .logo { height:72px; padding-left:12px; }

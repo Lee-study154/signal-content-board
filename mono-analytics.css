@@ -1,0 +1,132 @@
+/* Trends borrows the compact metric labels and single highlighted value from
+   Dashboard Blocks Insights. The line, guides and focused point carry separate weights. */
+#trends-page .weekly-metrics dd {
+  color: var(--ink);
+  font-weight: 550;
+  letter-spacing: -.055em;
+}
+#trends-page .weekly-metrics dd span { font-weight: 400; }
+#trends-page .weekly-chart-line { color: var(--ink); }
+#trends-page .weekly-chart-legend::before { background: var(--ink); }
+#trends-page .weekly-activity:has(.weekly-day:is([aria-pressed=true],:focus-visible,:hover)) .weekly-chart-legend::before {
+  background: var(--reading-burst-red);
+}
+#trends-page .weekly-day:is([aria-pressed=true],:focus-visible) .weekly-chart-marker {
+  border-color: var(--reading-burst-red);
+  background: var(--reading-burst-red);
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--reading-burst-red);
+}
+@media (hover:hover) {
+  #trends-page .weekly-day:hover .weekly-chart-marker {
+    border-color: var(--reading-burst-red);
+    background: var(--reading-burst-red);
+    box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--reading-burst-red);
+  }
+}
+#trends-page .weekly-chart-guide { stroke: var(--line); stroke-dasharray: 2 5; }
+#trends-page .weekly-chart-stroke { stroke-width: 2.25; }
+#trends-page .weekly-chart-area { opacity: .8; }
+#trends-page .weekly-chart-marker { border-color: var(--ink); }
+#trends-page .weekly-chart-value { background: var(--surface); border-color: var(--rim); }
+#trends-page .weekly-topic[aria-pressed=true] { border-color: transparent; }
+#trends-page .weekly-topic[aria-pressed=true] .weekly-topic-label strong { font-weight: 660; }
+#trends-page .weekly-topic[aria-pressed=true] .weekly-topic-count { font-weight: 620; }
+#trends-page .weekly-resource-filters button[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--on-accent);
+  font-weight: 600;
+  border-color: var(--ink);
+}
+#trends-page .weekly-insight[data-direction] { --change-color: var(--ink); }
+#trends-page .weekly-insight:is([data-direction=up],[data-direction=down]) { --change-color: var(--reading-burst-red); }
+#trends-page .weekly-change { display: inline-flex; align-items: center; gap: 9px; }
+/* A tiny chart glyph alongside the English summary is redundant to its text. */
+#trends-page .weekly-change::before {
+  content: '';
+  box-sizing: border-box;
+  width: 11px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: skewY(-30deg);
+}
+#trends-page [data-direction=down] .weekly-change::before { transform: scaleY(-1) skewY(-30deg); }
+#trends-page [data-direction=flat] .weekly-change::before { height: 0; border-right: 0; transform: none; }
+#trends-page .weekly-period:last-child b { color: var(--ink); font-weight: 680; }
+
+/* Calendar Planner uses source glyphs for reading and an independent checkmark
+   for filter state. Task bands reserve the strongest solid fill in the grid. */
+html[data-theme] #calendar-page {
+  --task-band: var(--ink);
+  --task-ink: var(--on-accent);
+  --task-marker: var(--ink);
+  --task-done-band: var(--raised);
+  --task-done-ink: var(--muted);
+}
+html[data-theme=light] #calendar-page {
+  --source-x: var(--reading-burst-red);
+  --source-douyin: #b83c74;
+  --source-github: #7442b6;
+  --source-websites: var(--signal-amber);
+  --source-direct: #666;
+}
+html[data-theme=dark] #calendar-page {
+  --source-x: var(--reading-burst-red);
+  --source-douyin: #ee91b9;
+  --source-github: #c39cf5;
+  --source-websites: var(--reading-burst-yellow);
+  --source-direct: #b5b5b5;
+}
+html[data-theme] #calendar-page [data-source] { --calendar-marker: var(--source-direct); }
+html[data-theme] #calendar-page [data-source=X] { --calendar-marker: var(--source-x); }
+html[data-theme] #calendar-page :is([data-source=TikTok],[data-source=Douyin]) { --calendar-marker: var(--source-douyin); }
+html[data-theme] #calendar-page [data-source=GitHub] { --calendar-marker: var(--source-github); }
+html[data-theme] #calendar-page [data-source=Websites] { --calendar-marker: var(--source-websites); }
+html[data-theme] #calendar-page :is(.month-entry,.filter-origin) {
+  background: var(--calendar-marker);
+  color: var(--on-accent);
+  border: 0;
+}
+html[data-theme=light] #calendar-page :is(.month-entry,.filter-origin) img { filter: brightness(0) invert(1); }
+html[data-theme=dark] #calendar-page :is(.month-entry,.filter-origin) img { filter: brightness(0); }
+#calendar-page #planner-sources { gap: 6px; }
+#calendar-page #planner-sources label {
+  display: inline-flex;
+  gap: 6px;
+  padding: 2px 8px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-weight: 500;
+}
+#calendar-page #planner-sources label:has(input:checked) {
+  color: var(--ink);
+  background: var(--raised);
+  border-color: var(--rim);
+}
+#calendar-page #planner-sources input {
+  appearance: auto;
+  width: 13px;
+  height: 13px;
+  accent-color: var(--ink);
+}
+#calendar-page #planner-sources .filter-origin {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+#calendar-page .month-grid .range-tracks .range-bar.done {
+  outline: 1px dashed var(--rim);
+  outline-offset: -1px;
+}
+html[data-theme] #calendar-page .day-update-row .planner-copy { border-left-width: 2px; }
+html[data-theme] #calendar-page .day-task-row .planner-copy { border-left-width: 3px; }
+html[data-theme] #calendar-page .todo-item time.late {
+  color: var(--signal-red);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+html[data-theme] #calendar-page .todo-item time.due { color: var(--signal-amber); }
+html[data-theme=dark] #calendar-page :is(.todo-item,.day-task-row) input { color-scheme: dark; }

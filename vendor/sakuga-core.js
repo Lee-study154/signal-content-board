@@ -83,6 +83,19 @@ function loop(ms) {
 function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
 
 // ───────── the effects ─────────
+// Keep overlapping click effects in the palette they had when they were created.
+function capturePalette(draw) {
+  const palette = { ...P };
+  return (...args) => {
+    const previous = { ...P };
+    Object.assign(P, palette);
+    try {
+      draw(...args);
+    } finally {
+      Object.assign(P, previous);
+    }
+  };
+}
 // circles drawn as one shape: outline, shadow tone, then the light side slid up and to the left
 function blob(cs, lw = 1.5, _, { lx = -1, arcs = false, deep = 1 } = {}) {
   const u = new Path2D(); for (const [x, y, r] of cs) if (r > 0.3) { u.moveTo(x + r, y); u.arc(x, y, r, 0, TAU); }
@@ -109,22 +122,22 @@ function puff(x, y, { n = 5, size = 13, vx = 0, vy = -18, life = 0.8, spread = 1
 function burst(x, y, { r = 44, spikes = 13, life = 0.34, layer } = {}) {
   const j = Array.from({ length: spikes * 2 }, (_, i) => (i % 2 ? rnd(0.34, 0.5) : rnd(0.75, 1.15))), rot = rnd(TAU), pins = Array.from({ length: 8 }, (_, i) => ({ a: i / 8 * TAU + rnd(0.5), l: rnd(1.25, 1.75), w: rnd(0.03, 0.055) }));
   const star = (R, turn, inner = 1) => { const p = new Path2D(); j.forEach((m, i) => { const a = rot + turn + (i / j.length) * TAU, rr = R * (i % 2 ? m * inner : m); p[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rr, y + Math.sin(a) * rr); }); p.closePath(); return p; };
-  add(life, (k) => {
+  add(life, capturePalette((k) => {
     const R = r * out(clamp(k / 0.3)), hollow = 1 + inn(clamp((k - 0.35) / 0.65)) * 1.3, r0 = R * 0.6 * Math.min(1.9, hollow);
     g.save(); g.fillStyle = P.accent; g.beginPath(); for (const n of pins) { const l = R * n.l; if (l <= r0) continue; g.moveTo(x + Math.cos(n.a - n.w) * r0, y + Math.sin(n.a - n.w) * r0); g.lineTo(x + Math.cos(n.a) * l, y + Math.sin(n.a) * l); g.lineTo(x + Math.cos(n.a + n.w) * r0, y + Math.sin(n.a + n.w) * r0); } g.fill(); g.restore();
     const big = star(R * 1.16, 0.19, hollow); g.save(); g.fillStyle = P.shade; g.fill(big); g.strokeStyle = P.line; g.lineWidth = 1.2; g.stroke(big); g.restore();
     shape(star(R * 0.84, 0, hollow), 1.4, 3);
-  }, layer);
+  }), layer);
 }
 // chips of crystal: long facets with one edge line, tumbling and falling
 function shards(x, y, { n = 7, speed = 190, size = 5, life = 0.75, dir = -Math.PI / 2, arc = Math.PI, grav = 420 } = {}) {
   for (let i = 0; i < n; i++) {
     const a = dir + rnd(-arc, arc) / 2, v = speed * rnd(0.5, 1.15), s = size * rnd(0.6, 1.4), spin = rnd(-7, 7), pts = [[-1.4, 0.1], [-0.6, -0.7], [1.2, -0.45], [1.5, 0.15], [0.4, 0.75]].map(([px, py]) => [px * rnd(0.8, 1.2), py * rnd(0.8, 1.2)]);
-    add(life * rnd(0.7, 1), (k, t) => {
+    add(life * rnd(0.7, 1), capturePalette((k, t) => {
       const px = x + Math.cos(a) * v * t, py = y + Math.sin(a) * v * t + grav * t * t, sc = s * (1 - inn(clamp((k - 0.6) / 0.4)));
       g.translate(px, py); g.rotate(spin * t + a); const p = new Path2D(); pts.forEach(([u, w], q) => p[q ? 'lineTo' : 'moveTo'](u * sc, w * sc)); p.closePath(); shape(p, 1.1, sc * 0.45, P.fill);
       if (sc > 2.5) { g.strokeStyle = P.line; g.lineWidth = 0.9; g.beginPath(); g.moveTo(pts[1][0] * sc, pts[1][1] * sc); g.lineTo(pts[4][0] * sc, pts[4][1] * sc); g.stroke(); }
-    });
+    }));
   }
 }
 function ring(x, y, { rx = 40, ry = 12, life = 0.5, w = 5 } = {}) {

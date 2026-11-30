@@ -2,12 +2,12 @@
 html[data-theme="dark"] {
   #saved-page .saved-list, #trends-page :is(.weekly-topics, .weekly-content),
   #calendar-page :is(.month-panel, .agenda-tasks), .library-facet-menu, .summary-hover {
-    color:var(--ink); background:var(--surface); border-color:var(--line); box-shadow:0 3px 10px #0d171238;
+    color:var(--ink); background:var(--surface); border-color:var(--line); box-shadow:0 3px 10px #15151538;
   }
   .nav:hover:not(.active), .save.favorite-button:hover, .theme-control button:hover,
   .library-facet-menu button:is(:hover,:focus-visible) { color:var(--ink); background:var(--raised); }
   .save.favorite-button { color:var(--muted); }
-  .save.favorite-button.on { color:#ff92a7; }
+  .save.favorite-button.on { color:#ababab; }
   .digest-creators a, .digest-insight .insight-source a, .home-follow-feedback { color:var(--mint); }
   .brief-dialog .insight-kicker, .digest-insight .insight-source, .digest-creators small,
   .summary-hover p, .home-source-row :is(dt,dd,p), .home-source-name > span, .home-status-intro,
@@ -40,33 +40,33 @@ html[data-theme="dark"] {
   .library-facet-menu small, #library-result-count { color:var(--muted); }
   .saved-checks { border-color:var(--line); }
   .saved-checks input[type=checkbox], .saved-candidate-check input { accent-color:var(--mint); }
-  .saved-form-error, .saved-candidate.invalid small { color:#f0a6a1; }
+  .saved-form-error, .saved-candidate.invalid small { color:#b5b5b5; }
   .library-facet-menu button[aria-checked=true] i { background:var(--mint); color:var(--paper); border-color:var(--mint); }
   .saved-dialog-heading button:not(.detail-close), .saved-drawer-top button:not(.detail-close) { background:var(--raised); color:var(--ink); border-color:var(--line); }
 
   /* The legend and date grid share one platform palette. */
-  #calendar-page [data-source] { --marker:#91c4a4; }
-  #calendar-page [data-source="TikTok"] { --marker:#d398ad; }
-  #calendar-page [data-source="X"] { --marker:#b4bfcc; }
-  #calendar-page [data-source="Websites"] { --marker:#92b6df; }
-  #calendar-page [data-source="Direct"] { --marker:#dcbb85; }
+  #calendar-page [data-source] { --marker:#b7b7b7; }
+  #calendar-page [data-source="TikTok"] { --marker:#a6a6a6; }
+  #calendar-page [data-source="X"] { --marker:#bebebe; }
+  #calendar-page [data-source="Websites"] { --marker:#b1b1b1; }
+  #calendar-page [data-source="Direct"] { --marker:#bebebe; }
   #calendar-page :is(.weekdays,.month-controls button) { color:var(--muted); background:var(--raised); border-color:var(--line); }
   #calendar-page .calendar-day { background:transparent; border-color:var(--line); color:var(--ink); }
-  #calendar-page .calendar-day.outside { background:#19221d; color:var(--muted); }
+  #calendar-page .calendar-day.outside { background:#202020; color:var(--muted); }
   #calendar-page .calendar-day:hover { background:var(--raised); }
   #calendar-page .calendar-day.selected { background:var(--selected); }
   #calendar-page .calendar-day.selected .day-number { background:var(--mint); color:var(--paper); }
   #calendar-page .calendar-day:focus-visible, #planner-sources label:has(:focus-visible) { outline-color:var(--mint); }
   #calendar-page .month-entry { color:var(--paper); }
   #calendar-page .month-entry img { filter:brightness(0); }
-  #calendar-page .range-bar { color:#cdeedb; background:#3b5c47; }
+  #calendar-page .range-bar { color:#e6e6e6; background:#535353; }
   #calendar-page .range-bar.done { color:var(--muted); background:var(--raised); }
   #calendar-page :is(#calendar-summary,#selected-total,#todo-count,.checklist-group header > span,
     .todo-item.done > span,.todo-item time,.agenda-when,.agenda-empty,.sample-task,.planner-copy small,
     .month-overflow,#planner-sources label,#todo-form label) { color:var(--muted); }
   #calendar-page :is(.exit-checklist-preview,.task-composer summary) { color:var(--mint); }
-  #calendar-page .todo-item time.late { color:#f0a6a1; }
-  #calendar-page .todo-item time.due { color:#e1c288; }
+  #calendar-page .todo-item time.late { color:#b5b5b5; }
+  #calendar-page .todo-item time.due { color:#c4c4c4; }
   #calendar-page :is(.todo-item,.day-task-row) input { color-scheme:dark; accent-color:var(--mint); }
   #calendar-page #todo-form input, #calendar-page #todo-form button { background:var(--raised); border-color:var(--rim); color:var(--ink); }
   #todo-progress, #todo-progress::-webkit-progress-bar { background:var(--raised); }

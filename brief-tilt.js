@@ -7,7 +7,8 @@
     cancelAnimationFrame(frame);
     frame = 0; resting = pointer = null;
     card.classList.remove('tilting');
-    for (const key of ['--tilt-x','--tilt-y','--glare-x','--glare-y']) card.style.removeProperty(key);
+    // Keep the reflection at its last position while it fades out.
+    for (const key of ['--tilt-x','--tilt-y']) card.style.removeProperty(key);
   }
   function draw() {
     frame = 0;

@@ -10,29 +10,29 @@
 /* Green surfaces pair with neutral foregrounds in both appearances. */
 :root, :root[data-theme="light"] {
   color-scheme:light;
-  --palette-canvas:#d4e7df;
-  --palette-reading:#eaf4ef;
-  --palette-accent:#174b3a;
-  --ink:#18181b;
-  --muted:#52525b;
+  --palette-canvas:#e2e2e2;
+  --palette-reading:#f2f2f2;
+  --palette-accent:#3f3f3f;
+  --ink:#181818;
+  --muted:#535353;
   --on-accent:#fafafa;
   --avatar-background:#000;
   --avatar-foreground:#fff;
-  --urgency-late:#993447;
-  --urgency-soon:#865010;
+  --urgency-late:#4b4b4b;
+  --urgency-soon:#575757;
 }
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --palette-canvas:#102a23;
-  --palette-reading:#1c3b30;
-  --palette-accent:#a8ddc4;
-  --ink:#f4f4f5;
-  --muted:#d4d4d8;
-  --on-accent:#18181b;
+  --palette-canvas:#242424;
+  --palette-reading:#343434;
+  --palette-accent:#d0d0d0;
+  --ink:#f4f4f4;
+  --muted:#d4d4d4;
+  --on-accent:#181818;
   --avatar-background:#fff;
   --avatar-foreground:#000;
-  --urgency-late:#f2a2ad;
-  --urgency-soon:#e3ba7d;
+  --urgency-late:#b4b4b4;
+  --urgency-soon:#bebebe;
 }
 :root[data-theme] {
   --sans:Geist,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;

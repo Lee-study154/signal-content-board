@@ -2,7 +2,7 @@
   position:fixed; z-index:80; pointer-events:none; margin:0; padding:6px;
   width:min(270px, calc(100vw - 24px)); box-sizing:border-box; color:var(--ink);
   border:1px solid var(--rim); border-radius:9px; background:var(--surface);
-  box-shadow:0 4px 0 #28433338,0 10px 28px #11261920;
+  box-shadow:0 4px 0 #3c3c3c38,0 10px 28px #21212120;
 }
 .post-hover-preview[hidden] { display:none; }
 .post-hover-preview img { display:block; width:100%; height:clamp(85px,19vh,156px); object-fit:contain; border-radius:5px; background:var(--raised); }

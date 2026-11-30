@@ -14,8 +14,8 @@
 .source-zoom:focus-visible, .source-figure a:focus-visible { outline:2px solid var(--mint); outline-offset:3px; }
 .saved-resource > .source-zoom-thumb { width:clamp(58px,7vw,90px); flex:none; }
 .source-zoom-thumb .source-thumb { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; object-position:top; border:1px solid var(--line); border-radius:5px; }
-.source-lightbox { width:min(1200px,calc(100vw - 48px)); max-width:calc(100vw - 24px); max-height:calc(100dvh - 32px); padding:14px; border:1px solid var(--rim); border-radius:12px; background:var(--surface); color:var(--ink); box-shadow:0 22px 80px #0b1d1a40; overscroll-behavior:contain; }
-.source-lightbox::backdrop { background:rgb(14 26 19 / .72); }
+.source-lightbox { width:min(1200px,calc(100vw - 48px)); max-width:calc(100vw - 24px); max-height:calc(100dvh - 32px); padding:14px; border:1px solid var(--rim); border-radius:12px; background:var(--surface); color:var(--ink); box-shadow:0 22px 80px #19191940; overscroll-behavior:contain; }
+.source-lightbox::backdrop { background:rgb(23 23 23 / .72); }
 .source-lightbox-header, .source-lightbox-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .source-lightbox-header { margin-bottom:10px; }
 .source-lightbox-header h2 { margin:0; font-size:14px; overflow-wrap:anywhere; }

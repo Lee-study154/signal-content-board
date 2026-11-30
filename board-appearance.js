@@ -12,7 +12,7 @@
   function render() {
     const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
     document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.material = query.get('material') === 'solid' ? 'solid' : 'glass';
+    document.documentElement.dataset.material = theme === 'dark' || query.get('material') === 'solid' ? 'solid' : 'glass';
     for (const button of document.querySelectorAll('[data-theme-choice]')) {
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference));
     }

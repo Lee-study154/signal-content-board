@@ -8,23 +8,23 @@
   display:grid;
   place-items:center;
   height:34px;
-  background:rgb(117 153 127 / 5%);
-  border:1px solid rgb(79 108 87 / 23%);
+  background:rgb(143 143 143 / 5%);
+  border:1px solid rgb(100 100 100 / 23%);
   border-radius:999px;
   color:inherit;
 }
 .account-shortcuts img { display:block; width:16px; height:16px; }
-.account-shortcuts a:hover, .account-shortcuts a:focus-visible { background:rgb(117 153 127 / 18%); border-color:rgb(95 133 105 / 55%); }
-html[data-theme=dark] .account-shortcuts a { background:rgb(188 220 194 / 5%); border-color:rgb(179 209 187 / 24%); }
-html[data-theme=dark] .account-shortcuts a:is(:hover,:focus-visible) { background:rgb(175 223 186 / 15%); border-color:rgb(175 223 186 / 48%); }
+.account-shortcuts a:hover, .account-shortcuts a:focus-visible { background:rgb(143 143 143 / 18%); border-color:rgb(123 123 123 / 55%); }
+html[data-theme=dark] .account-shortcuts a { background:rgb(211 211 211 / 5%); border-color:rgb(201 201 201 / 24%); }
+html[data-theme=dark] .account-shortcuts a:is(:hover,:focus-visible) { background:rgb(210 210 210 / 15%); border-color:rgb(210 210 210 / 48%); }
 html[data-theme=dark] .account-shortcuts img { filter:brightness(0) invert(.89); }
 #accounts-footer .profile { border-top:1px solid var(--line); padding:17px 3px 0; }
 .accounts-mobile { display:none; }
 @media (max-width:700px) {
   .accounts-mobile { display:grid; border:0; width:30px; height:30px; flex:none; margin-left:6px; }
-  #accounts-footer { display:none; position:absolute; right:12px; top:calc(100% + 6px); width:208px; padding:14px; border-radius:14px; background:#f7f9f5; color:var(--ink); box-shadow:0 6px 24px #0d221c26; }
+  #accounts-footer { display:none; position:absolute; right:12px; top:calc(100% + 6px); width:208px; padding:14px; border-radius:14px; background:#f8f8f8; color:var(--ink); box-shadow:0 6px 24px #1d1d1d26; }
   .accounts-mobile[aria-expanded=true] + #accounts-footer { display:block; }
   .account-shortcuts { margin-bottom:12px; }
   #accounts-footer .profile { padding:12px 0 0; }
-  html[data-theme=dark] #accounts-footer { background:#27372e; }
+  html[data-theme=dark] #accounts-footer { background:#333333; }
 }

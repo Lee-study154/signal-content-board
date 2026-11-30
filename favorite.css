@@ -4,15 +4,15 @@
   cursor:pointer; touch-action:manipulation;
 }
 .save.favorite-button svg { display:block; width:19px; height:19px; fill:transparent; stroke-width:1.8; }
-.save.favorite-button.on { color:var(--mint); }
+html[data-theme] body .save.favorite-button.on,
+html[data-theme] body .save.favorite-button.on:hover { color:var(--signal-red); }
 .save.favorite-button.on svg { fill:currentColor; }
-@media (hover:hover) { .save.favorite-button:hover { background:var(--raised); color:var(--mint); } }
-.save.favorite-button:focus-visible { outline:2px solid var(--mint); outline-offset:2px; }
+@media (hover:hover) { html[data-theme] body .save.favorite-button:hover { background:var(--raised); color:var(--signal-red); } }
+.save.favorite-button:focus-visible { outline:2px solid var(--signal-red); outline-offset:2px; }
 @media (pointer:coarse) { .save.favorite-button { width:44px; height:44px; } }
-.save.favorite-button.on, .save.favorite-button.on:hover { color:var(--mint); }
 .favorite-burst { position:fixed; z-index:90; pointer-events:none; width:0; height:0; }
-.favorite-burst i { position:absolute; left:-2px; top:-2px; width:4px; height:4px; background:var(--mint); border-radius:50%; animation:favorite-particle 500ms ease-out both; }
-.favorite-burst i:nth-child(even) { background:var(--muted); width:3px; height:3px; }
+html[data-theme] body .favorite-burst i { position:absolute; left:-2px; top:-2px; width:4px; height:4px; background:var(--signal-red); border-radius:50%; animation:favorite-particle 500ms ease-out both; }
+html[data-theme] body .favorite-burst i:nth-child(even) { background:var(--signal-red); width:3px; height:3px; }
 @keyframes favorite-particle {
   0% { transform:scale(.4); opacity:0; }
   18% { opacity:1; }

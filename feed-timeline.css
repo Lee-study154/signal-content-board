@@ -4,8 +4,8 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
-  --timeline-ink: #317858;
-  --timeline-track: #cbd8ce;
+  --timeline-ink: #676767;
+  --timeline-track: #d5d5d5;
 }
 #feed:has(> .timeline-day)::before,
 #feed.timeline-reading::after {

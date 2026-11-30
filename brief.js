@@ -7,7 +7,7 @@ function renderGitHub() {
   document.querySelector('#repo-list').innerHTML = demoRepositories.map(repo => `
     <a class="repo-row" href="${repo.url}" target="_blank" rel="noopener noreferrer">
       <div class="repo-title">${repo.name}<span>↗</span></div><p>${repo.description}</p>
-      <div class="repo-meta"><span><i style="background:${repo.color}"></i>${repo.language}</span><span>☆ ${repo.total} <small>total stars</small></span></div>
+      <div class="repo-meta"><span><i data-language="${repo.language}"></i>${repo.language}</span><span>☆ ${repo.total} <small>total stars</small></span></div>
     </a>`).join('');
   document.querySelector('#repo-ranking').innerHTML = demoRepositories.map((repo, index) => `
     <a class="repo-rank" href="${repo.url}" target="_blank" rel="noopener noreferrer" aria-label="${repo.name}, ${repo.weekly.toLocaleString()} new stars in seven days, demo">

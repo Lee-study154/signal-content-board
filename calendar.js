@@ -146,7 +146,7 @@ function renderCalendar() {
   const allDays = indexDays();
   const days = new Map([...allDays].map(([date,entries]) => [date,entries.filter(entry => visibleSources.has(entry.platform))]));
   const daySources = new Set((allDays.get(selectedDate) || []).map(entry => entry.platform));
-  $('#planner-sources').innerHTML = calendarSources.filter(name => daySources.has(name)).map(name => '<label data-source="'+name+'"><input type="checkbox" value="'+name+'" '+(visibleSources.has(name)?'checked':'')+'><span>'+name+'</span></label>').join('');
+  $('#planner-sources').innerHTML = calendarSources.filter(name => daySources.has(name)).map(name => '<label data-source="'+name+'"><input type="checkbox" value="'+name+'" '+(visibleSources.has(name)?'checked':'')+'><span class="filter-origin" aria-hidden="true">'+calendarPostIcon(name)+'</span><span>'+name+'</span></label>').join('');
   $('#planner-sources').hidden = daySources.size === 0;
   const year=calendarMonth.getFullYear(), month=calendarMonth.getMonth();
   $('#calendar-month').textContent = calendarMonth.toLocaleDateString('en-US',{month:'long',year:'numeric'});

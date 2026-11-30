@@ -38,7 +38,7 @@
 .side-nav.scroll-progress-ready:focus-visible { outline:1px solid var(--muted); outline-offset:-1px; border-radius:9px; }
 .nav-scroll-progress {
   --nav-track:color-mix(in srgb,var(--ink) 10%,transparent);
-  --nav-fill:color-mix(in srgb,#398a70 75%,var(--ink));
+  --nav-fill:color-mix(in srgb,#777777 75%,var(--ink));
   position:absolute; z-index:2; appearance:none; -webkit-appearance:none; writing-mode:vertical-lr; direction:ltr;
   width:10px; margin:0; padding:0; border:0; background:transparent; cursor:ns-resize; touch-action:none;
   transition:none;
@@ -56,7 +56,7 @@
 }
 .nav-scroll-progress::-moz-range-thumb { width:4px; height:20px; border:0; border-radius:4px; background:var(--nav-fill); }
 .nav-scroll-progress:focus-visible { outline:1px solid var(--nav-fill); outline-offset:2px; border-radius:6px; }
-html[data-theme="dark"] .nav-scroll-progress { --nav-fill:#8bbca6; }
+html[data-theme="dark"] .nav-scroll-progress { --nav-fill:#b0b0b0; }
 @media(min-width:701px) {
   .app {
     display:grid; grid-template-columns:var(--rail-open) minmax(0,1fr);

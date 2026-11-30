@@ -55,7 +55,7 @@
 .saved-drawer, .saved-dialog { color: var(--ink); border: 1.5px solid var(--ink); background: var(--surface); padding: 22px; overscroll-behavior: contain; }
 .saved-drawer { width: min(450px, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: 12px 0 0 12px; }
 .saved-dialog { width: min(620px, calc(100% - 24px)); max-height: 88dvh; border-radius: 12px; }
-.saved-drawer::backdrop, .saved-dialog::backdrop { background: rgb(21 33 23 / .38); }
+.saved-drawer::backdrop, .saved-dialog::backdrop { background: rgb(30 30 30 / .38); }
 .saved-drawer[open]::backdrop { animation:saved-backdrop-in 200ms ease-out both; }
 .saved-drawer.is-closing::backdrop { animation:saved-backdrop-out 200ms ease-in both; }
 @keyframes saved-backdrop-in { from { opacity:0; } to { opacity:1; } }
@@ -161,7 +161,7 @@
   position:fixed; inset:auto; margin:0; width:max-content; min-width:min(200px,calc(100vw - 16px));
   max-width:min(320px,calc(100vw - 16px)); background:var(--surface); border:1px solid var(--line);
   border-radius:8px; padding:5px; overflow:auto; overscroll-behavior:contain;
-  box-shadow:0 3px 0 #273e3025,0 7px 16px #22342216; color:var(--ink);
+  box-shadow:0 3px 0 #38383825,0 7px 16px #2f2f2f16; color:var(--ink);
 }
 .facet-caption { padding:5px 9px 7px; font-size:12px; font-weight:650; }
 .library-facet-menu button {

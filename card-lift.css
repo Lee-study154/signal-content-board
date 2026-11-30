@@ -38,7 +38,7 @@
   #board-page .home-brief.tilting {
     transform:perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
     transition:transform 100ms ease-out,box-shadow 260ms ease-out;
-    box-shadow:0 7px 0 #193225,0 12px 18px #19322525;
+    box-shadow:0 7px 0 #2c2c2c,0 12px 18px #2c2c2c25;
   }
   .home-brief::after {
     content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;

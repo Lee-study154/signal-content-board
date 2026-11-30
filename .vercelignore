@@ -1,0 +1,10 @@
+.git
+.gitignore
+.nojekyll
+README.md
+assets/readme
+*.test.cjs
+.env
+.env.*
+agent-inbox.json
+.agent-inbox.lock

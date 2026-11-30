@@ -1,0 +1,7 @@
+/* Transient surfaces follow the same material choice as the workspace. */
+html[data-material="solid"] :is(.topbar, .sidebar, .workspace-search-panel, .home-status-dialog, .accounts-popover, #accounts-footer),
+html[data-material="solid"] dialog::backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme="dark"] .workspace-search-panel { background: var(--surface); }

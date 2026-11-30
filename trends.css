@@ -61,10 +61,10 @@
 .weekly-chart-days:has(.weekly-day:hover) .weekly-day:not(:hover) :is(.weekly-chart-value,.weekly-chart-cursor) { opacity:0; }
 .weekly-day[aria-pressed=true] .weekly-chart-date { color:var(--ink); font-weight:650; text-decoration:underline; text-underline-offset:5px; }
 .weekly-insight { --change-color:var(--ink); margin:18px 0 0; padding:20px 0 0; border-top:1px solid var(--line); }
-.weekly-insight[data-direction=up] { --change-color:#17603e; }
-.weekly-insight[data-direction=down] { --change-color:#925000; }
-:root[data-theme=dark] .weekly-insight[data-direction=up] { --change-color:#a1e2bd; }
-:root[data-theme=dark] .weekly-insight[data-direction=down] { --change-color:#f6c76c; }
+.weekly-insight[data-direction=up] { --change-color:#4e4e4e; }
+.weekly-insight[data-direction=down] { --change-color:#585858; }
+:root[data-theme=dark] .weekly-insight[data-direction=up] { --change-color:#d1d1d1; }
+:root[data-theme=dark] .weekly-insight[data-direction=down] { --change-color:#cacaca; }
 .weekly-insight p { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; margin:0; line-height:1.5; }
 .weekly-change { color:var(--change-color); font-size:16px; font-weight:600; letter-spacing:-.3px; }
 .weekly-period-comparison { display:inline-flex; align-items:center; gap:12px; font-variant-numeric:tabular-nums; }

@@ -1,0 +1,166 @@
+/* Board and Saved build on the shell's neutral foreground, edge and surface tokens. */
+html[data-theme="light"] {
+  --reading-feature: #f7f7f7;
+  --reading-panel: #fff;
+  --reading-chart: #ededed;
+  --reading-chart-lead: #dcdcdc;
+  --reading-shadow: 0 4px 16px rgb(0 0 0 / 5%);
+  --reading-burst-red: color-mix(in srgb, #ef4444 70%, var(--ink));
+  --reading-burst-yellow: #facc15;
+}
+html[data-theme="dark"] {
+  --reading-feature: #191919;
+  --reading-panel: #111;
+  --reading-chart: #242424;
+  --reading-chart-lead: #393939;
+  --reading-shadow: none;
+  --reading-burst-red: color-mix(in srgb, #ef4444 65%, #fff);
+  --reading-burst-yellow: #facc15;
+}
+html[data-theme][data-material] #board-page .home-brief.card {
+  background: var(--reading-feature);
+  border-color: var(--rim);
+  box-shadow: var(--reading-shadow);
+}
+html[data-theme] #board-page .brief-top > :first-child {
+  color: var(--ink);
+  font-weight: 720;
+  letter-spacing: .09em;
+}
+html[data-theme] #board-page .brief-top > :last-child {
+  font-weight: 520;
+  letter-spacing: .035em;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme] #board-page .brief-emphasis,
+html[data-theme] #board-page .repo-rank > strong {
+  color: var(--reading-burst-red);
+}
+html[data-theme] #board-page .brief-emphasis-yellow,
+html[data-theme] #saved-page .saved-state:not(.tried) {
+  color: var(--ink);
+  background-image: linear-gradient(transparent 64%, var(--reading-burst-yellow) 64%, var(--reading-burst-yellow) 92%, transparent 92%);
+  background-repeat: no-repeat;
+}
+html[data-theme] #saved-page .saved-state:not(.tried) {
+  background-size: calc(100% - 24px) 1.3em;
+  background-position: center;
+}
+html[data-theme="dark"] #board-page .brief-emphasis-yellow,
+html[data-theme="dark"] #saved-page .saved-state:not(.tried) {
+  color: var(--reading-burst-yellow);
+  background-image: none;
+}
+html[data-theme] #board-page .brief-link,
+html[data-theme] .saved-button.primary {
+  border-color: transparent;
+  color: var(--on-accent);
+  background: var(--palette-accent);
+  box-shadow: none;
+}
+html[data-theme] #board-page .brief-link:hover,
+html[data-theme] .saved-button.primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--palette-accent) 83%, var(--surface));
+}
+html[data-theme][data-material] #board-page :is(.home-calendar.card,.github-trending.card,.home-shortlist.card),
+html[data-theme][data-material] #saved-page .saved-list.card {
+  background: var(--reading-panel);
+  border-color: var(--line);
+  box-shadow: var(--reading-shadow);
+}
+html[data-theme] #board-page .home-repo-expanded .rank-bar { background: var(--reading-chart); }
+html[data-theme] #board-page .home-repo-expanded .repo-rank:first-child .rank-bar {
+  background: var(--reading-chart-lead);
+  border-inline-start: 2px solid var(--ink);
+}
+html[data-theme] #board-page .rank-order { color: var(--ink); }
+html[data-theme] #board-page .repo-meta i[data-language] { background: var(--muted); }
+html[data-theme] #board-page .repo-meta i[data-language="TypeScript"] { background: var(--reading-burst-red); }
+html[data-theme] #board-page .repo-meta i[data-language="Python"] { background: var(--reading-burst-yellow); }
+html[data-theme] #board-page .home-calendar .home-deadline time[data-urgency="late"] {
+  color: var(--signal-red);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+html[data-theme] #board-page .home-calendar .home-deadline time[data-urgency="soon"] { color: var(--signal-amber); }
+html[data-theme] #sidebar-deadlines .digest-countdown[data-urgency="late"] { color: var(--signal-red); }
+html[data-theme] #sidebar-deadlines .digest-countdown[data-urgency="soon"] { color: var(--signal-amber); }
+html[data-theme] #board-page .feed-card {
+  color: var(--ink);
+  background: var(--reading-panel);
+  border-color: var(--line);
+  box-shadow: var(--reading-shadow);
+}
+html[data-theme] #board-page .feed-card:is(:hover,:focus-within) { border-color: var(--rim); }
+html[data-theme] #board-page .feed-stack > .feed-card { background: var(--surface); }
+html[data-theme] .save.favorite-button.on { background: var(--raised); }
+html[data-theme] #board-page .feed-switch { background: var(--raised); }
+html[data-theme] #board-page .feed-switch::before { background: var(--surface); border-color: var(--line); }
+html[data-theme] #board-page .feed-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 680; }
+html[data-theme] #board-page .feed-switch button[aria-pressed="false"] { color: var(--muted); font-weight: 480; }
+html[data-theme] #saved-page .saved-list-head { color: var(--muted); background: var(--raised); font-weight: 570; }
+html[data-theme] #saved-page .saved-row:focus-within { background: var(--raised); }
+@media (hover:hover) {
+  html[data-theme] #saved-page .saved-row:hover { background: var(--raised); }
+}
+html[data-theme] #saved-page :is(.saved-tag,.saved-resource-mark) { color: var(--ink); background: var(--raised); }
+html[data-theme] #saved-page .saved-collection-nav > button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--rim);
+  background: var(--selected);
+}
+html[data-theme] #saved-platforms button,
+html[data-theme] #saved-page .saved-heading .saved-button {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+html[data-theme] #saved-platforms button { background: var(--surface); }
+html[data-theme] #saved-platforms button[aria-pressed="true"] {
+  background: var(--selected);
+  border-color: var(--rim);
+  box-shadow: none;
+}
+html[data-theme] #saved-platforms button:hover,
+html[data-theme] #saved-page .saved-heading .saved-button:not(.primary):not(:disabled):hover {
+  background: var(--raised);
+  border-color: var(--rim);
+}
+html[data-theme] #saved-page .saved-heading .saved-button.primary { border-color: var(--palette-accent); }
+html[data-theme] #saved-platforms button:focus-visible,
+html[data-theme] #saved-page .saved-heading .saved-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+html[data-theme] #saved-page .facet-trigger.is-active { color: var(--ink); border-color: var(--rim); }
+html[data-theme] #saved-page .facet-trigger.is-active .facet-total { color: var(--on-accent); background: var(--palette-accent); }
+html[data-theme] #saved-page .saved-state.tried { color: var(--ink); border-color: var(--rim); font-weight: 700; }
+
+/* Keep stacked reading cards opaque so a preceding story cannot bleed through. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  @media not (prefers-reduced-transparency:reduce) {
+    html[data-theme="light"][data-material="glass"] {
+      --reading-feature: linear-gradient(125deg, rgb(255 255 255 / 96%) 8%, rgb(248 248 248 / 84%) 60%, rgb(230 230 230 / 65%));
+      --reading-panel: rgb(255 255 255 / 85%);
+      --reading-shadow: inset 0 1px #fff, 0 4px 16px rgb(0 0 0 / 5%);
+    }
+  }
+}
+/* Allan #153: one radial reflection follows the same coordinates as the tilt. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-theme="light"] #board-page .home-brief {
+    --brief-reflection: #fff 0%, rgb(255 255 255 / 88%) 16%,
+      rgb(140 140 140 / 20%) 51%, rgb(140 140 140 / 0%) 100%;
+  }
+  html[data-theme="dark"] #board-page .home-brief {
+    --brief-reflection: rgb(255 255 255 / 36%) 0%, rgb(255 255 255 / 17%) 38%,
+      rgb(255 255 255 / 0%) 100%;
+  }
+  html[data-theme] #board-page .home-brief::after {
+    background: radial-gradient(circle clamp(128px, 17vw, 240px) at var(--glare-x, 50%) var(--glare-y, 50%), var(--brief-reflection));
+    opacity: 0;
+    transition: opacity 380ms ease-out;
+  }
+  html[data-theme] #board-page .home-brief.tilting::after { opacity: 1; }
+}

@@ -1,8 +1,8 @@
 .masthead {
-  --ticker-surface:#244136;
-  --ticker-edge:#315144;
-  --ticker-text:#f2f6ef;
-  --ticker-accent:#edba84;
+  --ticker-surface:#3a3a3a;
+  --ticker-edge:#494949;
+  --ticker-text:#f5f5f5;
+  --ticker-accent:#c1c1c1;
   display:flex; align-items:center; gap:8px; min-width:0; margin:0 0 16px;
   border-block:1px solid var(--ticker-edge); background:var(--ticker-surface); color:var(--ticker-text);
 }
@@ -38,8 +38,8 @@
 @media (max-width:700px) { .main > .masthead { margin-block:18px 12px; } .masthead-run button { padding-inline:9px; } }
 
 html[data-theme="dark"] .masthead {
-  --ticker-surface:#23312c;
-  --ticker-edge:#3a4d43;
-  --ticker-text:#deebe2;
-  --ticker-accent:#dab382;
+  --ticker-surface:#2e2e2e;
+  --ticker-edge:#484848;
+  --ticker-text:#e8e8e8;
+  --ticker-accent:#b8b8b8;
 }
