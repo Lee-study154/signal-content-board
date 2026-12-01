@@ -21,7 +21,7 @@ const briefStories = briefPicks.flatMap(pick => {
   return item ? [{pick, item}] : [];
 });
 const briefItemIds = briefStories.map(({item}) => item.id);
-const coverSource = briefPicks[1].url;
+const coverSource = 'https://github.com/RSSNext/Folo#readme';
 
 function renderBriefCover() {
   const cover = document.querySelector('.home-brief');
@@ -31,8 +31,8 @@ function renderBriefCover() {
   cover.querySelector('.brief-preview-copy > p').textContent = 'Folo 保留订阅导入，Astro 修复粗体和斜体的加载过渡。另看 Claude Code 怎样读取团队的审查规则。';
   const imageLink = cover.querySelector('.brief-source');
   imageLink.href = coverSource;
-  imageLink.title = 'Signal 图解 · Astro 字体回退';
-  imageLink.querySelector('img').alt = 'Signal 图解：网页字体加载期间保留粗体和斜体';
+  imageLink.title = 'Folo · 官方产品展示图';
+  imageLink.querySelector('img').alt = 'Folo 官方 README 展示的桌面及手机阅读界面';
 }
 
 function briefContent() {
@@ -43,7 +43,7 @@ function briefContent() {
     <div class="digest-insights">${briefStories.map(({pick, item}) => `
       <article class="digest-insight"><div class="insight-kicker">${escapeHtml(pick.kicker)}<span>${escapeHtml(item.date.slice(5))}</span></div>
         <h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.summary_zh)}</p>
-        ${sourcePreview(pick.previewUrl || item.url)}
+        ${sourcePreview(item.url)}
         <div class="insight-source"><span class="platform-icon">${platformIcon(item.platform)}</span><span>${escapeHtml(displaySource(item))}</span><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>${favoriteButton(item)}</div>
       </article>`).join('')}</div>
     <div class="digest-creators"><h3>项目主页</h3>

@@ -248,11 +248,11 @@ window.SIGNAL_DEMO = {
         "产品设计",
         "排版"
       ],
-      "source": "X · @stephenhaney",
-      "url": "https://x.com/stephenhaney/status/2125620541486985640",
+      "source": "X · @forum_tokyo",
+      "url": "https://x.com/forum_tokyo/status/2125620541486985640",
       "date": "2026-11-26",
       "id": "post-c883eec166fe",
-      "summary_zh": "Paper 创始人 Stephen Haney 宣布赞助第二届 Tokyo Design Forum，活动将于 2027 年 2 月 17–19 日在东京涩谷举行。"
+      "summary_zh": "Tokyo Design Forum 宣布设计工具 Paper 成为第二届活动的官方赞助方。活动将于 2027 年 2 月 17–19 日在东京涩谷举行。"
     }
   ]
 };

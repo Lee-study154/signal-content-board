@@ -15,93 +15,165 @@ const sourcePreview = (() => {
   ]);
   const currentPreviews = new Map([
   [
-    "https://allan.xin/ai-share.html?post=p3542d208a64",
+    "https://css-tricks.com/almanac/functions/a/alpha/",
     {
-      "image": "assets/previews/pinball-ui.jpg",
-      "label": "Pinball Ui · 作者项目封面",
-      "alt": "Pinball UI · 把开关和滑块变成弹珠机零件的作者项目封面",
-      "source": "https://github.com/finktheartist/pinball-ui"
+      "image": "assets/previews/post-8ad9cc678d9e.jpg",
+      "label": "CSS-Tricks · 原文页面截图",
+      "alt": "CSS alpha() 给已有颜色加透明度，原文页面截图",
+      "source": "https://css-tricks.com/almanac/functions/a/alpha/"
     }
   ],
   [
-    "https://allan.xin/ai-share.html?post=pfd3327e02de",
+    "https://github.com/RSSNext/Folo/commit/7107b7fe1192783a4cdabfa51445d2365895d65d",
     {
-      "image": "assets/previews/soap-film-ui.jpg",
-      "label": "Soap Film Ui · 作者项目封面",
-      "alt": "Soap Film UI · 让气泡合并、变形和破裂的界面控件的作者项目封面",
-      "source": "https://github.com/finktheartist/soap-film-ui"
+      "image": "assets/previews/post-5008701dda78.jpg",
+      "label": "RSSNext/Folo · 原文页面截图",
+      "alt": "Folo 精简桌面引导，保留订阅导入，原文页面截图",
+      "source": "https://github.com/RSSNext/Folo/commit/7107b7fe1192783a4cdabfa51445d2365895d65d"
     }
   ],
   [
     "https://github.com/withastro/astro/releases/tag/astro%407.4.14",
     {
-      "image": "assets/previews/refresh-astro-type.png",
-      "label": "Signal 图解 · Astro 7.4.14 修复字体回退与内容集合缓存",
-      "alt": "Astro 7.4.14 修复字体回退与内容集合缓存的编辑图解",
+      "image": "assets/previews/post-b017cea49eaa.jpg",
+      "label": "withastro/astro · 原文页面截图",
+      "alt": "Astro 7.4.14 修复字体回退与内容集合缓存，原文页面截图",
       "source": "https://github.com/withastro/astro/releases/tag/astro%407.4.14"
     }
   ],
   [
-    "https://css-tricks.com/almanac/functions/a/alpha/",
+    "https://allan.xin/ai-share.html?post=p3542d208a64",
     {
-      "image": "assets/previews/refresh-alpha.png",
-      "label": "Signal 图解 · CSS alpha() 给已有颜色加透明度",
-      "alt": "CSS alpha() 给已有颜色加透明度的编辑图解",
-      "source": "https://css-tricks.com/almanac/functions/a/alpha/"
+      "image": "assets/previews/post-7583efe9dd77.jpg",
+      "label": "Pinball UI · 作者演示页截图",
+      "alt": "Pinball UI · 把开关和滑块变成弹珠机零件，作者演示页截图",
+      "source": "https://pinball-ui.vercel.app/gallery/"
     }
   ],
   [
     "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
     {
-      "image": "assets/previews/refresh-review-md.png",
-      "label": "Signal 图解 · Claude Code 的本地审查支持 REVIEW.md",
-      "alt": "Claude Code 的本地审查支持 REVIEW.md的编辑图解",
+      "image": "assets/previews/post-97174fffe966.jpg",
+      "label": "anthropics/claude-code · 原文页面截图",
+      "alt": "Claude Code 的本地审查支持 REVIEW.md，原文页面截图",
       "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
     }
   ],
   [
     "https://css-tricks.com/css-timeline-scope-multiple-carousels/",
     {
-      "image": "assets/previews/refresh-scroll-timeline.png",
-      "label": "Signal 图解 · 一次滚动，联动多个轮播",
-      "alt": "一次滚动，联动多个轮播的编辑图解",
+      "image": "assets/previews/post-3488bdae6b59.jpg",
+      "label": "CSS-Tricks · 原文页面截图",
+      "alt": "一次滚动，联动多个轮播，原文页面截图",
       "source": "https://css-tricks.com/css-timeline-scope-multiple-carousels/"
-    }
-  ],
-  [
-    "https://github.com/RSSNext/Folo/commit/7107b7fe1192783a4cdabfa51445d2365895d65d",
-    {
-      "image": "assets/previews/folo.jpg",
-      "label": "Folo · 官方产品展示图",
-      "alt": "Folo · 官方产品展示图",
-      "source": "https://github.com/RSSNext/Folo#readme"
     }
   ],
   [
     "https://github.com/glanceapp/glance/commit/287788a31b84e2c71996b8b0aa0f3f398b794dd1",
     {
-      "image": "assets/previews/glance-readme.jpg",
-      "label": "Glance · 项目界面",
-      "alt": "Glance · 项目界面",
-      "source": "https://github.com/glanceapp/glance#readme"
+      "image": "assets/previews/post-877b70f50a3a.jpg",
+      "label": "glanceapp/glance · 原文页面截图",
+      "alt": "Glance 天气组件把当前温度取整，原文页面截图",
+      "source": "https://github.com/glanceapp/glance/commit/287788a31b84e2c71996b8b0aa0f3f398b794dd1"
+    }
+  ],
+  [
+    "https://allan.xin/ai-share.html?post=pfd3327e02de",
+    {
+      "image": "assets/previews/post-30017be74ba2.jpg",
+      "label": "Soap Film UI · 作者演示页截图",
+      "alt": "Soap Film UI · 让气泡合并、变形和破裂的界面控件，作者演示页截图",
+      "source": "https://soap-film-ui.vercel.app/gallery/"
+    }
+  ],
+  [
+    "https://allan.xin/ai-share.html?post=p5afb1314c9b",
+    {
+      "image": "assets/previews/post-65faa2905e60.jpg",
+      "label": "NumberFlow · 作者演示页截图",
+      "alt": "NumberFlow · 让网页里的价格和数字丝滑滚动，作者演示页截图",
+      "source": "https://number-flow.barvian.me/"
+    }
+  ],
+  [
+    "https://github.com/karakeep-app/karakeep/commit/c95ec8a7264289e7fd021a286f4ffb109bf689fd",
+    {
+      "image": "assets/previews/post-1e37f1b50f5c.jpg",
+      "label": "karakeep-app/karakeep · 原文页面截图",
+      "alt": "Karakeep 网页端记住书签排序，原文页面截图",
+      "source": "https://github.com/karakeep-app/karakeep/commit/c95ec8a7264289e7fd021a286f4ffb109bf689fd"
     }
   ],
   [
     "https://github.com/DIYgod/RSSHub/commit/697320668c88e4f79a4d0e0a344785ed3e479c40",
     {
-      "image": "assets/previews/rsshub-readme.jpg",
-      "label": "RSSHub · 项目介绍",
-      "alt": "RSSHub · 项目介绍",
-      "source": "https://github.com/DIYgod/RSSHub#readme"
+      "image": "assets/previews/post-7eab3251dbb3.jpg",
+      "label": "DIYgod/RSSHub · 原文页面截图",
+      "alt": "用 RSS 订阅南山博物馆的展览与新闻，原文页面截图",
+      "source": "https://github.com/DIYgod/RSSHub/commit/697320668c88e4f79a4d0e0a344785ed3e479c40"
+    }
+  ],
+  [
+    "https://css-tricks.com/using-light-dark-without-getting-caught-out/",
+    {
+      "image": "assets/previews/post-418af8d5c425.jpg",
+      "label": "CSS-Tricks · 原文页面截图",
+      "alt": "用 light-dark() 选色时还要留意什么，原文页面截图",
+      "source": "https://css-tricks.com/using-light-dark-without-getting-caught-out/"
     }
   ],
   [
     "https://github.com/sansan0/TrendRadar/commit/c58803ce5876909935bc6357178ec2a659224952",
     {
-      "image": "assets/previews/trendradar-readme.jpg",
-      "label": "TrendRadar · 项目介绍",
-      "alt": "TrendRadar · 项目介绍",
-      "source": "https://github.com/sansan0/TrendRadar#readme"
+      "image": "assets/previews/post-d725ef22fb82.jpg",
+      "label": "sansan0/TrendRadar · 原文页面截图",
+      "alt": "TrendRadar 的配置编辑器改为双模式工作台，原文页面截图",
+      "source": "https://github.com/sansan0/TrendRadar/commit/c58803ce5876909935bc6357178ec2a659224952"
+    }
+  ],
+  [
+    "https://x.com/framer/status/2127429446772859213",
+    {
+      "image": "assets/previews/post-9967393098b1.jpg",
+      "label": "framer · 原视频 00:07",
+      "alt": "原帖视频画面：在 Framer 对话里直接调整间距、颜色和字型",
+      "source": "https://x.com/framer/status/2127429446772859213"
+    }
+  ],
+  [
+    "https://x.com/forum_tokyo/status/2125620541486985640",
+    {
+      "image": "assets/previews/post-c883eec166fe.jpg",
+      "label": "Tokyo Design Forum · 原帖配图",
+      "alt": "Tokyo Design Forum 宣布 Paper 赞助活动时发布的配图",
+      "source": "https://x.com/forum_tokyo/status/2125620541486985640"
+    }
+  ],
+  [
+    "https://x.com/framer/status/2127806697859387649",
+    {
+      "image": "assets/previews/post-9d4e61ebfea3.jpg",
+      "label": "Framer 官方教程 · Slack 操作截图",
+      "alt": "Slack 的 enterprise-leads 频道里，Framer Agent 汇总了新的联系表单线索。",
+      "source": "https://www.framer.com/blog/automations-and-connectors/"
+    }
+  ],
+  [
+    "https://x.com/benjitaylor/status/2126721158783680626",
+    {
+      "image": "assets/previews/post-4e7bdd2a48c1.jpg",
+      "label": "benjitaylor · 原视频 00:09",
+      "alt": "原帖视频画面：Benji Taylor 演示 X 的「撤销刷新」探索",
+      "source": "https://x.com/benjitaylor/status/2126721158783680626"
+    }
+  ],
+  [
+    "https://www.douyin.com/video/7713967569375350035",
+    {
+      "image": "assets/previews/post-f38649fb4864.jpg",
+      "label": "AI懵子 · 原视频 00:08",
+      "alt": "作者演示弹珠机风格前端组件的原视频画面",
+      "source": "https://www.douyin.com/video/7713967569375350035"
     }
   ]
 ]);
