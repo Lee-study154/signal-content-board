@@ -45,7 +45,7 @@
       ${liked.length ? '<div class="home-liked-list">' + liked.map(resource => `<button type="button" class="home-liked-row" data-home-resource="${esc(resource.id)}"><span class="platform-icon">${platformIcon(resource.platform)}</span><span><small>${esc(platformName(resource.platform))}</small><strong>${esc(resource.title)}</strong></span></button>`).join('') + '</div>' : '<p class="home-shortlist-empty">点推送旁的 ♡，最近喜欢的内容会出现在这里。</p>'}`;
   }
   function renderCreators() {
-    creatorPanel.innerHTML = `<div class="home-creators-heading"><h2 id="home-creators-title">People to follow<span class="dot">.</span></h2><span>示例推荐</span></div><p class="home-creators-note">围绕开源阅读、信息筛选与前端实践 · Follow 仅保存到本机关注列表</p><div>${creators.map(creator => {
+    creatorPanel.innerHTML = `<div class="home-creators-heading"><h2 id="home-creators-title">People to follow<span class="dot">.</span></h2></div><p class="home-creators-note">围绕开源阅读、信息筛选与前端实践 · Follow 仅保存到本机关注列表</p><div>${creators.map(creator => {
       const selected = followed.includes(creator.id);
       return `<article class="home-creator"><a class="home-creator-profile" href="${creator.url}" target="_blank" rel="noopener noreferrer">${creator.avatar ? `<img src="${creator.avatar}" alt="">` : `<span class="home-creator-initials" aria-hidden="true">${creator.initials}</span>`}<span><strong>${creator.name} ↗</strong><small>${creator.platform}</small></span></a><p>${creator.reason}</p><button type="button" class="home-follow ${selected ? 'is-following' : ''}" data-home-follow="${creator.id}" aria-pressed="${selected}" aria-label="${selected ? '取消本地关注' : '保存到本地关注'} ${creator.name}">${selected ? 'Following ✓' : 'Follow +'}</button></article>`;
     }).join('')}</div><p class="home-follow-feedback" role="status"></p>`;
@@ -76,7 +76,7 @@
     renderShortlist();
   });
   const trending = board.querySelector('.github-trending');
-  if (trending && typeof demoRepositories !== 'undefined') {
+  if (trending) {
     trending.classList.add('home-repo-expanded');
     const disclosure = document.createElement('button');
     disclosure.type = 'button'; disclosure.className = 'repo-disclosure';

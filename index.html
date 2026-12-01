@@ -13,30 +13,32 @@
   <script defer src="breadcrumb-motion.js?v=2"></script>
   <script defer src="vendor/sakuga-core.js?v=20261201-accents"></script>
   <script defer src="effects.js?v=20261201-saved-feedback"></script>
-  <script defer src="data.js"></script>
+  <script defer src="saved-feed-archive.js?v=20261202"></script>
+  <script defer src="data.js?v=20261202-content"></script>
   <script defer src="platforms.js?v=15"></script>
-  <script defer src="brief.js?v=20261201-red-yellow-ui"></script>
+  <script defer src="weekly-repos.js?v=20261202-content"></script>
+  <script defer src="brief.js?v=20261202-content"></script>
   <link rel="stylesheet" href="calendar-revision.css?v=20261128REVIEW">
   <script defer src="calendar-grid.js?v=20261202-calendar-dither"></script>
   <script defer src="calendar-task-edit.js?v=20261202-calendar-dither"></script>
-  <script defer src="calendar.js?v=20261202-calendar-dither"></script>
+  <script defer src="calendar.js?v=20261202-content"></script>
   <link rel="stylesheet" href="saved.css?v=20261128GREEN">
   <link rel="stylesheet" href="home-extras.css?v=20261128REVIEW">
-  <script defer src="saved-store.js?v=11"></script>
+  <script defer src="saved-store.js?v=20261202-content"></script>
   <script defer src="share-image.js?v=1"></script>
-  <script defer src="source-preview.js?v=21"></script>
+  <script defer src="source-preview.js?v=20261202-content"></script>
   <script defer src="post-expand.js?v=1"></script>
   <script defer src="saved.js?v=20261128AAA"></script>
   <script defer src="saved-import.js?v=5"></script>
   <link rel="stylesheet" href="share-intake.css?v=1">
   <script defer src="share-intake.js?v=2"></script>
   <script defer src="agent-inbox.js?v=1"></script>
-  <script defer src="trends.js?v=20261128POLISHED"></script>
+  <script defer src="trends.js?v=20261202-content"></script>
   <script defer src="lightbox.js?v=20261128DASHBOARD"></script>
   <script defer src="feed-stack.js?v=23"></script>
-  <script defer src="app.js?v=20261128AAA"></script>
+  <script defer src="app.js?v=20261202-content"></script>
   <script defer src="workspace-search.js?v=20261128AAA"></script>
-  <script defer src="home-extras.js?v=20261128REVIEW"></script>
+  <script defer src="home-extras.js?v=20261202-content"></script>
   <link rel="stylesheet" href="home-calendar.css?v=20261128GREEN">
   <script defer src="home-calendar.js?v=20261128REVIEW"></script>
   <link rel="stylesheet" href="visual-alignment.css?v=17">
@@ -129,12 +131,12 @@
       <section id="board-page" class="page">
         <div class="home-lead">
           <section class="brief card home-brief" aria-labelledby="brief-title">
-            <div class="brief-top"><span>THE 3-DAY BRIEF</span><span>NOV 18–20 · DEMO</span></div>
+            <div class="brief-top"><span>THE 3-DAY BRIEF</span><span>NOV 30 – DEC 2 · 2026</span></div>
             <div class="brief-preview-body"><div class="brief-preview-copy">
-            <h2 id="brief-title"><span class="brief-emphasis">Folo</span> 聚合订阅，<br>Horizon 筛选更新。</h2>
-            <p>本期选读两个开源阅读工具，以及一则精简界面操作的设计笔记。</p>
+            <h2 id="brief-title"><span class="brief-emphasis">Folo</span> 精简引导，<br>Astro 稳定字形。</h2>
+            <p>Folo 保留订阅导入，Astro 修复粗体和斜体的加载过渡。另看 Claude Code 怎样读取团队的审查规则。</p>
             <button class="brief-link" id="open-brief">Read the brief <b>↗</b></button>
-            </div><a class="source-figure brief-source" href="https://github.com/RSSNext/Folo#readme" target="_blank" rel="noopener noreferrer"><img src="assets/previews/folo.jpg" alt="Folo 官方 README 展示的 Mac 与 iPhone 阅读界面"></a></div>
+            </div><a class="source-figure brief-source" href="https://github.com/withastro/astro/releases/tag/astro%407.4.14" target="_blank" rel="noopener noreferrer"><img src="assets/previews/refresh-astro-type.png" alt="Signal 图解：网页字体加载期间保留粗体和斜体"></a></div>
           </section>
           <section class="home-calendar card" aria-labelledby="home-calendar-month">
             <header><h2 id="home-calendar-month" aria-live="polite"></h2><div class="mini-month-nav"><button type="button" data-home-month-step="-1" aria-label="Previous calendar month">‹</button><button type="button" data-home-month-step="1" aria-label="Next calendar month">›</button></div></header>
@@ -144,7 +146,7 @@
         </div>
         <section class="github-trending card" aria-labelledby="github-title">
           <div class="github-heading"><div><span class="platform-icon" data-brand="GitHub"></span><h2 id="github-title">GitHub Trending<span class="dot">.</span></h2></div><a href="https://github.com/trending?since=weekly" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a></div>
-          <div class="github-body"><div class="repo-list" id="repo-list"></div><div class="weekly-ranking"><div class="ranking-heading"><h3>Stars gained · 7 days</h3><span>Nov 14–20</span></div><div id="repo-ranking"></div><p class="ranking-note">演示周榜 · 总星数与七天新增星数均为示例值</p></div></div>
+          <div class="github-body"><div class="repo-list" id="repo-list"></div><div class="weekly-ranking"><div class="ranking-heading"><h3>Stars gained · 7 days</h3><span>Dec 2, 2026</span></div><div id="repo-ranking"></div><p class="ranking-note">GitHub 官方周榜前三项 · 按近七天新增星数对比</p></div></div>
         </section>
         <div class="section-heading"><h2 id="fresh-finds" tabindex="-1">Fresh finds<span class="dot">.</span></h2><div class="feed-actions"><div class="feed-switch" role="group" aria-label="Fresh finds view"><button type="button" data-feed-view="cards" aria-pressed="true">Cards</button><button type="button" data-feed-view="timeline" aria-pressed="false">Timeline</button></div></div></div>
         <div class="filters" id="filters">

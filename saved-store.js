@@ -66,9 +66,9 @@
   }
   function legacyResources() {
     const ids = read('signal-prototype-saved', []);
-    const feed = new Map((window.SIGNAL_DEMO?.items || []).map(item => [item.id, item]));
+    const feed = new Map([...(window.signalSavedArchive || []), ...(window.SIGNAL_DEMO?.items || [])].map(item => [item.id, item]));
     const recent = Array.isArray(ids) ? [...ids].reverse().map(id => feed.get(id)).filter(Boolean) : [];
-    return recent.map(item => ({id:`legacy:${item.id}`,legacyId:item.id,type:item.type,tags:item.tags || [],platform:item.platform,title:item.title,url:item.url,summary:item.summary_zh,note:'',status:'want',collectionIds:[],sources:[{title:item.title,url:item.url,author:item.source,position:'未提供',evidence:'原内容收藏 · 演示内容'}],createdAt:item.date,...state.legacyMeta[item.id]}));
+    return recent.map(item => ({id:`legacy:${item.id}`,legacyId:item.id,type:item.type,tags:item.tags || [],platform:item.platform,title:item.title,url:item.url,summary:item.summary_zh,note:'',status:'want',collectionIds:[],sources:[{title:item.title,url:item.url,author:item.source,position:'未提供',evidence:'原内容收藏'}],createdAt:item.date,...state.legacyMeta[item.id]}));
   }
   function getSnapshot() {
     refreshState();

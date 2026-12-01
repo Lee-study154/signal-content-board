@@ -153,7 +153,7 @@ document.addEventListener('click', event => {
   if (detail) {
     const item = items.find(value => value.id === detail.dataset.detail);
     if (item) {
-      openModal(`<span class="eyebrow">${escapeHtml(platformName(item.platform))} / ${escapeHtml(item.type)} · DEMO</span><h2 id="post-detail-title">${escapeHtml(item.title)}</h2>${sourcePreview(item.url)}<p>${escapeHtml(item.summary_zh)}</p><p>${item.tags.map(escapeHtml).join(' · ')}</p><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>`);
+      openModal(`<span class="eyebrow">${escapeHtml(platformName(item.platform))} / ${escapeHtml(item.type)} · ${escapeHtml(item.date)}</span><h2 id="post-detail-title">${escapeHtml(item.title)}</h2>${sourcePreview(item.url)}<p>${escapeHtml(item.summary_zh)}</p><p>${item.tags.map(escapeHtml).join(' · ')}</p><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>`);
       const dialog = $('#modal');
       dialog.setAttribute('aria-labelledby', 'post-detail-title');
       postExpansion.open(dialog, event.target.closest('button') || detail);

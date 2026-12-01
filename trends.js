@@ -148,7 +148,7 @@
     }
     if (!data.days.includes(selectedDay)) selectedDay = '';
     const topic = data.topics.find(value => value.name === selectedTopic);
-    root.innerHTML = `<div class="weekly-snapshot"><p>演示快照 <time datetime="${data.days[6]}">${periodLabel(data.days)}</time></p><span>${data.weekly.length} 条内容 · ${data.topics.length} 个主题</span></div>
+    root.innerHTML = `<div class="weekly-snapshot"><p>本期回顾 <time datetime="${data.days[6]}">${periodLabel(data.days)}</time></p><span>${data.weekly.length} 条内容 · ${data.topics.length} 个主题</span></div>
       ${topic ? `<div class="weekly-layout">
         <aside class="weekly-topics card${animateTopic ? ' is-switching' : ''}" aria-labelledby="weekly-topics-title"><h2 id="weekly-topics-title">一周主题 <span>${data.topics.length} 个</span></h2><div class="weekly-topic-list" role="group" aria-label="选择回顾主题">${data.topics.map(topicButton).join('')}</div></aside>
         <section class="weekly-content card${animateTopic ? ' is-switching' : ''}" id="weekly-topic-content" aria-labelledby="weekly-topic-title">

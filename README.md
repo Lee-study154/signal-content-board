@@ -6,7 +6,7 @@ Signal 是一个个人内容看板，把 TikTok、X、GitHub 和网站文章放�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/board-dark.png">
-  <img src="assets/readme/board-light.png" alt="Signal 首页，左侧为四页导航，中间是 Folo 和 Horizon 三天简报，右侧是月历与待办，下方是 GitHub 周榜。">
+  <img src="assets/readme/board-light.png" alt="Signal 首页，左侧为四页导航，中间是 Folo 和 Astro 三天简报，右侧是月历与待办，下方是 GitHub 周榜。">
 </picture>
 
 ## 从阅读到回看
@@ -37,9 +37,9 @@ Signal 是一个个人内容看板，把 TikTok、X、GitHub 和网站文章放�
 
 每个浏览器会话首次进入时播放点阵开场，按 Esc 可跳过；开启减少动态效果时直接进入。界面支持浅色、深色和跟随系统。桌面侧栏收起后可以拖动，按 `/` 可聚焦搜索，用方向键选择结果，按 Enter 打开。
 
-## 演示数据与保存方式
+## 本期内容与保存方式
 
-演示收录了 **2026 年 11 月 14–20 日的 18 条内容**，GitHub 周榜的星数为示例值。日历默认打开当前月份，翻到 2026 年 11 月即可按日查看这些内容。
+本期人工核对了 **2026 年 11 月 26 日至 12 月 2 日的 18 条原文**。发布日期按北京时间归档，GitHub 周榜取自 12 月 2 日 02:59 的官方页面。Trends 与 Calendar 使用同一批原文，Saved 保留每位访客自己的收藏和集合。
 
 收藏、备注、集合、待办和偏好使用浏览器的 `localStorage` 保存。其他访客有各自的记录，更换浏览器或访问域名也会使用独立的存储。实际来源采集、每三天自动更新、Grok 接入和跨设备同步仍待接入。
 

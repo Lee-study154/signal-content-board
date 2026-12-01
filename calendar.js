@@ -136,7 +136,7 @@ function renderSelectedDay(entries,tasks) {
     const when = item ? item.type : resource.createdAt.includes('T') ? agendaTime.format(new Date(resource.createdAt)) : 'Shared';
     const source = item ? displaySource(item) : '';
     const attribution = source.startsWith(platform+' · ') ? source.slice(platform.length+3) : source === platform ? '' : source;
-    const caption = [attribution, item ? 'Demo' : '主动分享'].filter(Boolean).join(' · ');
+    const caption = [attribution, item ? item.type : '主动分享'].filter(Boolean).join(' · ');
     return '<div class="day-update-row" data-source="'+escapeHtml(platform)+'"><span class="agenda-when">'+escapeHtml(when)+'</span><button class="day-update" '+attr+'><span class="planner-copy"><strong>'+escapeHtml(title)+'</strong><small class="agenda-source">'+calendarPostIcon(platform)+'<span>'+escapeHtml(caption)+'</span></small></span></button>'+sourcePreview((item || resource).url, true)+(item?favoriteButton(item):'')+'</div>';
   }).join('') || (covered.length ? '' : '<p class="agenda-empty">这一天没有收录内容或待办。</p>');
   $('#todo-end').min = $('#todo-start').value;
@@ -153,7 +153,7 @@ function renderCalendar() {
   const monthKey = dateKey(calendarMonth).slice(0,7);
   const monthEntries = [...days].filter(([key]) => key.startsWith(monthKey)).flatMap(([,entries]) => entries);
   const sharedCount = monthEntries.filter(entry => entry.resource).length;
-  $('#calendar-summary').textContent = (plannerPreview?'日历示例 · ':'')+sharedCount+' 条分享 · '+(monthEntries.length-sharedCount)+' 条演示推送';
+  $('#calendar-summary').textContent = (plannerPreview?'日历示例 · ':'')+sharedCount+' 条分享 · '+(monthEntries.length-sharedCount)+' 条精选内容';
   const start = new Date(year, month, 1, 12);
   const mondayOffset = (start.getDay() + 6) % 7;
   const weekCount = Math.ceil((mondayOffset + new Date(year, month + 1, 0).getDate()) / 7);

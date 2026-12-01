@@ -1,2 +1,258 @@
-/* Demo snapshot; edit data.json, then run build.py. */
-window.SIGNAL_DEMO = {"asOf":"2026-11-20T12:00:00+08:00","items":[{"id":"01","platform":"Websites","type":"Article","title":"让 Agent 帮你筛选信息，而不是制造更多信息","tags":["智能体","信息管理"],"summary_zh":"从“收集一切”转向“只留下有用的”。用来源筛选、语义去重和中文摘要，把分散的信息整理成一个真正读得完的内容流。","source":"Anthropic","url":"https://www.anthropic.com/engineering","date":"2026-11-20","art":"agent","featured":true},{"id":"02","platform":"GitHub","type":"Repo","title":"RSSNext / Folo","description":"把文章、视频和社媒，放进同一个阅读空间。","tags":["开源","信息管理"],"summary_zh":"Folo 是一个开源的多平台阅读应用，为文章、图片、视频提供不同阅读布局，并支持摘要与翻译。这里展示的是项目介绍示例，并非实时周榜名次。","source":"GitHub","url":"https://github.com/RSSNext/Folo","date":"2026-11-20","art":"repo","stars":"39.3k"},{"id":"03","platform":"X","type":"Post","title":"The best interface is the one that gets out of your way.","tags":["产品设计","交互"],"summary_zh":"好的界面让内容站到前面。减少重复标签、把次要动作放进详情，再用排版和间距表达关系，让用户更快找到需要的信息。","source":"X · Design notes","url":"https://x.com/","date":"2026-11-19","art":"quote"},{"id":"04","platform":"Douyin","type":"Video","title":"一个人的工作流，也可以井井有条","tags":["工作流","效率"],"summary_zh":"演示用内容：把收集、筛选、摘要和回顾拆成四个步骤。人工决定关注什么，Agent 处理重复整理，最终在一个页面阅读。","source":"Douyin · 工作流笔记","url":"https://www.douyin.com/","date":"2026-11-19","art":"video","duration":"03:42"},{"id":"05","platform":"GitHub","type":"Repo","title":"Thysrael / Horizon","description":"从多个来源中，选出值得读的那一部分。","tags":["智能体","开源"],"summary_zh":"支持多来源聚合、评分筛选、去重和双语简报。适合作为 Agent 处理信息的参考，本演示不声称已经接入采集。","source":"GitHub","url":"https://github.com/Thysrael/Horizon","date":"2026-11-19","stars":"14.8k"},{"id":"06","platform":"Websites","type":"Article","title":"留白不是空白，是阅读的节奏","tags":["产品设计","排版"],"summary_zh":"演示用设计笔记：用一致的内边距、克制的字级和充足的行距组织信息。留白帮助区分内容组，也让高密度卡片保留呼吸感。","source":"Design notes","url":"https://allan.xin/","date":"2026-11-18","art":"type"},{"id":"07","platform":"X","type":"Post","title":"Small tools. Clear boundaries. Better agents.","tags":["智能体","工作流"],"summary_zh":"把工具做小、把任务边界写清楚，通常比不断扩充工具列表更有用。让 Agent 知道何时完成，也知道什么时候应该停下来。","source":"X · Agent notes","url":"https://x.com/","date":"2026-11-18"},{"id":"08","platform":"Douyin","type":"Video","title":"从灵感到界面：一张卡片的诞生","tags":["产品设计","前端"],"summary_zh":"演示用内容：从信息优先级开始，依次确定标题、内容类型、主题与来源。用黑色边框和硬阴影建立清晰轮廓，再用薄荷绿点出重点。","source":"Douyin · 界面实验室","url":"https://www.douyin.com/","date":"2026-11-18","art":"layout","duration":"05:16"},{"id":"09","platform":"GitHub","type":"Repo","title":"glanceapp / glance","description":"一个轻量、可配置的信息看板。","tags":["开源","前端"],"summary_zh":"Glance 使用多列布局组织 RSS、视频和新闻等组件。值得参考的是各类内容的密度与分区方式。","source":"GitHub","url":"https://github.com/glanceapp/glance","date":"2026-11-17","stars":"38.3k"},{"id":"10","platform":"Websites","type":"Article","title":"动效应该帮助理解，而不是打断阅读","tags":["交互","前端"],"summary_zh":"演示用设计笔记：切换让用户看清状态变化，悬停提示可操作性，视差只出现在装饰层。内容阅读区保持稳定，也尊重减少动态效果的系统偏好。","source":"Motion notes","url":"https://allan.xin/?library=motion&scope=motion&dict-category=lp&section=dictionary","date":"2026-11-17","art":"motion"},{"id":"11","platform":"X","type":"Post","title":"Collect less. Connect more.","tags":["信息管理","效率"],"summary_zh":"信息的价值来自连接与应用。围绕主题把不同来源的内容放到一起，比单纯积累更多书签更容易形成新的理解。","source":"X · Reading notes","url":"https://x.com/","date":"2026-11-17","art":"quote"},{"id":"12","platform":"Douyin","type":"Video","title":"让重复的整理工作，交给自动化","tags":["工作流","智能体"],"summary_zh":"演示用内容：以固定周期检查来源，先去重再生成摘要。更新前执行留存规则，让看板保持轻量，也避免数据文件无限增长。","source":"Douyin · 效率手册","url":"https://www.douyin.com/","date":"2026-11-16","art":"video","duration":"04:08"},{"id":"13","platform":"GitHub","type":"Repo","title":"DIYgod / RSSHub","description":"把分散的网站，连接成可订阅的来源。","tags":["开源","信息管理"],"summary_zh":"RSSHub 为大量网站提供订阅路由。具体账号或平台的可用性需要按路由核查，平台热榜不等于指定账号更新。","source":"GitHub","url":"https://github.com/DIYgod/RSSHub","date":"2026-11-16","stars":"47.1k"},{"id":"14","platform":"Websites","type":"Article","title":"用主题连接内容，用平台找到出处","tags":["信息管理","产品设计"],"summary_zh":"演示用产品笔记：平台导航负责限定来源，主题搜索负责把不同来源联系起来。两种组织方式共享一组内容，避免重复分类和重复录入。","source":"Product notes","url":"https://designeer.xyz/inspiration","date":"2026-11-16"},{"id":"15","platform":"X","type":"Post","title":"Motion is a conversation between states.","tags":["交互","产品设计"],"summary_zh":"动效解释从哪里来、到哪里去。过滤、展开和关闭都需要清晰的起止状态，持续时间要短，反馈要确定。","source":"X · Motion notes","url":"https://x.com/","date":"2026-11-15","art":"motion"},{"id":"16","platform":"Douyin","type":"Video","title":"给数字生活做一次减法","tags":["效率","信息管理"],"summary_zh":"演示用内容：删去不再关注的来源，把更新压缩成每三天一次回顾。只保留最近七天内容，让阅读从无止境的滚动变成有边界的选择。","source":"Douyin · 数字生活","url":"https://www.douyin.com/","date":"2026-11-15","art":"layout","duration":"02:58"},{"id":"17","platform":"GitHub","type":"Repo","title":"sansan0 / TrendRadar","description":"热榜、订阅与 AI 筛选，组成一份简报。","tags":["开源","智能体"],"summary_zh":"TrendRadar 提供热榜与 RSS 聚合、筛选、翻译及推送能力。本演示将其作为公开项目参考，不将热榜能力等同于指定账号订阅。","source":"GitHub","url":"https://github.com/sansan0/TrendRadar","date":"2026-11-14","stars":"63.7k"},{"id":"18","platform":"Websites","type":"Article","title":"一个看板，留住真正值得读的东西","tags":["信息管理","工作流"],"summary_zh":"演示用产品笔记：内容系统的目标是支持回顾和使用。限制时间窗口与每个平台的数量，可以保持轻量；重要内容可以在原始来源中继续阅读。","source":"Reading notes","url":"https://folo.is/","date":"2026-11-14","art":"type"}]};
+/* Editorial snapshot. Publication dates use Asia/Shanghai. */
+window.SIGNAL_DEMO = {
+  "asOf": "2026-12-02T03:03:00+08:00",
+  "items": [
+    {
+      "platform": "GitHub",
+      "type": "Release",
+      "title": "Astro 7.4.14 修复字体回退与内容集合缓存",
+      "tags": [
+        "前端",
+        "排版"
+      ],
+      "source": "withastro/astro",
+      "url": "https://github.com/withastro/astro/releases/tag/astro%407.4.14",
+      "date": "2026-12-02",
+      "id": "post-b017cea49eaa",
+      "summary_zh": "更新修复了网页字体加载期间粗体、斜体回退为普通字形的问题，以及同时修改内容集合 schema 和数据文件时仍沿用旧解析结果的情况。"
+    },
+    {
+      "platform": "Websites",
+      "type": "Article",
+      "title": "CSS alpha() 给已有颜色加透明度",
+      "tags": [
+        "前端",
+        "产品设计"
+      ],
+      "source": "CSS-Tricks",
+      "url": "https://css-tricks.com/almanac/functions/a/alpha/",
+      "date": "2026-12-02",
+      "id": "post-8ad9cc678d9e",
+      "summary_zh": "CSS-Tricks 新增函数条目，说明如何用 alpha() 在现有颜色的基础上调整透明度，适合查阅遮罩和叠层的配色写法。"
+    },
+    {
+      "platform": "X",
+      "type": "Post",
+      "title": "Framer Agent 的六个网站自动化用法",
+      "tags": [
+        "智能体",
+        "工作流"
+      ],
+      "source": "X · @framer",
+      "url": "https://x.com/framer/status/2127806697859387649",
+      "date": "2026-12-02",
+      "id": "post-9d4e61ebfea3",
+      "summary_zh": "Framer 的演示从 SEO 检查讲到把新线索推送到 Slack，展示自动化与连接器如何处理网站日常事务。"
+    },
+    {
+      "platform": "GitHub",
+      "type": "Commit",
+      "title": "Folo 精简桌面引导，保留订阅导入",
+      "tags": [
+        "信息管理",
+        "产品设计"
+      ],
+      "source": "RSSNext/Folo",
+      "url": "https://github.com/RSSNext/Folo/commit/7107b7fe1192783a4cdabfa51445d2365895d65d",
+      "date": "2026-12-01",
+      "id": "post-5008701dda78",
+      "summary_zh": "桌面端源码移除了首次引导中的 AI 对话步骤，仍保留功能概览、导入步骤和设置中的 AI 按钮开关。"
+    },
+    {
+      "platform": "Websites",
+      "type": "Article",
+      "title": "Pinball UI · 把开关和滑块变成弹珠机零件",
+      "tags": [
+        "交互",
+        "产品设计"
+      ],
+      "source": "Allan · AI 分享",
+      "url": "https://allan.xin/ai-share.html?post=p3542d208a64",
+      "date": "2026-12-01",
+      "id": "post-7583efe9dd77",
+      "summary_zh": "7 个弹珠机主题控件：钢珠开关、灯轨滑块、弹射确认按钮等，支持复制代码和 AI 接入提示词。"
+    },
+    {
+      "platform": "Websites",
+      "type": "Article",
+      "title": "Soap Film UI · 让气泡合并、变形和破裂的界面控件",
+      "tags": [
+        "交互",
+        "前端"
+      ],
+      "source": "Allan · AI 分享",
+      "url": "https://allan.xin/ai-share.html?post=pfd3327e02de",
+      "date": "2026-12-01",
+      "id": "post-30017be74ba2",
+      "summary_zh": "8 个肥皂膜主题控件，用虹彩、流体和气泡变化表现滑动、确认、菜单与通知。"
+    },
+    {
+      "platform": "GitHub",
+      "type": "Release",
+      "title": "Claude Code 的本地审查支持 REVIEW.md",
+      "tags": [
+        "智能体",
+        "工作流"
+      ],
+      "source": "anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+      "date": "2026-12-01",
+      "id": "post-97174fffe966",
+      "summary_zh": "2.1.333 让本地 /code-review 遵循默认分支根目录的 REVIEW.md；同一工作流中也能单独停止某个运行中的 agent，让其他 agent 继续。"
+    },
+    {
+      "platform": "X",
+      "type": "Post",
+      "title": "在 Framer 对话里直接调整间距、颜色和字型",
+      "tags": [
+        "产品设计",
+        "智能体"
+      ],
+      "source": "X · @framer",
+      "url": "https://x.com/framer/status/2127429446772859213",
+      "date": "2026-11-30",
+      "id": "post-9967393098b1",
+      "summary_zh": "请求视觉调整时，聊天窗口会给出交互控件，让设计师边看边细调间距、颜色和字体。"
+    },
+    {
+      "platform": "Websites",
+      "type": "Article",
+      "title": "一次滚动，联动多个轮播",
+      "tags": [
+        "前端",
+        "交互"
+      ],
+      "source": "CSS-Tricks",
+      "url": "https://css-tricks.com/css-timeline-scope-multiple-carousels/",
+      "date": "2026-11-30",
+      "id": "post-3488bdae6b59",
+      "summary_zh": "文章用 timeline-scope 说明如何让共享作用域中的多个元素读取同一滚动时间线，用一次滚动驱动多处动画。"
+    },
+    {
+      "platform": "GitHub",
+      "type": "Commit",
+      "title": "Glance 天气组件把当前温度取整",
+      "tags": [
+        "产品设计",
+        "开源"
+      ],
+      "source": "glanceapp/glance",
+      "url": "https://github.com/glanceapp/glance/commit/287788a31b84e2c71996b8b0aa0f3f398b794dd1",
+      "date": "2026-11-30",
+      "id": "post-877b70f50a3a",
+      "summary_zh": "Glance 合并了一项很小的看板改动：天气组件显示取整后的当前温度，减少一眼浏览天气时的数字噪声。"
+    },
+    {
+      "platform": "GitHub",
+      "type": "Commit",
+      "title": "Karakeep 网页端记住书签排序",
+      "tags": [
+        "信息管理",
+        "产品设计"
+      ],
+      "source": "karakeep-app/karakeep",
+      "url": "https://github.com/karakeep-app/karakeep/commit/c95ec8a7264289e7fd021a286f4ffb109bf689fd",
+      "date": "2026-11-30",
+      "id": "post-1e37f1b50f5c",
+      "summary_zh": "网页端合入了保存书签排序偏好的改动。对会反复打开收藏库的人来说，回访时不必重新选择排列方式。"
+    },
+    {
+      "platform": "Douyin",
+      "type": "Video",
+      "title": "挖到5个神仙前端组件库！",
+      "tags": [
+        "前端",
+        "交互"
+      ],
+      "source": "Douyin · AI懵子",
+      "url": "https://www.douyin.com/video/7713967569375350035",
+      "date": "2026-11-30",
+      "id": "post-f38649fb4864",
+      "summary_zh": "AI懵子把五套可试玩的控件放在同一期视频里，从弹珠机钢珠、切开水果、肥皂膜到复古桌面与沙盘，配套文章提供各组代码和接入链接。"
+    },
+    {
+      "platform": "Websites",
+      "type": "Article",
+      "title": "NumberFlow · 让网页里的价格和数字丝滑滚动",
+      "tags": [
+        "交互",
+        "前端"
+      ],
+      "source": "Allan · AI 分享",
+      "url": "https://allan.xin/ai-share.html?post=p5afb1314c9b",
+      "date": "2026-11-29",
+      "id": "post-65faa2905e60",
+      "summary_zh": "专门处理数字变化过渡的开源组件，切价格、刷计数和拖滑块时每位数字都会自然滚动。"
+    },
+    {
+      "platform": "X",
+      "type": "Post",
+      "title": "Benji Taylor 演示 X 的「撤销刷新」探索",
+      "tags": [
+        "交互",
+        "产品设计"
+      ],
+      "source": "X · @benjitaylor",
+      "url": "https://x.com/benjitaylor/status/2126721158783680626",
+      "date": "2026-11-29",
+      "id": "post-4e7bdd2a48c1",
+      "summary_zh": "这项正在探索的交互可让用户点一下，回到刷新之前看的内容。作者随帖演示，并征集其他使用体验改进建议。"
+    },
+    {
+      "platform": "GitHub",
+      "type": "Commit",
+      "title": "用 RSS 订阅南山博物馆的展览与新闻",
+      "tags": [
+        "信息管理",
+        "开源"
+      ],
+      "source": "DIYgod/RSSHub",
+      "url": "https://github.com/DIYgod/RSSHub/commit/697320668c88e4f79a4d0e0a344785ed3e479c40",
+      "date": "2026-11-28",
+      "id": "post-7eab3251dbb3",
+      "summary_zh": "RSSHub 合入南山博物馆新闻和展览路由。把机构更新变成可以放进阅读器的一条订阅，是这周信息聚合的具体例子。"
+    },
+    {
+      "platform": "Websites",
+      "type": "Article",
+      "title": "用 light-dark() 选色时还要留意什么",
+      "tags": [
+        "前端",
+        "产品设计"
+      ],
+      "source": "CSS-Tricks",
+      "url": "https://css-tricks.com/using-light-dark-without-getting-caught-out/",
+      "date": "2026-11-28",
+      "id": "post-418af8d5c425",
+      "summary_zh": "CSS-Tricks 引介 Martin Underhill 关于 light-dark() 的文章，从用户偏好与渲染行为重新审视站点的浅深色选择。"
+    },
+    {
+      "platform": "GitHub",
+      "type": "Commit",
+      "title": "TrendRadar 的配置编辑器改为双模式工作台",
+      "tags": [
+        "产品设计",
+        "信息管理"
+      ],
+      "source": "sansan0/TrendRadar",
+      "url": "https://github.com/sansan0/TrendRadar/commit/c58803ce5876909935bc6357178ec2a659224952",
+      "date": "2026-11-26",
+      "id": "post-d725ef22fb82",
+      "summary_zh": "这次源码更新加入分栏工作台、悬停语言切换、顶部进度和阶段侧栏。适合观察复杂配置如何分步呈现。"
+    },
+    {
+      "platform": "X",
+      "type": "Post",
+      "title": "Paper 将参与 Tokyo Design Forum 2027",
+      "tags": [
+        "产品设计",
+        "排版"
+      ],
+      "source": "X · @stephenhaney",
+      "url": "https://x.com/stephenhaney/status/2125620541486985640",
+      "date": "2026-11-26",
+      "id": "post-c883eec166fe",
+      "summary_zh": "Paper 创始人 Stephen Haney 宣布赞助第二届 Tokyo Design Forum，活动将于 2027 年 2 月 17–19 日在东京涩谷举行。"
+    }
+  ]
+};
