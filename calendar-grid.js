@@ -45,7 +45,7 @@ function calendarWeek(dates, month, days, tasks) {
   const keys = dates.map(dateKey), first = keys[0], last = keys[6];
   const weekTasks = tasks.filter(task => task.start <= last && task.end >= first)
     .sort((a,b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end));
-  const laneEnds = [], laneCounts = Array(7).fill(0), hidden = Array(7).fill(0);
+  const laneEnds = [], laneCounts = Array(7).fill(0);
   const bars = weekTasks.map(task => {
     const start = task.start <= first ? 0 : keys.indexOf(task.start);
     const end = task.end >= last ? 6 : keys.indexOf(task.end);
@@ -53,17 +53,15 @@ function calendarWeek(dates, month, days, tasks) {
     if (lane < 0) lane = laneEnds.length;
     laneEnds[lane] = end;
     for (let i=start; i<=end; i++) {
-      if (lane < 2) laneCounts[i] = Math.max(laneCounts[i],lane+1);
-      else hidden[i]++;
+      laneCounts[i] = Math.max(laneCounts[i], lane + 1);
     }
-    if (lane >= 2) return '';
     const classes = ['range-bar', task.start < first ? 'from-previous' : '', task.end > last ? 'to-next' : '', task.done ? 'done' : ''].join(' ');
     return '<span aria-hidden="true" class="'+classes+'" style="grid-column:'+(start+1)+' / '+(end+2)+';grid-row:'+(lane+1)+'">'+escapeHtml(task.title)+'</span>';
   }).join('');
   const cells = dates.map((date,index) => {
     const key = keys[index], active = key === selectedDate, entries = days.get(key) || [];
     const count = Math.min(entries.length, Math.max(1,3-laneCounts[index]),2);
-    const more = hidden[index]+entries.length-count;
+    const more = entries.length-count;
     const names = weekTasks.filter(task=>task.start <= key && task.end >= key).map(task=>task.title);
     const rows = entries.slice(0,count).map(calendarPostRow).join('');
     const label = [key,names.length+' 项待办',entries.length+' 条内容',...names,...entries.slice(0,count).map(entry=>entry.title+' · '+entry.platform)].join('，');

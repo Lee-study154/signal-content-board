@@ -104,7 +104,7 @@ function renderChecklist() {
       const dueToday = !done && date === today;
       const stamp = date === today ? '今天' : date.slice(5).replace('-', '/');
       const status = late ? '逾期 · ' + stamp : dueToday ? '今天到期' : stamp;
-      return '<label class="todo-item '+(done ? 'done' : '')+'"><input type="checkbox" data-task-index="'+index+'" '+(done ? 'checked' : '')+'><span>'+escapeHtml(title)+'</span><time class="'+(late?'late':dueToday?'due':'')+'" datetime="'+date+'">'+status+'</time></label>';
+      return '<div class="task-edit-checklist-row"><label class="todo-item '+(done ? 'done' : '')+'"><input type="checkbox" data-task-index="'+index+'" '+(done ? 'checked' : '')+'><span>'+escapeHtml(title)+'</span><time class="'+(late?'late':dueToday?'due':'')+'" datetime="'+date+'">'+status+'</time></label>'+taskEditButton(index,title)+'</div>';
     }).join('');
     return '<section class="checklist-group"><header><h3>'+escapeHtml(name)+'</h3><span>'+finished+' / '+tasks.length+' 已完成</span></header>'+lines+'</section>';
   });
@@ -129,7 +129,7 @@ function renderSelectedDay(entries,tasks) {
   $('#selected-tasks').innerHTML = covered.map(({title,start,end,done,index}) => {
     const stamp = taskDate.formatRange(new Date(start+'T12:00:00'),new Date(end+'T12:00:00'));
     const task = index === undefined ? '<span class="sample-task">示例</span>' : '<input type="checkbox" data-task-index="'+index+'" '+(done?'checked':'')+' aria-label="'+escapeHtml(title)+'">';
-    return '<div class="day-task-row"><span class="agenda-when">All day</span><span class="planner-copy"><strong>'+escapeHtml(title)+'</strong><small>Task · '+stamp+'</small></span>'+task+'</div>';
+    return '<div class="day-task-row"><span class="agenda-when">All day</span><span class="planner-copy"><strong>'+escapeHtml(title)+'</strong><small>Task · '+stamp+'</small></span>'+(index === undefined ? '' : taskEditButton(index,title))+task+'</div>';
   }).join('');
   $('#day-content').innerHTML = entries.map(({item, resource, platform, title}) => {
     const attr = item ? 'data-detail="'+escapeHtml(item.id)+'"' : 'data-saved-resource="'+escapeHtml(resource.id)+'"';
@@ -219,6 +219,8 @@ function setupCalendar() {
     go('calendar'); selectDay(event.detail.date);
   });
   $('#calendar-page').addEventListener('click',event=>{
+    const edit=event.target.closest('[data-task-edit]');
+    if (edit) { openTaskEditor(edit); return; }
     const day=event.target.closest('[data-date]');
     if (day) {
       selectDay(day.dataset.date);

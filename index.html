@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script src="board-appearance.js?v=4"></script>
+  <script src="intro-dither.js?v=20261202-calendar-dither"></script>
   <title>Signal — Your content workspace</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="refined.css?v=3">
@@ -16,8 +17,9 @@
   <script defer src="platforms.js?v=15"></script>
   <script defer src="brief.js?v=20261201-red-yellow-ui"></script>
   <link rel="stylesheet" href="calendar-revision.css?v=20261128REVIEW">
-  <script defer src="calendar-grid.js?v=20261128AAA"></script>
-  <script defer src="calendar.js?v=20261128REVIEW"></script>
+  <script defer src="calendar-grid.js?v=20261202-calendar-dither"></script>
+  <script defer src="calendar-task-edit.js?v=20261202-calendar-dither"></script>
+  <script defer src="calendar.js?v=20261202-calendar-dither"></script>
   <link rel="stylesheet" href="saved.css?v=20261128GREEN">
   <link rel="stylesheet" href="home-extras.css?v=20261128REVIEW">
   <script defer src="saved-store.js?v=11"></script>
@@ -72,8 +74,18 @@
   <link rel="stylesheet" href="mono-reading.css?v=20261201-red-yellow-ui">
   <link rel="stylesheet" href="mono-analytics.css?v=20261201-red-yellow-ui">
   <link rel="stylesheet" href="mono-material.css">
+  <link rel="stylesheet" href="calendar-task-lanes.css?v=20261202-calendar-dither">
+  <link rel="stylesheet" href="calendar-task-edit.css?v=20261202-calendar-dither">
+  <link rel="stylesheet" href="intro-dither.css?v=20261202-calendar-dither">
 </head>
 <body>
+<div id="signal-intro" aria-label="Signal 开场动画" hidden>
+  <div class="intro-lockup">
+    <span class="intro-label">Signal</span>
+    <span id="intro-percent" aria-hidden="true">0%</span>
+    <div class="intro-track" role="progressbar" aria-label="开场播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="intro-fill"></span><span class="intro-tip"></span></div>
+  </div>
+</div>
 <div class="app">
     <header class="topbar">
       <div class="workspace-bar">

@@ -1,0 +1,16 @@
+/* Reserve the same header and lane heights used by the overlaid task bars. */
+#calendar-page .calendar-week .calendar-day {
+  display: grid;
+  grid-template-rows: var(--header) max-content;
+  align-content: start;
+  align-items: start;
+  padding-top: 0;
+}
+
+#calendar-page .calendar-week .day-number {
+  margin-top: 4px;
+}
+
+#calendar-page .calendar-week .month-previews {
+  margin-top: calc(var(--lanes) * var(--range-height) + 2px);
+}
