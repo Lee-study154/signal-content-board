@@ -31,11 +31,40 @@ function refreshFavoriteButtons() {
     button.title = selected ? 'Remove from Saved' : 'Save to Saved';
   });
 }
+const feedKeyphrases = new Map([
+  ['post-b017cea49eaa', '字体回退'],
+  ['post-8ad9cc678d9e', '加透明度'],
+  ['post-9d4e61ebfea3', '网站自动化'],
+  ['post-5008701dda78', '精简桌面引导'],
+  ['post-7583efe9dd77', '弹珠机零件'],
+  ['post-30017be74ba2', '气泡合并'],
+  ['post-97174fffe966', 'REVIEW.md'],
+  ['post-9967393098b1', '间距、颜色和字型'],
+  ['post-3488bdae6b59', '联动多个轮播'],
+  ['post-877b70f50a3a', '温度取整'],
+  ['post-1e37f1b50f5c', '书签排序'],
+  ['post-f38649fb4864', '前端组件库'],
+  ['post-65faa2905e60', '丝滑滚动'],
+  ['post-4e7bdd2a48c1', '撤销刷新'],
+  ['post-7eab3251dbb3', 'RSS 订阅'],
+  ['post-418af8d5c425', 'light-dark()'],
+  ['post-d725ef22fb82', '双模式工作台'],
+  ['post-c883eec166fe', 'Tokyo Design Forum']
+]);
+function feedTitle(item) {
+  const title = String(item.title ?? '');
+  const phrase = feedKeyphrases.get(item.id);
+  const start = phrase ? title.indexOf(phrase) : -1;
+  if (start < 0) return escapeHtml(title);
+  const before = escapeHtml(title.slice(0, start));
+  const after = escapeHtml(title.slice(start + phrase.length));
+  return `${before}<span class="feed-keyphrase">${escapeHtml(phrase)}</span>${after}`;
+}
 function card(item) {
   return `<article class="feed-card">
     <div class="feed-meta"><span class="platform-icon">${platformIcon(item.platform)}</span><span>${escapeHtml(displaySource(item))} · ${escapeHtml(item.type)}</span>${favoriteButton(item)}</div>
     ${sourcePreview(item.url, true)}
-    <h3><button data-detail="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></h3>
+    <h3><button data-detail="${escapeHtml(item.id)}">${feedTitle(item)}</button></h3>
     <div class="summary-hover"><b>SUMMARY</b><p>${escapeHtml(item.summary_zh)}</p><span>点击标题查看详情 ↗</span></div>
     <div class="feed-bottom">${item.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}<span class="feed-date">${escapeHtml(item.date.slice(5))}</span></div>
   </article>`;

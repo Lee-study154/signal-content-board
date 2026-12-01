@@ -36,6 +36,22 @@ function renderCardStacks(entries) {
   function schedule() {
     if (stacks.length && motion.matches && !frame) frame = requestAnimationFrame(paint);
   }
+  const markerObserver = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('marker-pending');
+      markerObserver.unobserve(entry.target);
+    }
+  }, { rootMargin:'0px 0px -12% 0px' });
+
+  function watchMarkers() {
+    if (!markerObserver) return;
+    markerObserver.disconnect();
+    for (const phrase of feed.querySelectorAll('.feed-keyphrase')) {
+      phrase.classList.add('marker-pending');
+      markerObserver.observe(phrase);
+    }
+  }
   function refresh() {
     stacks = [...feed.querySelectorAll('.feed-stack')].map(element => {
       const style = getComputedStyle(element);
@@ -48,7 +64,8 @@ function renderCardStacks(entries) {
     }
     schedule();
   }
-  new MutationObserver(refresh).observe(feed, {childList:true});
+  new MutationObserver(() => { watchMarkers(); refresh(); }).observe(feed, {childList:true});
+  watchMarkers();
   new ResizeObserver(refresh).observe(feed);
   motion.addEventListener('change', refresh);
   window.addEventListener('scroll', schedule, {passive:true});
