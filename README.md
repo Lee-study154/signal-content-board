@@ -66,5 +66,5 @@ python3 -m http.server 8765 --bind 127.0.0.1
 在浏览器打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)。使用支持内置测试运行器的 Node.js，可运行现有测试。
 
 ```sh
-node --test *.test.cjs
+node --test src/*.test.cjs
 ```
