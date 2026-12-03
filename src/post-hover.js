@@ -10,9 +10,13 @@
   panel.className = 'post-hover-preview';
   panel.id = 'post-hover-preview';
   panel.hidden = true;
-  panel.innerHTML = '<div class="post-hover-media"><img alt=""><video class="post-hover-video" muted loop playsinline preload="metadata" hidden></video><span class="post-hover-badge" hidden>PREVIEW</span></div><figcaption></figcaption><p hidden></p>';
+  panel.innerHTML = '<div class="post-hover-media"><img alt=""><video class="post-hover-video" autoplay muted loop playsinline preload="auto" referrerpolicy="no-referrer" hidden></video><span class="post-hover-badge" hidden>PREVIEW</span></div><figcaption></figcaption><p hidden></p>';
   const picture = panel.querySelector('img');
   const video = panel.querySelector('video');
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.loop = true;
   const badge = panel.querySelector('.post-hover-badge');
   const caption = panel.querySelector('figcaption');
   const summary = panel.querySelector('p');
@@ -24,10 +28,7 @@
     video.pause();
     video.hidden = true;
     badge.hidden = true;
-    if (video.getAttribute('src')) {
-      video.removeAttribute('src');
-      video.load();
-    }
+    if (video.getAttribute('src')) video.removeAttribute('src');
     picture.hidden = false;
   }
   function clearStackHover() {
@@ -90,8 +91,9 @@
     picture.src = data.sourcePreview;
     picture.alt = data.sourceAlt;
     if (item?.videoUrl) {
+      video.muted = true;
       video.poster = data.sourcePreview;
-      video.src = item.videoUrl;
+      if (video.getAttribute('src') !== item.videoUrl) video.src = item.videoUrl;
       video.hidden = false;
       badge.hidden = false;
       picture.hidden = true;
@@ -110,7 +112,11 @@
     row.classList.add('with-post-hover'); panel.hidden = false; place();
   }
   picture.addEventListener('error',close);
+  video.addEventListener('canplay', () => {
+    if (!video.hidden && video.getAttribute('src')) video.play().catch(() => {});
+  });
   video.addEventListener('error', () => {
+    if (!video.getAttribute('src')) return;
     stopVideo();
   });
   document.addEventListener('pointermove',event => {
