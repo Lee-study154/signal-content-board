@@ -3,16 +3,19 @@ const briefPicks = [
   {
     url: 'https://x.com/chddaniel/status/2127520602160611524',
     name: 'Grok Build', kicker: 'X · 多智能体',
+    image: 'assets/previews/post-x-2127520602160611524.jpg',
     highlight: '一句话编排工程、设计、营销与运营多智能体团队，秒级协作上线并追踪效果。'
   },
   {
     url: 'https://www.douyin.com/video/7713967569375350035',
     name: 'AI懵子 · 组件合集', kicker: '抖音 · 前端交互',
+    image: 'assets/previews/post-f38649fb4864.jpg',
     highlight: '一期收齐弹珠机钢珠、切开水果、肥皂膜到复古桌面 5 套可试玩控件，附代码与接入链接。'
   },
   {
     url: 'https://allan.xin/ai-share.html?post=p3542d208a64',
     name: 'Pinball UI', kicker: '网站 · 物理控件',
+    image: 'assets/previews/post-7583efe9dd77.jpg',
     highlight: '把网页开关和滑块做成可弹射钢珠的弹珠机零件，为界面补上真实的即时物理反馈。'
   }
 ];
@@ -21,7 +24,6 @@ const briefStories = briefPicks.flatMap(pick => {
   return item ? [{pick, item}] : [];
 });
 const briefItemIds = briefStories.map(({item}) => item.id);
-const coverSource = 'https://x.com/chddaniel/status/2127520602160611524';
 
 function renderBriefCover() {
   const cover = document.querySelector('.home-brief');
@@ -29,15 +31,24 @@ function renderBriefCover() {
   cover.querySelector('.brief-top span:last-child').textContent = 'NOV 30 – DEC 2 · 2026';
   cover.querySelector('#brief-title').innerHTML = '<span class="brief-emphasis">Grok Build</span> 编排团队，<br>物理微交互出圈。';
   cover.querySelector('.brief-preview-copy > p').textContent = '本期覆盖 X、抖音与网站各一条高能信号：看 Grok Build 一句话调度多智能体，抖音 5 套可试玩组件合集，以及 Pinball UI 弹珠机物理控件。';
-  const imageLink = cover.querySelector('.brief-source');
-  if (imageLink) {
-    imageLink.href = coverSource;
-    imageLink.title = 'Grok Build for Business · 原帖视频封面';
-    const img = imageLink.querySelector('img');
-    if (img) {
-      img.src = 'assets/previews/post-x-2127520602160611524.jpg';
-      img.alt = 'Grok Build for Business 多智能体协作发布视频封面';
-    }
+  const body = cover.querySelector('.brief-preview-body');
+  if (body) {
+    const oldSingle = body.querySelector('.brief-source');
+    const oldStack = body.querySelector('.brief-collage');
+    if (oldSingle) oldSingle.remove();
+    if (oldStack) oldStack.remove();
+    const collage = document.createElement('div');
+    collage.className = 'brief-collage';
+    collage.setAttribute('aria-label', '本期三条精选真实截图');
+    // Order: back-left (Website), back-right (Douyin), front-center (X)
+    const ordered = [briefPicks[2], briefPicks[1], briefPicks[0]].filter(Boolean);
+    collage.innerHTML = ordered.map((pick, idx) =>
+      `<a class="brief-collage-card card-${idx + 1}" href="${escapeHtml(pick.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(pick.kicker + ' · ' + pick.name)}">` +
+        `<img src="${escapeHtml(pick.image)}" alt="${escapeHtml(pick.name)} 真实截图" loading="eager">` +
+        `<span>${escapeHtml(pick.kicker.split(' · ')[0])}</span>` +
+      `</a>`
+    ).join('');
+    body.append(collage);
   }
 }
 
