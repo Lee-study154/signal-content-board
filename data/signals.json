@@ -1,6 +1,167 @@
 {
-  "asOf": "2026-12-02T03:03:00+08:00",
+  "asOf": "2026-12-04T04:25:00+08:00",
   "items": [
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "Grok Build for Business 发布：一句话编排多智能体团队",
+      "tags": [
+        "智能体",
+        "工作流"
+      ],
+      "intent": "智能体工作流",
+      "mediaType": "video",
+      "duration": "01:36",
+      "image": "assets/previews/post-x-2127520602160611524.jpg",
+      "source": "X · @chddaniel",
+      "url": "https://x.com/chddaniel/status/2127520602160611524",
+      "date": "2026-12-01",
+      "id": "post-x-2127520602160611524",
+      "summary_zh": "Daniel Ch 介绍 Grok Build for Business，输入创意后由 Shipper 在数秒内协调工程、设计、销售、营销与运营等多类智能体协作落地。系统支持自动上线发布、持续追踪各项结果并不断迭代优化。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "Runway 节点系统实操：INK 视觉工作流拆解",
+      "tags": [
+        "AI 视觉",
+        "工作流"
+      ],
+      "intent": "AI 视觉",
+      "mediaType": "video",
+      "duration": "00:34",
+      "image": "assets/previews/post-x-2127102020486418733.jpg",
+      "source": "X · @0xink_",
+      "url": "https://x.com/0xink_/status/2127102020486418733",
+      "date": "2026-11-30",
+      "id": "post-x-2127102020486418733",
+      "summary_zh": "INK 与 GAUTIER Pascal（\"4_\"）联合拆解了一套基于 Runway 节点系统搭建的视觉生成工作流。短片直观演示了多节点串联如何控制画面风格与成片节奏。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "用 Antigravity 打造沉浸式塔罗牌叙事网站",
+      "tags": [
+        "交互",
+        "AI 视觉"
+      ],
+      "intent": "交互动效",
+      "mediaType": "video",
+      "duration": "01:03",
+      "image": "assets/previews/post-x-2120230871181721905.jpg",
+      "source": "X · @soumyadesign",
+      "url": "https://x.com/soumyadesign/status/2120230871181721905",
+      "date": "2026-11-11",
+      "id": "post-x-2120230871181721905",
+      "summary_zh": "Soumya 演示用 Antigravity 构建的塔罗牌互动网站 the-arcana.ai.studio，串联塔罗历史、插画解读与在线抽三张牌体验。站点结合 Lyria 音效与 Nano Banana 牌面插画，并实现了逼真的布料物理和滚动粒子文字动效。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "歸藏实测 Fable 5.2：输入文字生成实时流体水墨画",
+      "tags": [
+        "交互",
+        "AI 视觉"
+      ],
+      "intent": "创意编程",
+      "mediaType": "video",
+      "duration": "01:06",
+      "image": "assets/previews/post-x-2120085300185833878.jpg",
+      "source": "X · @op7418",
+      "url": "https://x.com/op7418/status/2120085300185833878",
+      "date": "2026-11-10",
+      "id": "post-x-2120085300185833878",
+      "summary_zh": "歸藏展示 Fable 5.2 自主构思的互动水墨画项目：在鼠标位置键入任意汉字，画面便会生成对应物象的实时流体水墨并伴随音效。场景中的物体与天气彼此动态交互，拖动鼠标还能直接感受墨迹流动。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "前 Stripe Press 艺术总监告别回顾：书籍与网页作品集锦",
+      "tags": [
+        "产品设计",
+        "排版"
+      ],
+      "intent": "品牌设计",
+      "mediaType": "video",
+      "duration": "01:19",
+      "image": "assets/previews/post-x-2113336314636689907.jpg",
+      "source": "X · @devinjacoviello",
+      "url": "https://x.com/devinjacoviello/status/2113336314636689907",
+      "date": "2026-10-23",
+      "id": "post-x-2113336314636689907",
+      "summary_zh": "在 Stripe 分别任职六年与九年后，Devin Jacoviello 与搭档 @narrowd 宣布离职并回顾了为 Stripe Press 打造书籍与网站设计的历程。视频以 79 秒混剪浓缩了团队多年来的视觉实验与出版美学。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "言雨 Semantic Rain · 汉字雨滴与撑伞剪影交互实验",
+      "tags": [
+        "交互",
+        "排版"
+      ],
+      "intent": "创意编程",
+      "mediaType": "video",
+      "duration": "00:13",
+      "image": "assets/previews/post-x-2110911649171505374.jpg",
+      "source": "X · @poetengineer__",
+      "url": "https://x.com/poetengineer__/status/2110911649171505374",
+      "date": "2026-10-16",
+      "id": "post-x-2110911649171505374",
+      "summary_zh": "Kat（Poet Engineer）发布的动态视觉作品「言雨」将字符化作漫天雨滴，洒落在纯蓝底色的撑伞人物剪影与伞面上。文字落地后还会激起细密涟漪，把排版节奏与空间氛围融为一体。"
+    },
+    {
+      "platform": "X",
+      "type": "Article",
+      "title": "硅谷设计师私藏的 10 个审美提升网站与灵感库",
+      "tags": [
+        "产品设计",
+        "设计灵感"
+      ],
+      "intent": "设计审美",
+      "mediaType": "article",
+      "image": "assets/previews/post-x-2110649301257060368.jpg",
+      "source": "X · @yanliudreamer",
+      "url": "https://x.com/yanliudreamer/status/2110649301257060368",
+      "date": "2026-10-15",
+      "id": "post-x-2110649301257060368",
+      "summary_zh": "Dreameryanyan 开启设计审美与 AI 创造力专栏，精选 Mobbin、Godly（recent.design）、Minimal Gallery 等 10 个值得反复刷的设计参考库。长文强调审美靠日常“浸泡”养成，并拆解了每个站点的使用场景与判断力训练法。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "纯手绘逐帧字体动效：AI 难以复刻的笔触质感",
+      "tags": [
+        "排版",
+        "动效"
+      ],
+      "intent": "视觉动效",
+      "mediaType": "video",
+      "duration": "00:20",
+      "image": "assets/previews/post-x-2107536262894915762.jpg",
+      "source": "X · @jordanarchivess",
+      "url": "https://x.com/jordanarchivess/status/2107536262894915762",
+      "date": "2026-10-07",
+      "id": "post-x-2107536262894915762",
+      "summary_zh": "Jordan Watkins 分享了一段 20 秒的高张力手绘逐帧文字动画，以马克笔笔触和纸面肌理呈现出强烈的节奏感。推文配文「很想看 AI 试着复刻这个」，引发设计师对人工手感与生成式视觉边界的讨论。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "高质感国家选择器微交互：支持键盘检索与即时切换",
+      "tags": [
+        "交互",
+        "前端"
+      ],
+      "intent": "UI 组件",
+      "mediaType": "video",
+      "duration": "00:12",
+      "image": "assets/previews/post-x-2092215202397773980.jpg",
+      "source": "X · @insporadesign",
+      "url": "https://x.com/insporadesign/status/2092215202397773980",
+      "date": "2026-08-25",
+      "id": "post-x-2092215202397773980",
+      "summary_zh": "Inspora 精选了设计师 @ozzyxs1a 打造的 236 国选择器组件，采用轻量卡片层叠与清晰的国旗、国家代码对齐排版。交互支持顶部搜索框过滤以及方向键、回车与 Esc 快捷键操作，细节克制顺手。"
+    },
     {
       "platform": "GitHub",
       "type": "Release",

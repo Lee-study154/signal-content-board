@@ -184,14 +184,24 @@
       (active ? '调整上方筛选或搜索词后再试。' : '在 Board 点击 ♡，或用 Add to Saved 收录你主动分享的内容。') + '</p>' +
       (active ? '' : '<button class="saved-button" data-collection-example>查看示例收藏 ↗</button>') + '</div>';
   }
+  function formatSavedTime(value) {
+    if (!value) return '';
+    const text = String(value).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+    const date = new Date(text);
+    if (Number.isNaN(date.getTime())) return text;
+    const pad = n => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
   function resourceRow(resource) {
     const name = store.platformFor(resource);
     const tags = tagsOf(resource);
     const origin = isExample(resource) ? '示例' : resource.origin === 'shared' ? '主动分享' : resource.legacyId ? '点赞收藏' : '手动收录';
+    const addedAt = formatSavedTime(resource.createdAt);
     const context = tags.length ? tags.map(tag => '<span class="saved-tag">' + esc(tag) + '</span>').join('') : '<span class="saved-untagged">未分类</span>';
     const selected = resource.status === 'tried';
-    return '<article class="saved-row"><div class="saved-resource">' + (sourcePreview(resource.url, true, resource) || '<span class="saved-resource-mark platform-icon">' + (name === 'Direct' ? '✎' : platformIcon(name)) + '</span>') + '<button class="saved-resource-copy" data-saved-resource="' + esc(resource.id) + '"><strong>' + esc(resource.title) + '</strong><small>' + esc(name) + ' · ' + origin + '</small><p>' + esc(resource.summary) + '</p></button></div>' +
-      '<div class="saved-context saved-tag-list">' + context + '</div><button class="saved-state ' + (selected ? 'tried' : '') + '" data-saved-toggle="' + esc(resource.id) + '" aria-label="Change status of ' + esc(resource.title) + '">' + (selected ? '✓ Tried' : 'Want to try') + '</button></article>';
+    return '<article class="saved-row"><div class="saved-resource">' + (sourcePreview(resource.url, true, resource) || '<span class="saved-resource-mark platform-icon">' + (name === 'Direct' ? '✎' : platformIcon(name)) + '</span>') + '<button class="saved-resource-copy" data-saved-resource="' + esc(resource.id) + '"><strong>' + esc(resource.title) + '</strong><small>' + esc(name) + ' · ' + origin + '</small><p>' + esc(resource.summary) + '</p>' + (addedAt ? '<time class="saved-added-time" datetime="' + esc(resource.createdAt) + '">入库时间 · ' + esc(addedAt) + '</time>' : '') + '</button></div>' +
+      '<div class="saved-context saved-tag-list">' + context + '</div><div class="saved-row-actions"><button class="saved-state ' + (selected ? 'tried' : '') + '" data-saved-toggle="' + esc(resource.id) + '" aria-label="Change status of ' + esc(resource.title) + '">' + (selected ? '✓ Tried' : 'Want to try') + '</button><button type="button" class="saved-delete-btn" data-saved-delete="' + esc(resource.id) + '" aria-label="删除 ' + esc(resource.title) + '" title="删除这条收藏">×</button></div></article>';
   }
   function sourceHTML(source) {
     let url = ''; try { url = store.normalizeUrl(source.url); } catch {}
@@ -214,7 +224,7 @@
       Post:'<path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/>'
     };
     const typeGlyph = resource.type === 'Website' ? websiteIcon : outlineIcon(typePaths[resource.type] || '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/>');
-    drawer.innerHTML = `<form id="saved-detail-form"><div class="saved-drawer-top"><span class="resource-kind"><i aria-hidden="true">${typeGlyph}</i>${labels[resource.type] || 'Resource'}</span><button type="button" data-saved-close class="detail-close" aria-label="Close resource details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div><h2>${esc(resource.title)}</h2>${sourcePreview(resource.url)}<p class="saved-drawer-summary">${esc(resource.summary)}</p>${safeUrl ? `<a class="saved-button primary saved-open" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${resource.type === 'Website' ? 'Open website' : 'Open source'} ↗</a>` : ''}<label class="saved-field">Status<select name="status"><option value="want" ${resource.status==='want'?'selected':''}>Want to try</option><option value="tried" ${resource.status==='tried'?'selected':''}>Tried</option></select></label><label class="saved-field">Topics<input name="tags" value="${esc(tagsOf(resource).join('，'))}" placeholder="用逗号分隔主题"></label><fieldset class="saved-checks"><legend>Collections</legend>${snapshot.collections.map(collection=>`<label><input type="checkbox" name="collections" value="${esc(collection.id)}" ${resource.collectionIds.includes(collection.id)?'checked':''}><span>${esc(collection.name)}${['frontend','motion'].includes(collection.id)?' · 示例':''}</span></label>`).join('')}</fieldset><label class="saved-field">Personal note<textarea name="note" rows="4" placeholder="为什么收藏？试用后感觉如何？">${esc(resource.note)}</textarea></label><div class="saved-detail-save"><button class="saved-button primary">Save changes ↗</button><span id="saved-detail-status" role="status" aria-live="polite"></span></div><div class="saved-source-heading"><h3>Sources</h3>${resource.type==='Video'?`<button type="button" class="saved-button" data-saved-import="${esc(resource.id)}">Add websites +</button>`:''}</div><div>${resource.sources.length ? resource.sources.map(sourceHTML).join('') : '<p class="saved-muted">手动添加的链接，没有关联来源。</p>'}</div></form>`;
+    drawer.innerHTML = `<form id="saved-detail-form"><div class="saved-drawer-top"><span class="resource-kind"><i aria-hidden="true">${typeGlyph}</i>${labels[resource.type] || 'Resource'}</span><button type="button" data-saved-close class="detail-close" aria-label="Close resource details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div><h2>${esc(resource.title)}</h2>${sourcePreview(resource.url, false, resource)}<p class="saved-drawer-summary">${esc(resource.summary)}</p>${safeUrl ? `<a class="saved-button primary saved-open" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${resource.type === 'Website' ? 'Open website' : 'Open source'} ↗</a>` : ''}<label class="saved-field">Status<select name="status"><option value="want" ${resource.status==='want'?'selected':''}>Want to try</option><option value="tried" ${resource.status==='tried'?'selected':''}>Tried</option></select></label><label class="saved-field">Topics<input name="tags" value="${esc(tagsOf(resource).join('，'))}" placeholder="用逗号分隔主题"></label><fieldset class="saved-checks"><legend>Collections</legend>${snapshot.collections.map(collection=>`<label><input type="checkbox" name="collections" value="${esc(collection.id)}" ${resource.collectionIds.includes(collection.id)?'checked':''}><span>${esc(collection.name)}${['frontend','motion'].includes(collection.id)?' · 示例':''}</span></label>`).join('')}</fieldset><label class="saved-field">Personal note<textarea name="note" rows="4" placeholder="为什么收藏？试用后感觉如何？">${esc(resource.note)}</textarea></label><div class="saved-detail-save"><button class="saved-button primary">Save changes ↗</button><button type="button" class="saved-button saved-delete-drawer-btn" data-saved-delete="${esc(resource.id)}">删除</button><span id="saved-detail-status" role="status" aria-live="polite"></span></div><div class="saved-source-heading"><h3>Sources</h3>${resource.type==='Video'?`<button type="button" class="saved-button" data-saved-import="${esc(resource.id)}">Add websites +</button>`:''}</div><div>${resource.sources.length ? resource.sources.map(sourceHTML).join('') : '<p class="saved-muted">手动添加的链接，没有关联来源。</p>'}</div></form>`;
     if (!drawer.open) {
       document.documentElement.style.overflow = 'hidden';
       drawer.showModal();
@@ -248,6 +258,20 @@
     if (toggle) {
       const item = store.getSnapshot().resources.find(value=>value.id===toggle.dataset.savedToggle);
       try { store.updateResource(item.id,{status:item.status==='want'?'tried':'want'}); notice('使用状态已保存。'); } catch(error) { notice(error.message); }
+    }
+    const delBtn = event.target.closest('[data-saved-delete]');
+    if (delBtn) {
+      const id = delBtn.dataset.savedDelete;
+      const item = store.getSnapshot().resources.find(value => value.id === id);
+      const label = item?.title ? `「${item.title}」` : '这条收藏';
+      if (!confirm(`确定删除${label}吗？`)) return;
+      try {
+        store.deleteResource(id);
+        if (drawer.open && detailId === id) closeDrawer();
+        notice(`已删除${label}。`);
+      } catch (error) {
+        notice(error.message);
+      }
     }
     const collectionFilter = event.target.closest('[data-collection-filter]');
     if (collectionFilter) {

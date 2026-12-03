@@ -203,3 +203,49 @@
   .saved-collection-nav { gap:6px; margin-bottom:14px; }
   .saved-collection-nav > button { min-height:40px; padding:8px 10px; }
 }
+
+/* Row & drawer delete controls */
+.saved-list-head, .saved-row { grid-template-columns: minmax(0, 1.85fr) minmax(110px, .7fr) 136px; }
+.saved-row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.saved-delete-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity 140ms ease, color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.saved-row:hover .saved-delete-btn,
+.saved-delete-btn:focus-visible { opacity: 1; }
+.saved-delete-btn:is(:hover, :focus-visible) {
+  color: #ef4444;
+  background: color-mix(in srgb, #ef4444 10%, transparent);
+  border-color: color-mix(in srgb, #ef4444 35%, transparent);
+}
+.saved-delete-drawer-btn {
+  color: #ef4444;
+  border-color: color-mix(in srgb, #ef4444 38%, var(--line));
+}
+.saved-delete-drawer-btn:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+  border-color: #ef4444;
+}
+@media (max-width: 720px) {
+  .saved-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .saved-delete-btn { opacity: .85; }
+}
+.saved-added-time {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

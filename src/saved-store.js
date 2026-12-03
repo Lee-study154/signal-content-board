@@ -47,16 +47,99 @@
     {id:'video-components',title:'组件资源视频 · 用户提供',url:'https://v.douyin.com/mVTezEHNl5Q/',author:'未提供',position:'未核验',evidence:'用户提供视频及组件清单；未提取字幕。'},
     {id:'video-motion',title:'动效资源视频 · 用户提供',url:'https://v.douyin.com/-Qr15tWL18s/',author:'未提供',position:'第 2 项 · 非字幕时间',evidence:'用户指定第二项为 Sakuga VFX；未提取字幕。'}
   ];
+  const curatedSources = {
+    direct: {title:'Rhein 个人收藏清单',url:'https://github.com/Lee-study154/signal-content-board',author:'Rhein',position:'手动整理',evidence:'用户直接提供的精选网站与 Skill 清单。'},
+    laoha: {title:'设计灵感｜4个网站让设计高级感×10',url:'https://v.douyin.com/QrP-yJHfJbM/',author:'老哈Javier',position:'抖音视频推荐',evidence:'老哈Javier 推荐的 4 个设计灵感与工具网站。'},
+    liuzuoyi: {title:'灵感风暴！网站审美设计大汇总',url:'https://v.douyin.com/vHYtJAiRaYs/',author:'刘佐伊AI版',position:'抖音视频推荐',evidence:'刘佐伊AI版 汇总的 7 个网页审美与交互参考网站。'},
+    slashz: {title:'一键获得大厂design.md',url:'https://v.douyin.com/fP-5PApt7o8/',author:'SlashZ',position:'抖音视频推荐',evidence:'SlashZ 推荐的大厂 DESIGN.md 集合仓库。'},
+    sansanye: {title:'女明星落地迈阿密实况Ai电影短片教程',url:'https://v.douyin.com/93wu-SWa96E/',author:'SansanYe',position:'抖音视频推荐',evidence:'SansanYe 推荐的 AI 电影短片制作平台 Flova。'}
+  };
+  const curatedCollections = [
+    {id:'inspiration',name:'设计灵感',description:'网页审美、网格排版、字体与精选设计工具库。'},
+    {id:'skills',name:'Agent Skills',description:'DESIGN.md、代码视频等 AI 设计与开发 Skill。'},
+    {id:'ai-visual',name:'AI 视觉创作',description:'AI 短片、视频工作流与视觉生成平台。'}
+  ];
+  const curatedItems = [
+    // 设计灵感（11）
+    ['curated-designeer','Designeer','https://designeer.xyz/inspiration','面向数字产品构建者的手工精选设计灵感与视觉目录。','inspiration',['设计灵感','UI'],'direct'],
+    ['curated-awwwards','Awwwards','https://www.awwwards.com/','全球获奖创意网站精选，适合看首屏创意与滚动特效。','inspiration',['设计灵感','网页审美'],'liuzuoyi'],
+    ['curated-siteinspire','Siteinspire','https://www.siteinspire.com/','网页布局参考库，重点看网格排版与图文留白。','inspiration',['设计灵感','排版'],'liuzuoyi'],
+    ['curated-sankou','SANKOU!','https://sankoudesign.com/','日本网页设计精选站，适合参考配色与移动端布局。','inspiration',['设计灵感','配色'],'liuzuoyi'],
+    ['curated-lapa-ninja','Lapa Ninja','https://www.lapa.ninja/','产品落地页案例库，适合参考首屏卖点与功能展示。','inspiration',['设计灵感','落地页'],'liuzuoyi'],
+    ['curated-killer-portfolio','Killer Portfolio','https://killerportfolio.com/','设计师个人作品集与主页项目展示案例库。','inspiration',['设计灵感','作品集'],'liuzuoyi'],
+    ['curated-ecomm-design','Ecomm Design','https://ecomm.design/','电商网站案例库，参考商品陈列与详情页布局。','inspiration',['设计灵感','电商'],'liuzuoyi'],
+    ['curated-designbookmark','DesignBookmark','https://designbookmark.com/','2600+ 免费设计工具与灵感网站索引库。','inspiration',['设计灵感','工具库'],'laoha'],
+    ['curated-fontzz','Fontzz','https://fontzz.vercel.app/','36 套免费商用原创字体合集。','inspiration',['字体','设计灵感'],'laoha'],
+    ['curated-mebius','Mebius','https://mebius.design/','62 个免费动态图表与数据可视化视觉组件。','inspiration',['动态图表','设计灵感'],'laoha'],
+    ['curated-taste','Taste','https://buildwithtaste.com/','让 AI 学会并对齐你的个人设计审美工具。','inspiration',['AI 审美','设计灵感'],'laoha'],
+    // 界面动效（4）
+    ['curated-motionface','MotionFace','https://motionface.cc/?view=plaza&tag=interface','AI 原生动效设计与界面交互片段灵感广场（关联 Remotion）。','motion',['动效','界面交互'],'direct'],
+    ['curated-allan-motion','Allan Motion Dictionary','https://allan.xin/?library=motion&dict-category=lp&section=dictionary','落地页动效词典与交互动作参考库。','motion',['动效','词典'],'direct'],
+    ['curated-hoverstates','Hoverstat.es','https://www.hoverstat.es/','网页创意交互案例库，重点看悬停效果与动态导航。','motion',['动效','交互'],'liuzuoyi'],
+    ['curated-fred-fu','Fred Fu Resources','https://www.fred-fu.com/resources','FredTalk 视觉/动效资源与 AI 口播视频组件库。','motion',['动效','视频组件'],'direct'],
+    // 前端组件（3）
+    ['curated-bencho','Bencho','https://bencho.dev/','React 交互式 UI 组件、微交互与界面音效库（含 MCP）。','frontend',['前端组件','微交互'],'direct'],
+    ['curated-heroui-docs','HeroUI Docs','https://heroui.com/en/docs/react/getting-started','HeroUI（原 NextUI）现代 React 设计系统与组件文档。','frontend',['前端组件','React'],'direct'],
+    ['curated-dashboardblocks','DashboardBlocks','https://www.dashboardblocks.com/docs/blocks/insights','基于 shadcn/ui 的仪表盘与 Insights 洞察组件块。','frontend',['前端组件','仪表盘'],'direct'],
+    // Agent Skills（2）
+    ['curated-lieflat-code-video','Lieflat Code Video Skill','https://lieflat.work/skills/code-video/','基于 Remotion + React 用代码生成产品宣传片的 Agent Skill。','skills',['Agent Skill','Remotion'],'direct'],
+    ['curated-awesome-design-md','Awesome DESIGN.md (VoltAgent)','https://github.com/VoltAgent/awesome-design-md','一键获取大厂与标杆产品 DESIGN.md 的开源集合仓库。','skills',['Agent Skill','DESIGN.md'],'slashz'],
+    // AI 视觉创作（1）
+    ['curated-flova','Flova AI','https://www.flova.ai/','AI 电影短片与超真实氛围感视频制作平台。','ai-visual',['AI 视觉','AI 视频'],'sansanye']
+  ];
+  function ensureCuratedPack(target, createdAt = now()) {
+    let changed = false;
+    const dismissed = new Set(Array.isArray(target.dismissedCurated) ? target.dismissedCurated : []);
+    for (const def of curatedCollections) {
+      if (!target.collections.some(c => c.id === def.id)) {
+        target.collections.push({...def, createdAt});
+        changed = true;
+      }
+    }
+    for (const [id, title, rawUrl, summary, collectionId, tags, sourceKey] of curatedItems) {
+      if (dismissed.has(id)) continue;
+      const url = normalizeUrl(rawUrl);
+      const existing = target.resources.find(r => r.id === id || (r.url && r.url === url));
+      if (!existing) {
+        target.resources.push({
+          id,
+          type: 'Website',
+          title,
+          url,
+          summary,
+          tags,
+          status: 'want',
+          note: '',
+          collectionIds: [collectionId],
+          sources: [curatedSources[sourceKey]],
+          createdAt
+        });
+        changed = true;
+      } else if (!existing.collectionIds.includes(collectionId)) {
+        existing.collectionIds.push(collectionId);
+        changed = true;
+      }
+    }
+    return changed;
+  }
   function seed() {
     const createdAt = now();
     const collections = [{id:'frontend',name:'前端组件',description:'从用户提供的组件资源视频整理。',createdAt},{id:'motion',name:'界面动效',description:'收集可用于界面交互的动效资源。',createdAt}];
     const resources = videoSources.map((source, index) => ({id:source.id,type:'Video',title:source.title,url:source.url,summary:source.evidence,status:'want',note:'',collectionIds:[index ? 'motion' : 'frontend'],sources:[source],createdAt}));
     [['boardui','BoardUI','https://www.boardui.com/zh-hans','前端界面与看板组件参考。','frontend',0],['heroui','HeroUI Pro','https://www.heroui.pro/','面向产品界面的组件资源。','frontend',0],['sakuga','Sakuga VFX','https://sakuga-vfx.vercel.app/gallery','界面弹性与手绘冲击反馈参考。','motion',1]].forEach(([id,title,url,summary,collection,index])=>resources.push({id,type:'Website',title,url:normalizeUrl(url),summary,status:'want',note:'',collectionIds:[collection],sources:[videoSources[index]],createdAt}));
-    return {version:1,resources,collections,legacyMeta:{}};
+    const seeded = {version:1,resources,collections,legacyMeta:{}};
+    ensureCuratedPack(seeded, createdAt);
+    return seeded;
   }
   let state = read(KEY, null);
-  if (!state || state.version !== 1 || !Array.isArray(state.resources) || !Array.isArray(state.collections)) state = seed();
-  state.legacyMeta ||= {};
+  if (!state || state.version !== 1 || !Array.isArray(state.resources) || !Array.isArray(state.collections)) {
+    state = seed();
+  } else {
+    state.legacyMeta ||= {};
+    if (ensureCuratedPack(state)) {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+  }
   function refreshState() {
     const persisted = read(KEY, null);
     if (persisted?.version === 1 && Array.isArray(persisted.resources) && Array.isArray(persisted.collections)) {
@@ -172,8 +255,40 @@
     }
     commit(next); return [...new Set(savedIds)];
   }
+  function deleteResource(id) {
+    refreshState();
+    const next = clone(state);
+    next.dismissedCurated = Array.isArray(next.dismissedCurated) ? next.dismissedCurated : [];
+    const removeLegacy = legacyId => {
+      const ids = read('signal-prototype-saved', []);
+      if (Array.isArray(ids) && ids.includes(legacyId)) {
+        try { localStorage.setItem('signal-prototype-saved', JSON.stringify(ids.filter(item => item !== legacyId))); } catch {}
+      }
+      delete next.legacyMeta[legacyId];
+    };
+    const index = next.resources.findIndex(value => value.id === id);
+    if (index >= 0) {
+      const [removed] = next.resources.splice(index, 1);
+      if (curatedItems.some(([curatedId]) => curatedId === removed.id) && !next.dismissedCurated.includes(removed.id)) {
+        next.dismissedCurated.push(removed.id);
+      }
+      const snapshotItem = getSnapshot().resources.find(value => value.id === id);
+      if (snapshotItem?.legacyId) removeLegacy(snapshotItem.legacyId);
+      commit(next);
+      return true;
+    }
+    if (String(id).startsWith('legacy:')) {
+      const legacyId = String(id).slice(7);
+      if (legacyResources().some(value => value.id === id)) {
+        removeLegacy(legacyId);
+        commit(next);
+        return true;
+      }
+    }
+    throw new Error('找不到这条资源，可能已被删除。');
+  }
   window.addEventListener?.('storage', event => {
     if (event.key === KEY || event.key === 'signal-prototype-saved') notify();
   });
-  window.SignalSavedStore = {getSnapshot,normalizeUrl,platformFor,topicTags,sharedLinks,saveShared,createCollection,updateResource,saveCandidates,notifyLegacyChange:notify};
+  window.SignalSavedStore = {getSnapshot,normalizeUrl,platformFor,topicTags,sharedLinks,saveShared,createCollection,updateResource,deleteResource,saveCandidates,notifyLegacyChange:notify};
 })();

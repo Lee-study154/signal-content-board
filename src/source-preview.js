@@ -11,7 +11,22 @@ const sourcePreview = (() => {
     ['github.com/rssnext/folo', folo], ['folo.is', folo],
     ['github.com/thysrael/horizon', {image:'assets/previews/horizon.jpg', label:'Horizon · 官方日报截图', alt:'Horizon 官方 README 中的中文日报总览', source:'https://github.com/Thysrael/Horizon/blob/da66986a48b50db28f41e46a935fee19cabe2abd/docs/assets/overview_zh.png'}],
     ['boardui.com/zh-hans', {image:'assets/previews/boardui.jpg', label:'BoardUI · 官方页面截图', alt:'BoardUI 中文官方页面截图', source:'https://www.boardui.com/zh-hans'}],
-    ['sakuga-vfx.vercel.app/gallery', {image:'assets/previews/sakuga.jpg', label:'Sakuga VFX · 官方页面截图', alt:'Sakuga VFX 官方交互动效画廊截图', source:'https://sakuga-vfx.vercel.app/gallery/'}]
+    ['sakuga-vfx.vercel.app/gallery', {image:'assets/previews/sakuga.jpg', label:'Sakuga VFX · 官方页面截图', alt:'Sakuga VFX 官方交互动效画廊截图', source:'https://sakuga-vfx.vercel.app/gallery/'}],
+    ['awwwards.com', {image:'assets/previews/saved-awwwards.jpg', label:'Awwwards · 官网首屏截图', alt:'Awwwards 全球获奖创意网站精选首屏截图', source:'https://www.awwwards.com/'}],
+    ['siteinspire.com', {image:'assets/previews/saved-siteinspire.jpg', label:'Siteinspire · 官网首屏截图', alt:'Siteinspire 网页布局参考库首屏截图', source:'https://www.siteinspire.com/'}],
+    ['sankoudesign.com', {image:'assets/previews/saved-sankou.jpg', label:'SANKOU! · 官网首屏截图', alt:'SANKOU! 日本网页设计精选站首屏截图', source:'https://sankoudesign.com/'}],
+    ['killerportfolio.com', {image:'assets/previews/saved-killer-portfolio.jpg', label:'Killer Portfolio · 官网首屏截图', alt:'Killer Portfolio 设计师作品集案例库首屏截图', source:'https://killerportfolio.com/'}],
+    ['ecomm.design', {image:'assets/previews/saved-ecomm-design.jpg', label:'Ecomm Design · 官网首屏截图', alt:'Ecomm Design 电商网站案例库首屏截图', source:'https://ecomm.design/'}],
+    ['designbookmark.com', {image:'assets/previews/saved-designbookmark.jpg', label:'DesignBookmark · 官网首屏截图', alt:'DesignBookmark 免费设计工具与灵感索引库首屏截图', source:'https://designbookmark.com/'}],
+    ['fontzz.vercel.app', {image:'assets/previews/saved-fontzz.jpg', label:'Fontzz · 官网首屏截图', alt:'Fontzz 免费商用原创字体合集首屏截图', source:'https://fontzz.vercel.app/'}],
+    ['mebius.design', {image:'assets/previews/saved-mebius.jpg', label:'Mebius · 官网首屏截图', alt:'Mebius 动态图表与视觉组件库首屏截图', source:'https://mebius.design/'}],
+    ['buildwithtaste.com', {image:'assets/previews/saved-taste.jpg', label:'Taste · 官网首屏截图', alt:'Taste 个人设计审美对齐工具首屏截图', source:'https://buildwithtaste.com/'}],
+    ['hoverstat.es', {image:'assets/previews/saved-hoverstates.jpg', label:'Hoverstat.es · 官网首屏截图', alt:'Hoverstat.es 网页创意交互案例库首屏截图', source:'https://www.hoverstat.es/'}],
+    ['bencho.dev', {image:'assets/previews/saved-bencho.jpg', label:'Bencho · 官网首屏截图', alt:'Bencho React 交互式 UI 组件与微交互库首屏截图', source:'https://bencho.dev/'}],
+    ['heroui.com/en/docs/react/getting-started', {image:'assets/previews/saved-heroui-docs.jpg', label:'HeroUI Docs · 官方文档截图', alt:'HeroUI React 设计系统与组件文档截图', source:'https://heroui.com/en/docs/react/getting-started'}],
+    ['dashboardblocks.com/docs/blocks/insights', {image:'assets/previews/saved-dashboardblocks.jpg', label:'DashboardBlocks · 官方文档截图', alt:'DashboardBlocks Insights 洞察组件块文档截图', source:'https://www.dashboardblocks.com/docs/blocks/insights'}],
+    ['lieflat.work/skills/code-video', {image:'assets/previews/saved-lieflat-code-video.jpg', label:'Lieflat Code Video · 官网首屏截图', alt:'Lieflat Code Video Remotion 代码视频 Skill 首屏截图', source:'https://lieflat.work/skills/code-video/'}],
+    ['github.com/voltagent/awesome-design-md', {image:'assets/previews/saved-awesome-design-md.jpg', label:'Awesome DESIGN.md · GitHub 仓库截图', alt:'VoltAgent/awesome-design-md GitHub 仓库页面截图', source:'https://github.com/VoltAgent/awesome-design-md'}]
   ]);
   const currentPreviews = new Map([
   [
@@ -174,6 +189,87 @@ const sourcePreview = (() => {
       "label": "AI懵子 · 原视频 00:08",
       "alt": "作者演示弹珠机风格前端组件的原视频画面",
       "source": "https://www.douyin.com/video/7713967569375350035"
+    }
+  ],
+  [
+    "https://x.com/chddaniel/status/2127520602160611524",
+    {
+      "image": "assets/previews/post-x-2127520602160611524.jpg",
+      "label": "chddaniel · 原视频 01:36",
+      "alt": "原帖视频画面：Grok Build for Business 多智能体协作编排演示",
+      "source": "https://x.com/chddaniel/status/2127520602160611524"
+    }
+  ],
+  [
+    "https://x.com/0xink_/status/2127102020486418733",
+    {
+      "image": "assets/previews/post-x-2127102020486418733.jpg",
+      "label": "0xInk_ · 原视频 00:34",
+      "alt": "原帖视频画面：INK 与 GAUTIER Pascal 的 Runway 节点系统工作流拆解",
+      "source": "https://x.com/0xink_/status/2127102020486418733"
+    }
+  ],
+  [
+    "https://x.com/soumyadesign/status/2120230871181721905",
+    {
+      "image": "assets/previews/post-x-2120230871181721905.jpg",
+      "label": "soumyadesign · 原视频 01:03",
+      "alt": "原帖视频画面：Antigravity 打造的沉浸式塔罗牌叙事网站",
+      "source": "https://x.com/soumyadesign/status/2120230871181721905"
+    }
+  ],
+  [
+    "https://x.com/op7418/status/2120085300185833878",
+    {
+      "image": "assets/previews/post-x-2120085300185833878.jpg",
+      "label": "op7418 · 原视频 01:06",
+      "alt": "原帖视频画面：Fable 5.2 输入汉字生成实时流体水墨画演示",
+      "source": "https://x.com/op7418/status/2120085300185833878"
+    }
+  ],
+  [
+    "https://x.com/devinjacoviello/status/2113336314636689907",
+    {
+      "image": "assets/previews/post-x-2113336314636689907.jpg",
+      "label": "devinjacoviello · 原视频 01:19",
+      "alt": "原帖视频画面：前 Stripe Press 艺术总监告别回顾作品集锦",
+      "source": "https://x.com/devinjacoviello/status/2113336314636689907"
+    }
+  ],
+  [
+    "https://x.com/poetengineer__/status/2110911649171505374",
+    {
+      "image": "assets/previews/post-x-2110911649171505374.jpg",
+      "label": "poetengineer__ · 原视频 00:13",
+      "alt": "原帖视频画面：言雨 Semantic Rain 汉字雨滴与撑伞剪影交互实验",
+      "source": "https://x.com/poetengineer__/status/2110911649171505374"
+    }
+  ],
+  [
+    "https://x.com/yanliudreamer/status/2110649301257060368",
+    {
+      "image": "assets/previews/post-x-2110649301257060368.jpg",
+      "label": "yanliudreamer · X 长文封面",
+      "alt": "硅谷设计师私藏的 10 个审美提升网站与灵感库长文封面",
+      "source": "https://x.com/yanliudreamer/status/2110649301257060368"
+    }
+  ],
+  [
+    "https://x.com/jordanarchivess/status/2107536262894915762",
+    {
+      "image": "assets/previews/post-x-2107536262894915762.jpg",
+      "label": "jordanarchivess · 原视频 00:20",
+      "alt": "原帖视频画面：手绘逐帧字体动效笔触演示",
+      "source": "https://x.com/jordanarchivess/status/2107536262894915762"
+    }
+  ],
+  [
+    "https://x.com/insporadesign/status/2092215202397773980",
+    {
+      "image": "assets/previews/post-x-2092215202397773980.jpg",
+      "label": "insporadesign · 原视频 00:12",
+      "alt": "原帖视频画面：高质感 236 国选择器微交互演示",
+      "source": "https://x.com/insporadesign/status/2092215202397773980"
     }
   ]
 ]);

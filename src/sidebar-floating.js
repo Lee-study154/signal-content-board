@@ -35,6 +35,35 @@
   } catch {}
   let drag = null;
   let ignoreClick = false;
+  let sheenTimer = 0;
+
+  // Refined diagonal metallic sheen layer (clipped inside capsule, popovers stay unclipped)
+  const sheen = document.createElement('span');
+  sheen.className = 'dock-sheen';
+  sheen.setAttribute('aria-hidden', 'true');
+  rail.append(sheen);
+
+  function triggerSheenSweep(ms = 1400) {
+    if (!app.classList.contains('rail-collapsed')) return;
+    clearTimeout(sheenTimer);
+    rail.classList.remove('dock-sheen-sweep');
+    void rail.offsetWidth;
+    rail.classList.add('dock-sheen-sweep');
+    sheenTimer = setTimeout(() => rail.classList.remove('dock-sheen-sweep'), ms);
+  }
+  rail.addEventListener('pointermove', event => {
+    if (!app.classList.contains('rail-collapsed')) return;
+    const rect = rail.getBoundingClientRect();
+    rail.style.setProperty('--dock-mx', `${event.clientX - rect.left}px`);
+    rail.style.setProperty('--dock-my', `${event.clientY - rect.top}px`);
+    rail.style.setProperty('--dock-hover', '1');
+  });
+  rail.addEventListener('pointerleave', () => {
+    rail.style.setProperty('--dock-hover', '0');
+  });
+  rail.addEventListener('click', event => {
+    if (event.target.closest('.nav')) triggerSheenSweep(1400);
+  });
 
   function update() {
     if (!app.classList.contains('rail-collapsed')) return;
@@ -101,6 +130,7 @@
     }
     drag = null;
     rail.classList.remove('dock-dragging');
+    if (ignoreClick) triggerSheenSweep(1400);
   }
 
   handle.addEventListener('pointerup', finish);

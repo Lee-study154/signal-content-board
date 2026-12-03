@@ -75,11 +75,20 @@ const feedKeyphrases = new Map([
   ['post-7eab3251dbb3', 'RSS 订阅'],
   ['post-418af8d5c425', 'light-dark()'],
   ['post-d725ef22fb82', '双模式工作台'],
-  ['post-c883eec166fe', 'Tokyo Design Forum']
+  ['post-c883eec166fe', 'Tokyo Design Forum'],
+  ['post-x-2127520602160611524', '编排多智能体'],
+  ['post-x-2127102020486418733', '节点系统'],
+  ['post-x-2120230871181721905', '塔罗牌叙事'],
+  ['post-x-2120085300185833878', '流体水墨画'],
+  ['post-x-2113336314636689907', 'Stripe Press'],
+  ['post-x-2110911649171505374', '言雨'],
+  ['post-x-2110649301257060368', '10 个审美提升网站'],
+  ['post-x-2107536262894915762', '手绘逐帧'],
+  ['post-x-2092215202397773980', '国家选择器']
 ]);
 function feedTitle(item) {
   const title = String(item.title ?? '');
-  const phrase = feedKeyphrases.get(item.id);
+  const phrase = feedKeyphrases.get(item.id) || (typeof item.keyphrase === 'string' ? item.keyphrase : '');
   const start = phrase ? title.indexOf(phrase) : -1;
   if (start < 0) return escapeHtml(title);
   const before = escapeHtml(title.slice(0, start));

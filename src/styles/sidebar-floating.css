@@ -101,3 +101,124 @@
     border:0; background:transparent; cursor:pointer; text-decoration:underline; text-underline-offset:3px;
   }
 }
+
+/* Refined Specular Sheen Sweep (glass/titanium diagonal sweep + 1px rim specular) */
+.dock-sheen { display: none; }
+
+@media (min-width: 701px) {
+  .rail-collapsed #workspace-sidebar {
+    --dock-mx: 50%;
+    --dock-my: 50%;
+    --dock-hover: 0;
+  }
+  /* Subtle 1px pointer rim highlight on hover */
+  .rail-collapsed #workspace-sidebar::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: 3;
+    opacity: var(--dock-hover, 0);
+    background: radial-gradient(
+      84px circle at var(--dock-mx) var(--dock-my),
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.16) 45%,
+      transparent 75%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity 260ms ease;
+  }
+  /* Clipped inner capsule layer so popovers outside #workspace-sidebar are never clipped */
+  .rail-collapsed #workspace-sidebar > .dock-sheen {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+  /* Diagonal soft metallic sheen across the pill surface */
+  .rail-collapsed #workspace-sidebar > .dock-sheen::before {
+    content: "";
+    position: absolute;
+    inset: -40% -25%;
+    width: 52%;
+    background: linear-gradient(
+      112deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.06) 28%,
+      rgba(255, 255, 255, 0.26) 50%,
+      rgba(255, 255, 255, 0.06) 72%,
+      transparent 100%
+    );
+    transform: translateX(-160%) skewX(-16deg);
+    animation: dock-sheen-idle 5.8s cubic-bezier(0.25, 0.85, 0.35, 1) infinite;
+  }
+  /* Matching crisp 1.5px rim sheen along the pill edge */
+  .rail-collapsed #workspace-sidebar > .dock-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(
+      112deg,
+      transparent 0%,
+      transparent 32%,
+      rgba(255, 255, 255, 0.85) 50%,
+      transparent 68%,
+      transparent 100%
+    );
+    background-size: 260% 100%;
+    background-position: 140% 0;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: dock-rim-idle 5.8s cubic-bezier(0.25, 0.85, 0.35, 1) infinite;
+  }
+  /* One-shot crisp sheen triggered on tab switch or drag drop */
+  .rail-collapsed #workspace-sidebar.dock-sheen-sweep > .dock-sheen::before {
+    animation: dock-sheen-once 1350ms cubic-bezier(0.25, 0.85, 0.35, 1) 1;
+  }
+  .rail-collapsed #workspace-sidebar.dock-sheen-sweep > .dock-sheen::after {
+    animation: dock-rim-once 1350ms cubic-bezier(0.25, 0.85, 0.35, 1) 1;
+  }
+  @keyframes dock-sheen-idle {
+    0%, 40% { transform: translateX(-160%) skewX(-16deg); opacity: 0; }
+    48% { opacity: 1; }
+    92% { transform: translateX(350%) skewX(-16deg); opacity: 1; }
+    100% { transform: translateX(350%) skewX(-16deg); opacity: 0; }
+  }
+  @keyframes dock-rim-idle {
+    0%, 40% { background-position: 140% 0; opacity: 0; }
+    48% { opacity: 1; }
+    92% { background-position: -40% 0; opacity: 1; }
+    100% { background-position: -40% 0; opacity: 0; }
+  }
+  @keyframes dock-sheen-once {
+    0% { transform: translateX(-150%) skewX(-16deg); opacity: 0; }
+    16% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { transform: translateX(350%) skewX(-16deg); opacity: 0; }
+  }
+  @keyframes dock-rim-once {
+    0% { background-position: 140% 0; opacity: 0; }
+    16% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { background-position: -40% 0; opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail-collapsed #workspace-sidebar > .dock-sheen::before,
+    .rail-collapsed #workspace-sidebar > .dock-sheen::after {
+      animation: none;
+      opacity: 0;
+    }
+  }
+}
