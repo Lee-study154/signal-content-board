@@ -12,18 +12,29 @@
   const track = strip.querySelector('.masthead-track');
   const run = strip.querySelector('.masthead-run');
   const toggle = strip.querySelector('.masthead-toggle');
-  for (const item of entries) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.detail = item.id;
-    button.textContent = item.title;
-    run.append(button);
+  function populateEntries(list) {
+    const entries = (list || []).slice(0, 6);
+    run.innerHTML = '';
+    for (const item of entries) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.detail = item.id;
+      button.textContent = item.title;
+      run.append(button);
+    }
+    const existingCopy = track.children[1];
+    if (existingCopy) existingCopy.remove();
+    const copy = run.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('button').forEach(button => { button.tabIndex = -1; });
+    track.append(copy);
   }
-  const copy = run.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  copy.querySelectorAll('button').forEach(button => { button.tabIndex = -1; });
-  track.append(copy);
+  populateEntries(entries);
   main.prepend(strip);
+  document.addEventListener('signal:data-loaded', event => {
+    const next = event.detail?.items || window.SIGNAL_DEMO?.items || [];
+    if (next.length) populateEntries(next);
+  });
 
   toggle.addEventListener('click', () => {
     const paused = strip.classList.toggle('masthead-paused');

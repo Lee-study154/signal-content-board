@@ -10,10 +10,14 @@
 .source-figure figcaption { font-size:10px; line-height:1.45; margin-top:5px; font-weight:600; }
 .source-figure figcaption a { color:inherit; text-decoration:none; }
 .source-figure figcaption a:hover { text-decoration:underline; }
-.source-zoom { display:block; width:100%; padding:0; border:0; border-radius:7px; background:transparent; cursor:zoom-in; }
+.source-zoom { position:relative; display:block; width:100%; padding:0; border:0; border-radius:7px; background:transparent; cursor:zoom-in; }
 .source-zoom:focus-visible, .source-figure a:focus-visible { outline:2px solid var(--mint); outline-offset:3px; }
 .saved-resource > .source-zoom-thumb { width:clamp(58px,7vw,90px); flex:none; }
 .source-zoom-thumb .source-thumb { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; object-position:top; border:1px solid var(--line); border-radius:5px; }
+.video-badge { position:absolute; left:7px; bottom:7px; display:inline-flex; align-items:center; gap:4px; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:700; line-height:1.35; letter-spacing:.02em; font-variant-numeric:tabular-nums; color:#fff; background:rgb(20 20 20 / .76); border:1px solid rgb(255 255 255 / .16); backdrop-filter:blur(4px); pointer-events:none; }
+.video-badge-icon { font-size:8px; line-height:1; }
+:is(.timeline-entry, .weekly-resource, .saved-resource, .day-update-row) .video-badge { left:4px; bottom:4px; padding:1px 4px; font-size:9px; gap:3px; }
+:is(.timeline-entry, .weekly-resource, .saved-resource, .day-update-row) .video-badge-icon { font-size:7px; }
 .source-lightbox { width:min(1200px,calc(100vw - 48px)); max-width:calc(100vw - 24px); max-height:calc(100dvh - 32px); padding:14px; border:1px solid var(--rim); border-radius:12px; background:var(--surface); color:var(--ink); box-shadow:0 22px 80px #19191940; overscroll-behavior:contain; }
 .source-lightbox::backdrop { background:rgb(23 23 23 / .72); }
 .source-lightbox-header, .source-lightbox-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; }

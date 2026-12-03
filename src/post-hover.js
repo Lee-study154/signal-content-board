@@ -1,6 +1,10 @@
 /* Allan #157: show the verified original next to the post being read. */
 (() => {
-  const feed = new Map(window.SIGNAL_DEMO.items.map(item => [item.id, item]));
+  let feed = new Map((window.SIGNAL_DEMO?.items || []).map(item => [item.id, item]));
+  document.addEventListener('signal:data-loaded', event => {
+    const next = event.detail?.items || window.SIGNAL_DEMO?.items || [];
+    feed = new Map(next.map(item => [item.id, item]));
+  });
   const rowSelector = '.feed-card, .timeline-entry, .saved-row';
   const panel = document.createElement('figure');
   panel.className = 'post-hover-preview';

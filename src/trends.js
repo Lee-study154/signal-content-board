@@ -104,7 +104,7 @@
     if (!context.length) context.push(`延伸「${selectedTopic}」主题`);
     return `<li class="weekly-resource">
       <div class="weekly-resource-meta"><span class="platform-icon">${platformIcon(item.platform)}</span><span>${escapeHtml(displaySource(item))}</span><time datetime="${escapeHtml(item.date)}">${escapeHtml(validDay(item.date).slice(5).replace('-', '/'))}</time>${favoriteButton(item)}</div>
-      ${sourcePreview(item.url, true)}<h4><button type="button" data-detail="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></h4>
+      ${sourcePreview(item.url, true, item)}<h4><button type="button" data-detail="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></h4>
       <p>${escapeHtml(item.summary_zh)}</p>${context.length ? `<small class="weekly-resource-context">${context.join(' · ')}</small>` : ''}
     </li>`;
   }

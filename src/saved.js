@@ -190,7 +190,7 @@
     const origin = isExample(resource) ? '示例' : resource.origin === 'shared' ? '主动分享' : resource.legacyId ? '点赞收藏' : '手动收录';
     const context = tags.length ? tags.map(tag => '<span class="saved-tag">' + esc(tag) + '</span>').join('') : '<span class="saved-untagged">未分类</span>';
     const selected = resource.status === 'tried';
-    return '<article class="saved-row"><div class="saved-resource">' + (sourcePreview(resource.url, true) || '<span class="saved-resource-mark platform-icon">' + (name === 'Direct' ? '✎' : platformIcon(name)) + '</span>') + '<button class="saved-resource-copy" data-saved-resource="' + esc(resource.id) + '"><strong>' + esc(resource.title) + '</strong><small>' + esc(name) + ' · ' + origin + '</small><p>' + esc(resource.summary) + '</p></button></div>' +
+    return '<article class="saved-row"><div class="saved-resource">' + (sourcePreview(resource.url, true, resource) || '<span class="saved-resource-mark platform-icon">' + (name === 'Direct' ? '✎' : platformIcon(name)) + '</span>') + '<button class="saved-resource-copy" data-saved-resource="' + esc(resource.id) + '"><strong>' + esc(resource.title) + '</strong><small>' + esc(name) + ' · ' + origin + '</small><p>' + esc(resource.summary) + '</p></button></div>' +
       '<div class="saved-context saved-tag-list">' + context + '</div><button class="saved-state ' + (selected ? 'tried' : '') + '" data-saved-toggle="' + esc(resource.id) + '" aria-label="Change status of ' + esc(resource.title) + '">' + (selected ? '✓ Tried' : 'Want to try') + '</button></article>';
   }
   function sourceHTML(source) {

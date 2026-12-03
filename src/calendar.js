@@ -137,7 +137,7 @@ function renderSelectedDay(entries,tasks) {
     const source = item ? displaySource(item) : '';
     const attribution = source.startsWith(platform+' · ') ? source.slice(platform.length+3) : source === platform ? '' : source;
     const caption = [attribution, item ? item.type : '主动分享'].filter(Boolean).join(' · ');
-    return '<div class="day-update-row" data-source="'+escapeHtml(platform)+'"><span class="agenda-when">'+escapeHtml(when)+'</span><button class="day-update" '+attr+'><span class="planner-copy"><strong>'+escapeHtml(title)+'</strong><small class="agenda-source">'+calendarPostIcon(platform)+'<span>'+escapeHtml(caption)+'</span></small></span></button>'+sourcePreview((item || resource).url, true)+(item?favoriteButton(item):'')+'</div>';
+    return '<div class="day-update-row" data-source="'+escapeHtml(platform)+'"><span class="agenda-when">'+escapeHtml(when)+'</span><button class="day-update" '+attr+'><span class="planner-copy"><strong>'+escapeHtml(title)+'</strong><small class="agenda-source">'+calendarPostIcon(platform)+'<span>'+escapeHtml(caption)+'</span></small></span></button>'+sourcePreview((item || resource).url, true, item || resource)+(item?favoriteButton(item):'')+'</div>';
   }).join('') || (covered.length ? '' : '<p class="agenda-empty">这一天没有收录内容或待办。</p>');
   $('#todo-end').min = $('#todo-start').value;
 }

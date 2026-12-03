@@ -43,3 +43,65 @@ dialog .detail-close svg { display: block; width: 16px; height: 16px; pointer-ev
 #modal:not(.brief-dialog) > .detail-close { position: absolute; inset: 16px 16px auto auto; float: none; }
 #modal:not(.brief-dialog) .modal-content > :first-child { margin-top: 0; padding-right: 36px; }
 .brief-dialog .digest-header { grid-template-columns: minmax(0, 1fr) 32px; }
+
+/* Quick actions in the post detail modal (Save + jump to Saved drawer). */
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.modal-content .detail-actions .detail-primary-link {
+  margin-top: 0;
+  color: var(--on-accent, #fff);
+  background: var(--mint, var(--ink));
+  border-color: var(--mint, var(--ink));
+}
+.modal-content .detail-actions .detail-primary-link:is(:hover, :focus-visible) {
+  opacity: 0.9;
+}
+html[data-theme="dark"] .modal-content .detail-actions .detail-primary-link {
+  color: var(--paper);
+  background: var(--mint);
+  border-color: transparent;
+  box-shadow: 0 2px 0 var(--shadow);
+}
+.detail-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--rim, var(--line));
+  border-radius: 7px;
+  background: var(--raised, transparent);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.detail-action-btn[hidden] { display: none; }
+.detail-action-btn:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--ink) 8%, var(--raised, transparent));
+  border-color: var(--ink);
+}
+.detail-save-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.detail-save-btn.on {
+  border-color: color-mix(in srgb, #ef4444 45%, var(--rim, var(--line)));
+}
+.detail-save-btn.on svg {
+  fill: #ef4444;
+  stroke: #ef4444;
+}
+.tag.tag-intent {
+  font-weight: 650;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}

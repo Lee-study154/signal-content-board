@@ -177,7 +177,9 @@ const sourcePreview = (() => {
     }
   ]
 ]);
-  return (url, thumbnail = false) => {
+  const escAttr = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const isVideoItem = options => Boolean(options && (options.mediaType === 'video' || options.platform === 'Douyin' || options.platform === 'TikTok'));
+  return (url, thumbnail = false, options = null) => {
     let href;
     try { href = new URL(url); } catch { return ''; }
     const host = href.hostname.replace(/^www\./,'');
@@ -191,11 +193,24 @@ const sourcePreview = (() => {
         key = 'allan.xin/?library=motion&dict-category=lp&section=dictionary';
       }
     }
-    const entry = shareImageFor(url) || currentPreviews.get(url) || previews.get(key);
+    const fallbackEntry = options?.image ? {
+      image: options.image,
+      label: options.source || options.title || '原文配图',
+      alt: options.title || '原文配图',
+      source: url
+    } : null;
+    const entry = shareImageFor(url) || currentPreviews.get(url) || previews.get(key) || fallbackEntry;
     if (!entry) return '';
-    const sourceUrl = entry.source.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-    const image = '<img class="source-thumb" src="'+entry.image+'" loading="lazy" alt="'+entry.alt+'">';
-    const zoom = '<button type="button" class="source-zoom'+(thumbnail ? ' source-zoom-thumb' : '')+'" data-source-preview="'+entry.image+'" data-source-label="'+entry.label+'" data-source-alt="'+entry.alt+'" data-source-url="'+sourceUrl+'" aria-label="'+(thumbnail ? '查看详情 · ' : '放大 ')+entry.label+'">'+image+'</button>';
-    return thumbnail ? zoom : '<figure class="source-figure">'+zoom+'<figcaption><a href="'+sourceUrl+'" target="_blank" rel="noopener noreferrer">'+entry.label+' ↗</a></figcaption></figure>';
+    const sourceUrl = escAttr(entry.source);
+    const imageSrc = escAttr(entry.image);
+    const label = escAttr(entry.label);
+    const alt = escAttr(entry.alt);
+    const duration = typeof options?.duration === 'string' ? options.duration.trim() : '';
+    const badge = thumbnail && isVideoItem(options)
+      ? '<span class="video-badge" aria-hidden="true"><span class="video-badge-icon">▶</span>' + (duration ? '<span class="video-badge-duration">' + escAttr(duration) + '</span>' : '') + '</span>'
+      : '';
+    const image = '<img class="source-thumb" src="'+imageSrc+'" loading="lazy" alt="'+alt+'">';
+    const zoom = '<button type="button" class="source-zoom'+(thumbnail ? ' source-zoom-thumb' : '')+'" data-source-preview="'+imageSrc+'" data-source-label="'+label+'" data-source-alt="'+alt+'" data-source-url="'+sourceUrl+'" aria-label="'+(thumbnail ? '查看详情 · ' : '放大 ')+label+'">'+image+badge+'</button>';
+    return thumbnail ? zoom : '<figure class="source-figure">'+zoom+'<figcaption><a href="'+sourceUrl+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a></figcaption></figure>';
   };
 })();
