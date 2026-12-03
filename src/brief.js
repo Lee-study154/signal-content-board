@@ -25,6 +25,8 @@ const briefStories = briefPicks.flatMap(pick => {
 });
 const briefItemIds = briefStories.map(({item}) => item.id);
 
+const briefEsc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
 function renderBriefCover() {
   const cover = document.querySelector('.home-brief');
   if (!cover) return;
@@ -43,9 +45,9 @@ function renderBriefCover() {
     // Order: back-left (Website), back-right (Douyin), front-center (X)
     const ordered = [briefPicks[2], briefPicks[1], briefPicks[0]].filter(Boolean);
     collage.innerHTML = ordered.map((pick, idx) =>
-      `<a class="brief-collage-card card-${idx + 1}" href="${escapeHtml(pick.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(pick.kicker + ' · ' + pick.name)}">` +
-        `<img src="${escapeHtml(pick.image)}" alt="${escapeHtml(pick.name)} 真实截图" loading="eager">` +
-        `<span>${escapeHtml(pick.kicker.split(' · ')[0])}</span>` +
+      `<a class="brief-collage-card card-${idx + 1}" href="${briefEsc(pick.url)}" target="_blank" rel="noopener noreferrer" title="${briefEsc(pick.kicker + ' · ' + pick.name)}">` +
+        `<img src="${briefEsc(pick.image)}" alt="${briefEsc(pick.name)} 真实截图" loading="eager">` +
+        `<span>${briefEsc(pick.kicker.split(' · ')[0])}</span>` +
       `</a>`
     ).join('');
     body.append(collage);

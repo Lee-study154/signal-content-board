@@ -173,7 +173,6 @@ function openModal(html, brief = false) {
   dialog.classList.toggle('brief-dialog', brief);
   $('#modal-body').innerHTML = `<div class="modal-content">${html}</div>`;
   if (brief) {
-    dialog.querySelector('.digest-header').append(close);
     dialog.setAttribute('aria-labelledby', 'digest-title');
   } else {
     dialog.removeAttribute('aria-labelledby');
