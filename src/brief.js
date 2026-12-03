@@ -13,10 +13,10 @@ const briefPicks = [
     highlight: '一期收齐弹珠机钢珠、切开水果、肥皂膜到复古桌面 5 套可试玩控件，附代码与接入链接。'
   },
   {
-    url: 'https://allan.xin/ai-share.html?post=p3542d208a64',
-    name: 'Pinball UI', kicker: '网站 · 物理控件',
-    image: 'assets/previews/post-7583efe9dd77.jpg',
-    highlight: '把网页开关和滑块做成可弹射钢珠的弹珠机零件，为界面补上真实的即时物理反馈。'
+    url: 'https://css-tricks.com/almanac/functions/a/alpha/',
+    name: 'CSS alpha()', kicker: '网站 · 前端样式',
+    image: 'assets/previews/post-8ad9cc678d9e.jpg',
+    highlight: '原生 CSS alpha() 函数可直接调整已有色值的透明度，简化浅色与暗黑主题的配色层次。'
   }
 ];
 const briefStories = briefPicks.flatMap(pick => {
@@ -31,8 +31,8 @@ function renderBriefCover() {
   const cover = document.querySelector('.home-brief');
   if (!cover) return;
   cover.querySelector('.brief-top span:last-child').textContent = 'NOV 30 – DEC 2 · 2026';
-  cover.querySelector('#brief-title').innerHTML = '<span class="brief-emphasis">Grok Build</span> 编排团队，<br>物理微交互出圈。';
-  cover.querySelector('.brief-preview-copy > p').textContent = '本期覆盖 X、抖音与网站各一条高能信号：看 Grok Build 一句话调度多智能体，抖音 5 套可试玩组件合集，以及 Pinball UI 弹珠机物理控件。';
+  cover.querySelector('#brief-title').innerHTML = '<span class="brief-emphasis">Grok Build</span> 编排团队，<br>前沿交互与样式上新。';
+  cover.querySelector('.brief-preview-copy > p').textContent = '本期覆盖 X、抖音与网站各一条高能信号：看 Grok Build 一句话调度多智能体，抖音 5 套可试玩物理控件合集，以及原生 CSS alpha() 透明配色技巧。';
   const body = cover.querySelector('.brief-preview-body');
   if (body) {
     const oldSingle = body.querySelector('.brief-source');

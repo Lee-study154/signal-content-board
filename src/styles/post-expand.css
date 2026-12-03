@@ -42,6 +42,12 @@ dialog button.detail-close:is(:hover, :focus-visible), #modal .detail-close:is(:
 dialog .detail-close svg { display: block; width: 16px; height: 16px; pointer-events: none; }
 #modal:not(.brief-dialog) > .detail-close { position: absolute; inset: 16px 16px auto auto; float: none; }
 #modal:not(.brief-dialog) .modal-content > :first-child { margin-top: 0; padding-right: 36px; }
+#modal.brief-dialog {
+  scrollbar-width: none;
+}
+#modal.brief-dialog::-webkit-scrollbar {
+  display: none;
+}
 #modal.brief-dialog > .detail-close {
   position: sticky;
   top: 0;
