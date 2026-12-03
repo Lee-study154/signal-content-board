@@ -78,7 +78,7 @@
     const detail = next.querySelector('[data-detail], [data-saved-resource]');
     if (!detail) return;
     let original = next.querySelector('[data-source-preview]');
-    const item = feed.get(detail.dataset.detail);
+    const item = feed.get(detail.dataset.detail) || (window.SIGNAL_DEMO?.items || []).find(entry => entry.id === detail.dataset.detail);
     if (!original && item) {
       const source = sourcePreview(item.url, true);
       if (!source) return;

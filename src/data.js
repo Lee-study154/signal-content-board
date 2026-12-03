@@ -18,7 +18,7 @@ window.SIGNAL_DEMO = {
       "date": "2026-12-01",
       "id": "post-x-2127520602160611524",
       "summary_zh": "Daniel Ch 介绍 Grok Build for Business，输入创意后由 Shipper 在数秒内协调工程、设计、销售、营销与运营等多类智能体协作落地。系统支持自动上线发布、持续追踪各项结果并不断迭代优化。",
-      "videoUrl": "https://video.twimg.com/amplify_video/2127520512847101952/vid/avc1/640x360/thkk-wdYcrnGLwKl.mp4?tag=16"
+      "videoUrl": "assets/previews/post-x-2127520602160611524.mp4"
     },
     {
       "platform": "X",
@@ -37,7 +37,7 @@ window.SIGNAL_DEMO = {
       "date": "2026-11-30",
       "id": "post-x-2127102020486418733",
       "summary_zh": "INK 与 GAUTIER Pascal（\"4_\"）联合拆解了一套基于 Runway 节点系统搭建的视觉生成工作流。短片直观演示了多节点串联如何控制画面风格与成片节奏。",
-      "videoUrl": "https://video.twimg.com/amplify_video/2127101951724937216/vid/avc1/480x666/ORJWUKw9988seb8m.mp4"
+      "videoUrl": "assets/previews/post-x-2127102020486418733.mp4"
     },
     {
       "platform": "X",
@@ -56,7 +56,7 @@ window.SIGNAL_DEMO = {
       "date": "2026-11-11",
       "id": "post-x-2120230871181721905",
       "summary_zh": "Soumya 演示用 Antigravity 构建的塔罗牌互动网站 the-arcana.ai.studio，串联塔罗历史、插画解读与在线抽三张牌体验。站点结合 Lyria 音效与 Nano Banana 牌面插画，并实现了逼真的布料物理和滚动粒子文字动效。",
-      "videoUrl": "https://video.twimg.com/amplify_video/2120230732711030784/vid/avc1/578x360/umZpBd2z1U4VMLQ8.mp4"
+      "videoUrl": "assets/previews/post-x-2120230871181721905.mp4"
     },
     {
       "platform": "X",
@@ -75,7 +75,7 @@ window.SIGNAL_DEMO = {
       "date": "2026-11-10",
       "id": "post-x-2120085300185833878",
       "summary_zh": "歸藏展示 Fable 5.2 自主构思的互动水墨画项目：在鼠标位置键入任意汉字，画面便会生成对应物象的实时流体水墨并伴随音效。场景中的物体与天气彼此动态交互，拖动鼠标还能直接感受墨迹流动。",
-      "videoUrl": "https://video.twimg.com/amplify_video/2120084094549987328/vid/avc1/640x360/aI6uWdKE9hX9Kz_z.mp4"
+      "videoUrl": "assets/previews/post-x-2120085300185833878.mp4"
     },
     {
       "platform": "X",
@@ -94,7 +94,7 @@ window.SIGNAL_DEMO = {
       "date": "2026-10-23",
       "id": "post-x-2113336314636689907",
       "summary_zh": "在 Stripe 分别任职六年与九年后，Devin Jacoviello 与搭档 @narrowd 宣布离职并回顾了为 Stripe Press 打造书籍与网站设计的历程。视频以 79 秒混剪浓缩了团队多年来的视觉实验与出版美学。",
-      "videoUrl": "https://video.twimg.com/amplify_video/2113336126966734848/vid/avc1/480x360/uKbdlMuo8sYgxopW.mp4"
+      "videoUrl": "assets/previews/post-x-2113336314636689907.mp4"
     },
     {
       "platform": "X",
@@ -113,7 +113,7 @@ window.SIGNAL_DEMO = {
       "date": "2026-10-16",
       "id": "post-x-2110911649171505374",
       "summary_zh": "Kat（Poet Engineer）发布的动态视觉作品「言雨」将字符化作漫天雨滴，洒落在纯蓝底色的撑伞人物剪影与伞面上。文字落地后还会激起细密涟漪，把排版节奏与空间氛围融为一体。",
-      "videoUrl": "https://video.twimg.com/amplify_video/2110911582209241088/vid/avc1/540x540/g12poFEuAdiwnodL.mp4"
+      "videoUrl": "assets/previews/post-x-2110911649171505374.mp4"
     },
     {
       "platform": "X",
@@ -149,7 +149,7 @@ window.SIGNAL_DEMO = {
       "date": "2026-10-07",
       "id": "post-x-2107536262894915762",
       "summary_zh": "Jordan Watkins 分享了一段 20 秒的高张力手绘逐帧文字动画，以马克笔笔触和纸面肌理呈现出强烈的节奏感。推文配文「很想看 AI 试着复刻这个」，引发设计师对人工手感与生成式视觉边界的讨论。",
-      "videoUrl": "https://video.twimg.com/amplify_video/2107535797301956608/vid/avc1/480x360/T21zMywwm4aqPaJf.mp4"
+      "videoUrl": "assets/previews/post-x-2107536262894915762.mp4"
     },
     {
       "platform": "X",
@@ -168,7 +168,7 @@ window.SIGNAL_DEMO = {
       "date": "2026-08-25",
       "id": "post-x-2092215202397773980",
       "summary_zh": "Inspora 精选了设计师 @ozzyxs1a 打造的 236 国选择器组件，采用轻量卡片层叠与清晰的国旗、国家代码对齐排版。交互支持顶部搜索框过滤以及方向键、回车与 Esc 快捷键操作，细节克制顺手。",
-      "videoUrl": "https://video.twimg.com/amplify_video/2092215103282118656/vid/avc1/626x360/rZ_VKWQ20FAQucar.mp4"
+      "videoUrl": "assets/previews/post-x-2092215202397773980.mp4"
     },
     {
       "platform": "GitHub",
