@@ -10,14 +10,26 @@
   panel.className = 'post-hover-preview';
   panel.id = 'post-hover-preview';
   panel.hidden = true;
-  panel.innerHTML = '<img alt=""><figcaption></figcaption><p hidden></p>';
+  panel.innerHTML = '<div class="post-hover-media"><img alt=""><video class="post-hover-video" muted loop playsinline preload="metadata" hidden></video><span class="post-hover-badge" hidden>PREVIEW</span></div><figcaption></figcaption><p hidden></p>';
   const picture = panel.querySelector('img');
+  const video = panel.querySelector('video');
+  const badge = panel.querySelector('.post-hover-badge');
   const caption = panel.querySelector('figcaption');
   const summary = panel.querySelector('p');
   document.body.append(panel);
   const hover = matchMedia('(any-hover:hover)');
   let row, trigger, pointer, frame, described;
   let stackHover, hoverTimer, pendingCard, pendingPoint;
+  function stopVideo() {
+    video.pause();
+    video.hidden = true;
+    badge.hidden = true;
+    if (video.getAttribute('src')) {
+      video.removeAttribute('src');
+      video.load();
+    }
+    picture.hidden = false;
+  }
   function clearStackHover() {
     clearTimeout(hoverTimer);
     stackHover?.classList.remove('stack-hover');
@@ -26,6 +38,7 @@
 
   function close() {
     cancelAnimationFrame(frame);
+    stopVideo();
     panel.hidden = true;
     row?.classList.remove('with-post-hover');
     if (trigger && described) {
@@ -76,6 +89,16 @@
     const data = original.dataset;
     picture.src = data.sourcePreview;
     picture.alt = data.sourceAlt;
+    if (item?.videoUrl) {
+      video.poster = data.sourcePreview;
+      video.src = item.videoUrl;
+      video.hidden = false;
+      badge.hidden = false;
+      picture.hidden = true;
+      video.play().catch(() => {});
+    } else {
+      stopVideo();
+    }
     caption.textContent = data.sourceLabel;
     summary.textContent = next.matches('.feed-card') ? item.summary_zh : '';
     summary.hidden = !summary.textContent;
@@ -87,6 +110,9 @@
     row.classList.add('with-post-hover'); panel.hidden = false; place();
   }
   picture.addEventListener('error',close);
+  video.addEventListener('error', () => {
+    stopVideo();
+  });
   document.addEventListener('pointermove',event => {
     if (event.pointerType !== 'mouse' || !hover.matches) return;
     const card = event.target.closest('.feed-stack > .feed-card');
