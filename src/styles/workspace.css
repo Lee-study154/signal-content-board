@@ -217,6 +217,12 @@ body { background:#f1f1f1; }
   .topbar #title { font-size:18px; }
   .topbar .search { order:3; width:100%; flex:1 1 100%; }
   .theme-control { order:2; }
-  .content { padding-top:18px; }
+  .content { padding-top:16px; }
+}
+@media (max-width:760px), (max-height:520px) and (max-width:960px) {
+  .content { padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-height:520px) and (max-width:960px) {
+  .content { padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)); }
 }
 .theme-control button:disabled { opacity:.45; cursor:default; }

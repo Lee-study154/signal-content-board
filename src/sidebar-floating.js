@@ -2,6 +2,7 @@
   const rail = document.getElementById('workspace-sidebar');
   const app = rail?.closest('.app');
   const account = rail?.querySelector('.accounts-mobile');
+  const desktop = matchMedia('(min-width:761px) and (min-height:521px), (min-width:961px)');
   if (!rail || !app || !account) return;
 
   const key = 'signal.sidebar.dock-position';
@@ -43,8 +44,13 @@
   sheen.setAttribute('aria-hidden', 'true');
   rail.append(sheen);
 
+  function isDockActive() {
+    return (desktop.matches && app.classList.contains('rail-collapsed')) ||
+      (!desktop.matches && !app.classList.contains('mobile-drawer-open'));
+  }
+
   function triggerSheenSweep(ms = 1400) {
-    if (!app.classList.contains('rail-collapsed')) return;
+    if (!isDockActive()) return;
     clearTimeout(sheenTimer);
     rail.classList.remove('dock-sheen-sweep');
     void rail.offsetWidth;
@@ -52,7 +58,7 @@
     sheenTimer = setTimeout(() => rail.classList.remove('dock-sheen-sweep'), ms);
   }
   rail.addEventListener('pointermove', event => {
-    if (!app.classList.contains('rail-collapsed')) return;
+    if (!isDockActive()) return;
     const rect = rail.getBoundingClientRect();
     rail.style.setProperty('--dock-mx', `${event.clientX - rect.left}px`);
     rail.style.setProperty('--dock-my', `${event.clientY - rect.top}px`);
@@ -66,6 +72,12 @@
   });
 
   function update() {
+    if (!desktop.matches) {
+      rail.style.removeProperty('--dock-x');
+      rail.style.removeProperty('--dock-y');
+      rail.classList.remove('dock-below');
+      return;
+    }
     if (!app.classList.contains('rail-collapsed')) return;
     const limitX = Math.max(8, innerWidth - rail.offsetWidth - 8);
     const limitY = Math.max(8, innerHeight - rail.offsetHeight - 8);
@@ -100,7 +112,7 @@
   }
 
   handle.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !event.isPrimary) return;
+    if (!desktop.matches || event.button !== 0 || !event.isPrimary) return;
     const bounds = rail.getBoundingClientRect();
     drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left:bounds.left, top:bounds.top, moved:false};
     ignoreClick = false;
@@ -171,9 +183,10 @@
   });
   rail.addEventListener('signal:rail-layout', () => {
     setHint(false);
-    account.setAttribute('aria-expanded','false');
+    if (desktop.matches) account.setAttribute('aria-expanded','false');
     update();
   });
+  desktop.addEventListener('change', update);
   window.addEventListener('resize', update);
   update();
 })();

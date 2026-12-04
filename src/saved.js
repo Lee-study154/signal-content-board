@@ -175,7 +175,7 @@
       const count = snapshot.resources.filter(resource => resource.collectionIds.includes(group.id)).length;
       const selected = Collection.has(group.id);
       return '<span class="collection-chip'+(selected?' is-selected':'')+'"><button type="button" data-collection-filter="'+esc(group.id)+'" aria-pressed="'+selected+'"><span class="collection-folder" aria-hidden="true">'+outlineIcon('<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')+'</span>'+esc(label)+'<span>'+count+'</span></button><button type="button" class="collection-delete-btn" data-collection-delete="'+esc(group.id)+'" aria-label="删除分组 '+esc(group.name)+'" title="删除分组">×</button></span>';
-    }).join('') + '<button type="button" class="collection-add-chip" data-collection-add title="新建分组">+ 新建分组</button>';
+    }).join('');
     renderMenu();
     root.querySelector('[data-saved-reset]').hidden = !active;
     root.querySelector('#library-result-count').textContent = visible.length+(visible.length===1?' resource':' resources');
@@ -304,7 +304,7 @@
     }
     if (event.target.closest('[data-collection-example]')) openCollection('frontend');
     if (event.target.closest('[data-saved-reset]')) {openLibrary(); triggerFor('Topic').focus({preventScroll:true});}
-    if (event.target.closest('#saved-new-collection, [data-collection-add]')) { collectionDialog.querySelector('form').reset(); collectionDialog.querySelector('.saved-form-error').textContent = ''; collectionDialog.showModal(); }
+    if (event.target.closest('#saved-new-collection')) { collectionDialog.querySelector('form').reset(); collectionDialog.querySelector('.saved-form-error').textContent = ''; collectionDialog.showModal(); }
     if (event.target.closest('[data-collection-close]')) collectionDialog.close();
     if (event.target.closest('[data-saved-close]')) closeDrawer();
   });

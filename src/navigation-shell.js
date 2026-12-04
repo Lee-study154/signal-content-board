@@ -2,9 +2,16 @@
   const shell = document.querySelector('.app');
   const sidebar = document.getElementById('workspace-sidebar');
   const toggle = document.querySelector('.rail-toggle');
-  const desktop = matchMedia('(min-width:701px)');
+  const account = sidebar?.querySelector('.accounts-mobile');
+  const desktop = matchMedia('(min-width:761px) and (min-height:521px), (min-width:961px)');
   const navigation = document.getElementById('workspace-navigation');
   if (!shell || !sidebar || !toggle || !navigation) return;
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'mobile-drawer-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  sidebar.before(backdrop);
+
   const progress = document.createElement('input');
   progress.type = 'range';
   progress.className = 'nav-scroll-progress';
@@ -20,6 +27,29 @@
   navigation.classList.add('scroll-progress-ready');
   let layoutFrame;
   let progressFrame;
+  let drawerOpen = false;
+  let drawerOpener = null;
+
+  function setMobileDrawer(open, { restoreFocus = false } = {}) {
+    const next = !desktop.matches && Boolean(open);
+    if (drawerOpen === next && shell.classList.contains('mobile-drawer-open') === next) return;
+    drawerOpen = next;
+    shell.classList.toggle('mobile-drawer-open', next);
+    backdrop.classList.toggle('is-open', next);
+    if (!desktop.matches) {
+      toggle.setAttribute('aria-expanded', String(next));
+      toggle.title = next ? '收起导航' : '展开导航';
+      toggle.setAttribute('aria-label', toggle.title);
+      if (account) account.setAttribute('aria-expanded', String(next));
+    }
+    if (next) {
+      toggle.focus({ preventScroll: true });
+    } else if (restoreFocus && drawerOpener && document.contains(drawerOpener)) {
+      drawerOpener.focus({ preventScroll: true });
+      drawerOpener = null;
+    }
+    sidebar.dispatchEvent(new Event('signal:rail-layout'));
+  }
 
   function updateProgress() {
     const maximum = navigation.scrollHeight - navigation.clientHeight;
@@ -92,21 +122,61 @@
   try { compact = localStorage.getItem('signal.sidebar.compact') === 'true'; } catch {}
 
   function update() {
-    const collapsed = desktop.matches && compact;
-    shell.classList.toggle('rail-collapsed', collapsed);
-    toggle.setAttribute('aria-expanded', String(!collapsed));
-    toggle.title = collapsed ? '展开侧栏' : '收起侧栏';
-    toggle.setAttribute('aria-label', toggle.title);
+    if (desktop.matches) {
+      setMobileDrawer(false);
+      const collapsed = compact;
+      shell.classList.toggle('rail-collapsed', collapsed);
+      toggle.setAttribute('aria-expanded', String(!collapsed));
+      toggle.title = collapsed ? '展开侧栏' : '收起侧栏';
+      toggle.setAttribute('aria-label', toggle.title);
+    } else {
+      shell.classList.remove('rail-collapsed');
+      toggle.setAttribute('aria-expanded', String(drawerOpen));
+      toggle.title = drawerOpen ? '收起导航' : '展开导航';
+      toggle.setAttribute('aria-label', toggle.title);
+      if (account) account.setAttribute('aria-expanded', String(drawerOpen));
+    }
     scheduleProgress();
     sidebar.dispatchEvent(new Event('signal:rail-layout'));
   }
 
   toggle.addEventListener('click', () => {
+    if (!desktop.matches) {
+      if (!drawerOpen) drawerOpener = toggle;
+      setMobileDrawer(!drawerOpen, { restoreFocus: drawerOpen });
+      return;
+    }
     shell.classList.add('rail-interactive');
     compact = !compact;
     try { localStorage.setItem('signal.sidebar.compact', String(compact)); } catch {}
     update();
   });
+
+  if (account) {
+    account.addEventListener('click', event => {
+      if (desktop.matches) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!drawerOpen) drawerOpener = account;
+      setMobileDrawer(!drawerOpen, { restoreFocus: drawerOpen });
+    });
+  }
+
+  backdrop.addEventListener('click', () => setMobileDrawer(false, { restoreFocus: true }));
+
+  navigation.addEventListener('click', event => {
+    if (!desktop.matches && drawerOpen && event.target.closest('.nav')) {
+      setMobileDrawer(false);
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && drawerOpen) {
+      event.preventDefault();
+      setMobileDrawer(false, { restoreFocus: true });
+    }
+  });
+
   desktop.addEventListener('change', () => { update(); scheduleLayout(); });
   document.addEventListener('signal:page-changed', () => {
     queueMicrotask(alignSidebar);

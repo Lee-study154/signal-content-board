@@ -35,15 +35,16 @@ const favoriteHeartPath = '<path d="M20.8 4.9a5.3 5.3 0 0 0-7.5 0L12 6.2l-1.3-1.
       }
       if (isSidebarNavigation || isSavedStatus) {
         // Dock the manga "ドン!" stamp in the bottom-right corner so it never covers
-        // Saved platform filters, Trends topics, or Calendar date cells.
-        const isNarrow = innerWidth <= 860;
-        const size = Math.min(isNarrow ? 64 : 78, (innerWidth - 32) / 1.64, (innerHeight - 32) / 1.26);
+        // Saved platform filters, Trends topics, Calendar date cells, or the mobile bottom Dock.
+        const isCompactDock = innerWidth <= 760 || (innerWidth <= 960 && innerHeight <= 520);
+        const isNarrow = innerWidth <= 860 || isCompactDock;
+        const size = Math.min(isCompactDock ? 56 : (isNarrow ? 64 : 78), (innerWidth - 32) / 1.64, (innerHeight - 32) / 1.26);
         // Include the traced glyph's padding, spring overshoot and rotation.
         const halfWidth = size * .82;
         const halfHeight = size * .63;
         const backToTop = document.querySelector('.back-to-top');
         const rightInset = backToTop && !backToTop.hidden ? 82 : 24;
-        const bottomInset = isNarrow ? 76 : 24;
+        const bottomInset = isCompactDock ? (innerHeight <= 520 ? 74 : 88) : (isNarrow ? 76 : 24);
         const wordX = Math.max(halfWidth + 12, innerWidth - halfWidth - rightInset);
         const wordY = Math.max(halfHeight + 12, innerHeight - halfHeight - bottomInset);
         window.SakugaFX.sfx('don', wordX + scrollX, wordY + scrollY, {

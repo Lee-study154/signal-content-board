@@ -10,3 +10,14 @@ html { --section-inset:84px; }
 @media(hover:hover) { .back-to-top:hover { background:#efefef; } }
 .back-to-top:focus-visible { outline:2px solid #595959; outline-offset:3px; }
 @media(pointer:coarse) { .back-to-top { width:44px; height:44px; } }
+@media (max-width:760px), (max-height:520px) and (max-width:960px) {
+  .back-to-top {
+    right:max(14px,env(safe-area-inset-right,0px));
+    bottom:calc(78px + env(safe-area-inset-bottom,0px));
+  }
+}
+@media (max-height:520px) and (max-width:960px) {
+  .back-to-top {
+    bottom:calc(66px + env(safe-area-inset-bottom,0px));
+  }
+}

@@ -165,7 +165,7 @@ html[data-theme="light"] #board-page .filters button.selected img { filter:brigh
 html[data-theme="dark"] #board-page .filters button.selected img { filter:brightness(0); }
 
 /* Floating controls retain readable foregrounds on their accent surface. */
-@media(min-width:701px) {
+@media (min-width:761px) and (min-height:521px), (min-width:961px) {
   html[data-theme] .rail-collapsed #workspace-navigation .nav.active { --dock-glyph:var(--ink); }
   html[data-theme] .dock-hint button { color:var(--ink); }
   html[data-theme] .rail-collapsed #workspace-sidebar .accounts-mobile,
