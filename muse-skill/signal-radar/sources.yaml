@@ -30,7 +30,7 @@ interests:
     weight: 0.95
     keywords: ["DESIGN.md", "BRAND.md", "Claude Skill", "Agent Skill", "MCP", "设计灵感", "组件库", "字体", "排版"]
 
-# 1. X (Twitter) 固定关注博主（通过 twitterapi.io 抓取）
+# 1. X (Twitter) 固定关注博主（Muse 云端直接免费抓取，排除纯转推）
 x_accounts:
   - handle: "jordanarchivess"
     name: "Jordan Watkins"
@@ -52,11 +52,11 @@ x_accounts:
     name: "Daniel Ch"
     focus: "独立开发、AI 效率产品、Build in Public"
     intent: "行业动态"
-  - handle: "nickbakeddesign"
+  - handle: "nickch"
     name: "Nick (Baked Design)"
     focus: "AI 原生品牌规范（DESIGN.md / BRAND.md）与定制设计 Skill"
     intent: "设计 Skill"
-    source_note: "来自是朝朝推荐"
+    source_note: "来自是朝朝推荐（原 handle @nickbakeddesign）"
   - handle: "soumyadesign"
     name: "Soumya"
     focus: "Google UX 设计师，Gemini + Antigravity + Figma Agents + Blender MCP 交互原型与 3D 体验"
