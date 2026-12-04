@@ -18,11 +18,29 @@ function normalizeSignalSnapshot(data) {
     ...data,
     items: data.items.map(item => ({
       ...item,
-      tags: Array.isArray(item.tags) ? item.tags : []
+      tags: Array.isArray(item.tags) ? item.tags : [],
+      mentions: Array.isArray(item.mentions) ? item.mentions.filter(m => m && typeof m.label === 'string' && m.label.trim()) : []
     }))
   };
 }
-window.SignalBoardHelpers = { formatItemCount, timelineSourceLabel, normalizeSignalSnapshot };
+function renderMentions(item, compact = true) {
+  const list = Array.isArray(item?.mentions) ? item.mentions.filter(m => m && typeof m.label === 'string' && m.label.trim()) : [];
+  if (!list.length) return '';
+  const shown = compact ? list.slice(0, 3) : list;
+  const pills = shown.map(m => {
+    const type = typeof m.type === 'string' && m.type.trim() ? `<span class="mention-type">${escapeHtml(m.type.trim())}</span>` : '';
+    const label = `<span class="mention-label">${escapeHtml(m.label.trim())}</span>`;
+    if (typeof m.url === 'string' && /^https?:\/\//i.test(m.url.trim())) {
+      return `<a class="mention-pill" href="${escapeHtml(m.url.trim())}" target="_blank" rel="noopener noreferrer" title="${escapeHtml((m.type ? m.type + ' · ' : '') + m.label)}">${type}${label}<span class="mention-arrow" aria-hidden="true">↗</span></a>`;
+    }
+    return `<span class="mention-pill">${type}${label}</span>`;
+  }).join('');
+  if (compact) {
+    return `<div class="feed-mentions" aria-label="文中提及资源">${pills}</div>`;
+  }
+  return `<div class="detail-mentions"><span class="detail-mentions-title">提及博主 · Skill · 网站</span><div class="detail-mentions-list">${pills}</div></div>`;
+}
+window.SignalBoardHelpers = { formatItemCount, timelineSourceLabel, normalizeSignalSnapshot, renderMentions };
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
@@ -105,6 +123,7 @@ function card(item) {
     ${sourcePreview(item.url, true, item)}
     <h3><button data-detail="${escapeHtml(item.id)}">${feedTitle(item)}</button></h3>
     <div class="summary-hover"><b>SUMMARY</b><p>${escapeHtml(item.summary_zh)}</p><span>点击标题查看详情 ↗</span></div>
+    ${renderMentions(item, true)}
     <div class="feed-bottom">${intent}${tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}<span class="feed-date">${escapeHtml(String(item.date ?? '').slice(5))}</span></div>
   </article>`;
 }
@@ -238,7 +257,7 @@ document.addEventListener('click', event => {
       const metaParts = [platformName(item.platform) + ' / ' + item.type, item.date];
       if (typeof item.duration === 'string' && item.duration.trim()) metaParts.push(item.duration.trim());
       const tagLine = [item.intent, ...tags].filter(value => typeof value === 'string' && value.trim()).map(escapeHtml).join(' · ');
-      openModal(`<span class="eyebrow">${escapeHtml(metaParts.join(' · '))}</span><h2 id="post-detail-title">${escapeHtml(item.title)}</h2>${sourcePreview(item.url, false, item)}<p>${escapeHtml(item.summary_zh)}</p>${tagLine ? `<p>${tagLine}</p>` : ''}<div class="detail-actions"><a class="detail-primary-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a><button type="button" class="detail-action-btn detail-save-btn favorite-button ${isSaved ? 'on' : ''}" data-save="${escapeHtml(item.id)}" aria-pressed="${isSaved}" title="${isSaved ? 'Remove from Saved' : 'Save to Saved'}">${favoriteIcon}<span class="detail-save-label">${isSaved ? '已收藏' : '收藏'}</span></button><button type="button" class="detail-action-btn detail-saved-jump" data-open-saved-item="${escapeHtml(item.id)}" ${isSaved ? '' : 'hidden'}>写笔记 / 改状态 ↗</button></div>`);
+      openModal(`<span class="eyebrow">${escapeHtml(metaParts.join(' · '))}</span><h2 id="post-detail-title">${escapeHtml(item.title)}</h2>${sourcePreview(item.url, false, item)}<p>${escapeHtml(item.summary_zh)}</p>${renderMentions(item, false)}${tagLine ? `<p>${tagLine}</p>` : ''}<div class="detail-actions"><a class="detail-primary-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a><button type="button" class="detail-action-btn detail-save-btn favorite-button ${isSaved ? 'on' : ''}" data-save="${escapeHtml(item.id)}" aria-pressed="${isSaved}" title="${isSaved ? 'Remove from Saved' : 'Save to Saved'}">${favoriteIcon}<span class="detail-save-label">${isSaved ? '已收藏' : '收藏'}</span></button><button type="button" class="detail-action-btn detail-saved-jump" data-open-saved-item="${escapeHtml(item.id)}" ${isSaved ? '' : 'hidden'}>写笔记 / 改状态 ↗</button></div>`);
       const dialog = $('#modal');
       dialog.setAttribute('aria-labelledby', 'post-detail-title');
       postExpansion.open(dialog, event.target.closest('button') || detail);

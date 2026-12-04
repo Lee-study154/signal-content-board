@@ -32,33 +32,47 @@ description: 为 Rhein 的 Signal 内容监测看板（Lee-study154/signal-conte
 4. **主题延展探索（Discovery）**：
    - 围绕 `sources.yaml` 中的 `interests` 与 `discovery.queries`（AI 宏观态势 / AI 视觉视频图片 / 前端交互动效 / 设计 Skill），通过云端联网检索，额外挑选 **2–3 条**不在固定关注列表里但极具启发性的高质量黑马内容。
 
-### Step 3：AI 筛选与结构化加工（宁缺毋滥）
-从所有候选中按 `interests` 权重去重，挑选 **6–10 条**最值得 Rhein 看的内容。每条按以下标准产出：
+### Step 3：AI 筛选、深度总结与关联资源挖掘（宁缺毋滥）
+从所有候选中按 `sources.yaml` 的 `interests` 权重去重（剔除纯情绪、水帖与营销号），挑选 **6–10 条**最值得 Rhein 看的内容。每条必须严格产出：
 - **`title`**：精炼中文标题（14–28 字），直观点出核心价值；如为英文原帖直接意译为自然中文。
-- **`summary_zh`**：**2 句精炼中文总结**（第 1 句讲清“做了什么/发了什么”，第 2 句讲清“对 AI 视觉创作、前端交互或工作流有什么可借鉴价值”），拒绝营销号废话。
+- **`keyphrase`**：标题中最值得高亮的 **1 个短语**（3–8 字，需完整出现在 `title` 中，前端会自动以荧光黄标出）。
+- **`summary_zh`**：严格采用 **2 句干货公式**：
+  - 第 1 句：讲清“做了什么 / 发布了什么 / 核心机制或方法是什么”（带具体工具名、数字或案例）；
+  - 第 2 句：讲清“对 Rhein 的 AI 视觉创作、前端交互或个人工作流有什么可复用价值”。
+- **`mentions`（关联资产自动挖掘 · 非常重要）**：
+  - 主动扫描帖子正文、简介或高赞评论中提到的 **其他推荐博主（`@handle` / 账号名）、开源 Skill / GitHub 仓库、实用网站或工具**；
+  - 若有提及，必须结构化提取为数组：`[{ "type": "博主"|"Skill"|"网站"|"工具", "label": "简短名称", "url": "https://..." }]`（无链接时可省略 `url`），前端会在 Post 卡片和详情弹窗中渲染成可点击直达的胶囊。
 - **`tags`**：2–3 个简洁中文标签（如 `["AI 视觉", "Midjourney"]`、`["前端", "动效"]`）。
 - **`intent`**：从 `["行业动态", "AI 视觉", "前端交互", "设计 Skill", "可上手"]` 中选 1 个最贴合的意图标签。
 - **`mediaType`**：视频填 `"video"`（并填 `duration`，如 `"01:24"`），图文/设计图填 `"image"`，文章/项目填 `"article"`。
 
-### Step 4：视觉资产（高清封面 / 原文截图）落库
-Signal 看板的核心体验是**真实画面溯源**：
-- **抖音 / X 带图或视频帖子**：直接下载原帖高清封面图或第一张高清作品图，压缩为 WebP 或 JPG（宽度约 `1200px`，单张 `< 180KB`），保存到 `assets/previews/<id>.jpg`。
-- **普通网站 / GitHub / 设计参考站**：使用云端自带 Chromium 打开目标页面，隐藏常见 Cookie/弹窗浮层后，按 `1280×800` 截取首屏干净画面并压缩保存到 `assets/previews/<id>.jpg`。
+### Step 4：视觉资产（真 JPEG 封面强校验 · 绝不裂图）
+Signal 看板极度看重**每条 Post 都有清晰且 100% 可打开的封面**：
+1. **严禁直接填外部临时图片 URL**：X、抖音的原图外链存在防盗链与签名过期问题，所有封面必须下载并本地化保存到仓库 `assets/previews/<id>.jpg`（随 GitHub Pages 永久托管）。
+2. **抖音封面强制 JPEG 规则**：TikHub 返回的抖音封面通常同时包含 `.heic` 和 `.jpeg` 地址，**必须跳过 `.heic`、优先下载 JPEG 地址**；若源接口只返回 `.heic` 或 `.webp`，必须在云端用 `ffmpeg` / `PIL` / `ImageMagick` 转码为标准 `.jpg`。
+3. **无图文章 / 设计网站 / GitHub**：使用云端自带 Chromium 打开目标页面，隐藏常见 Cookie/弹窗浮层后，按 `1280×800` 截取首屏干净画面并压缩保存为 `assets/previews/<id>.jpg`。
+4. **入库前硬校验**：写入 `data/signals.json` 前必须检查该文件存在、文件大小 `> 5KB`、且魔数确认为真实 JPEG/PNG（`width > 200`）；压缩至宽度约 `1200px`、单张 `< 180KB`。若视频拿到了可用直链，可选裁切前 6 秒 480p 静音 MP4 存为 `assets/previews/<id>.mp4` 并填 `videoUrl` 以支持卡片悬停播放。
 
-### Step 5：按 Schema 更新 `data/signals.json` 并推送
+### Step 5：按 Schema 同步更新 `items` 与 `brief`，并推送
 1. 将新条目合并到 `data/signals.json` 的 `items` 顶部（按 `date` 倒序），保留最近 `keep_recent_days` 天内的内容，并更新顶部 `asOf` 为当前北京时间 ISO 字符串。
-2. 严格遵守以下单条 JSON Schema：
+2. **同步更新 `data/signals.json` 顶部的 `brief` 对象**（驱动首页 `THE 3-DAY BRIEF` 卡片与独立可交互简报页 `brief.html` 自动换新）：
+   - 从本期新条目中精选 **3 条跨平台高能信号**（优先 X + 抖音 + 网站/GitHub 各 1 条），填入 `brief.picks`（每条含 `url`、`name`、`kicker`、`image`、`highlight`），同时更新 `issueRange`、`issueDateZh`、`emphasis`、`titleRest`、`titleLine2`、`lead` 和 `creators`。
+3. 严格遵守单条 `item` 的 JSON Schema：
 ```json
 {
   "id": "post-20261204-001",
   "platform": "Douyin",
   "type": "Video",
   "title": "Flova 制作超真实氛围感 AI 短片全流程拆解",
+  "keyphrase": "AI 短片全流程",
   "tags": ["AI 视觉", "视频工作流"],
   "source": "Douyin · SansanYe",
   "url": "https://www.douyin.com/video/7714362098641374491",
   "date": "2026-12-04",
-  "summary_zh": "完整演示用 Flova 从 0 到 1 制作实况氛围感 AI 电影短片的流程，拆解了 4 个制作 Skill 与核心天气/妆容提示词结构。",
+  "summary_zh": "完整演示用 Flova 从 0 到 1 制作实况氛围感 AI 电影短片的流程，拆解了 4 个制作 Skill 与核心天气/妆容提示词结构。可直接复用其节点分镜模板提升 AI 视觉短片一致性。",
+  "mentions": [
+    { "type": "工具", "label": "Flova", "url": "https://flova.ai" }
+  ],
   "mediaType": "video",
   "duration": "03:42",
   "intent": "AI 视觉",
@@ -67,8 +81,13 @@ Signal 看板的核心体验是**真实画面溯源**：
 ```
    - `platform` 仅允许使用：`GitHub`、`X`、`Douyin`、`TikTok`、`Websites`。
    - `type` 仅允许使用：`Release`、`Commit`、`Post`、`Article`、`Video`。
-3. 校验 `data/signals.json` 为合法 JSON 后，执行 `git add data/signals.json assets/previews/`、`git commit -m "chore(signal): update signals YYYY-MM-DD"` 并 `git push origin codex/public-demo`。
-4. **给 Rhein 推送速览消息**：按「AI 宏观 / AI 视觉 / 前端交互 / 设计 Skill」分组，发一条极简精炼的文字速览 + 线上看板链接，方便手机 1 分钟扫完。
+4. 校验 `data/signals.json` 为合法 JSON 后，执行 `git add data/signals.json assets/previews/`、`git commit -m "chore(signal): update signals YYYY-MM-DD"` 并 `git push origin codex/public-demo`。
+5. **给 Rhein 交付本期推送（3 件套）**：
+   - **① 独立 UI 简报视觉图（PNG）**：用云端 Chromium 打开已更新的 `brief.html`（或本地渲染）截取一张干净高清的简报首屏/长图，直接发在 Muse 聊天里；
+   - **② 可点击交互的独立简报页链接**：`https://lee-study154.github.io/signal-content-board/brief.html`（所有封面、看点、提及资源均支持直接点击跳原文）；
+   - **③ 完整 Signal 工作台链接**：`https://lee-study154.github.io/signal-content-board/?view=board&theme=light&play=1`。
+6. **可选同步发送 Gmail HTML 简报邮件**：
+   - 若 Muse 已接入 Rhein 的 Gmail 连接器（或配置了 Gmail SMTP 应用专用密码），同步把本期简报渲染成一份**与 Signal 同风格的精美 HTML 邮件**（含可点击封面、3 条核心看点、提及资源链接与进入完整看板按钮）发送到 Rhein 的 Gmail；若暂未授权 Gmail，则在聊天推送末尾轻提示一次即可，绝不阻塞主流程。
 
 ---
 
@@ -76,9 +95,9 @@ Signal 看板的核心体验是**真实画面溯源**：
 
 当 Rhein 发来一条链接并说「收进 Signal / 帮我存进看板」时：
 1. 判断链接来源（X / 网站 / GitHub 由 Muse 云端直接抓取；抖音分享链接或口令走 `TikHub` 解析）。
-2. 提取正文、下载高清封面或用 Chromium 截一张 `1280×800` 原文图存入 `assets/previews/`（若是视频且拿到了直链，可选裁切前 6 秒 480p 静音 MP4 存为 `assets/previews/<id>.mp4` 并填入 `videoUrl` 以支持卡片悬停播放）。
-3. 生成中文标题、2 句摘要、标签与 `intent`，追加写入 `data/signals.json` 并 push 到 `codex/public-demo`。
-4. 回复 Rhein：「已入库 Signal 看板」，附上标题与两句摘要。
+2. 提取正文与文中提到的其他博主/Skill/网站（写入 `mentions`），按 Step 4 铁律下载并校验真 JPEG 封面存入 `assets/previews/`（抖音必选 JPEG 跳过 `.heic`；若是视频且拿到了直链，可选裁切前 6 秒 480p 静音 MP4 存为 `assets/previews/<id>.mp4` 并填入 `videoUrl`）。
+3. 生成中文标题、`keyphrase`、2 句摘要、标签与 `intent`，追加写入 `data/signals.json` 并 push 到 `codex/public-demo`。
+4. 回复 Rhein：「已入库 Signal 看板」，附上标题、两句摘要、提取到的提及资源与完整看板链接。
 
 ---
 

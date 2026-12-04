@@ -1,5 +1,51 @@
 window.SIGNAL_DEMO = {
   "asOf": "2026-12-04T04:25:00+08:00",
+  "brief": {
+    "issueRange": "NOV 30 – DEC 2 · 2026",
+    "issueDateZh": "2026 年 11 月 30 日 – 12 月 2 日",
+    "channels": "X · 抖音 · 网站",
+    "emphasis": "Grok Build",
+    "titleRest": "编排团队，",
+    "titleLine2": "前沿交互与样式上新。",
+    "lead": "本期覆盖 X、抖音与网站各一条高能信号：看 Grok Build 一句话调度多智能体，抖音 5 套可试玩物理控件合集，以及原生 CSS alpha() 透明配色技巧。",
+    "picks": [
+      {
+        "url": "https://x.com/chddaniel/status/2127520602160611524",
+        "name": "Grok Build",
+        "kicker": "X · 多智能体",
+        "image": "assets/previews/post-x-2127520602160611524.jpg",
+        "highlight": "一句话编排工程、设计、营销与运营多智能体团队，秒级协作上线并追踪效果。"
+      },
+      {
+        "url": "https://www.douyin.com/video/7713967569375350035",
+        "name": "AI懵子 · 组件合集",
+        "kicker": "抖音 · 前端交互",
+        "image": "assets/previews/post-f38649fb4864.jpg",
+        "highlight": "一期收齐弹珠机钢珠、切开水果、肥皂膜到复古桌面 5 套可试玩控件，附代码与接入链接。"
+      },
+      {
+        "url": "https://css-tricks.com/almanac/functions/a/alpha/",
+        "name": "CSS alpha()",
+        "kicker": "网站 · 前端样式",
+        "image": "assets/previews/post-8ad9cc678d9e.jpg",
+        "highlight": "原生 CSS alpha() 函数可直接调整已有色值的透明度，简化浅色与暗黑主题的配色层次。"
+      }
+    ],
+    "creators": [
+      {
+        "name": "@chddaniel",
+        "sub": "X · Grok Build",
+        "url": "https://x.com/chddaniel/status/2127520602160611524",
+        "icon": "assets/x.svg"
+      },
+      {
+        "name": "AI懵子",
+        "sub": "抖音 · 5 套组件库",
+        "url": "https://www.douyin.com/video/7713967569375350035",
+        "icon": "assets/tiktok.svg"
+      }
+    ]
+  },
   "items": [
     {
       "platform": "X",
@@ -18,7 +64,10 @@ window.SIGNAL_DEMO = {
       "date": "2026-12-01",
       "id": "post-x-2127520602160611524",
       "summary_zh": "Daniel Ch 介绍 Grok Build for Business，输入创意后由 Shipper 在数秒内协调工程、设计、销售、营销与运营等多类智能体协作落地。系统支持自动上线发布、持续追踪各项结果并不断迭代优化。",
-      "videoUrl": "assets/previews/post-x-2127520602160611524.mp4"
+      "videoUrl": "assets/previews/post-x-2127520602160611524.mp4",
+      "mentions": [
+        { "type": "工具", "label": "Grok Build", "url": "https://x.com/chddaniel/status/2127520602160611524" }
+      ]
     },
     {
       "platform": "X",
@@ -37,7 +86,11 @@ window.SIGNAL_DEMO = {
       "date": "2026-11-30",
       "id": "post-x-2127102020486418733",
       "summary_zh": "INK 与 GAUTIER Pascal（\"4_\"）联合拆解了一套基于 Runway 节点系统搭建的视觉生成工作流。短片直观演示了多节点串联如何控制画面风格与成片节奏。",
-      "videoUrl": "assets/previews/post-x-2127102020486418733.mp4"
+      "videoUrl": "assets/previews/post-x-2127102020486418733.mp4",
+      "mentions": [
+        { "type": "博主", "label": "GAUTIER Pascal (4_)", "url": "https://x.com/0xink_/status/2127102020486418733" },
+        { "type": "工具", "label": "Runway", "url": "https://runwayml.com/" }
+      ]
     },
     {
       "platform": "X",
@@ -56,7 +109,11 @@ window.SIGNAL_DEMO = {
       "date": "2026-11-11",
       "id": "post-x-2120230871181721905",
       "summary_zh": "Soumya 演示用 Antigravity 构建的塔罗牌互动网站 the-arcana.ai.studio，串联塔罗历史、插画解读与在线抽三张牌体验。站点结合 Lyria 音效与 Nano Banana 牌面插画，并实现了逼真的布料物理和滚动粒子文字动效。",
-      "videoUrl": "assets/previews/post-x-2120230871181721905.mp4"
+      "videoUrl": "assets/previews/post-x-2120230871181721905.mp4",
+      "mentions": [
+        { "type": "网站", "label": "the-arcana.ai.studio", "url": "https://the-arcana.ai.studio/" },
+        { "type": "工具", "label": "Lyria · Nano Banana", "url": "https://x.com/soumyadesign/status/2120230871181721905" }
+      ]
     },
     {
       "platform": "X",
