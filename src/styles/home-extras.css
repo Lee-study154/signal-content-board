@@ -221,3 +221,15 @@ html[data-theme="dark"] #board-page .feed-switch::before { background:linear-gra
   .home-discovery .section-heading { margin-bottom:8px; }
   .home-discovery #filters { padding-bottom:6px; }
 }
+@container board-main (max-width:680px) {
+  #board-page .home-repo-expanded .github-body { grid-template-columns:1fr; gap:18px; margin-top:8px; }
+  #board-page .home-repo-expanded .weekly-ranking { border-left:0; border-top:1px solid var(--line); padding:18px 0 0; margin-top:0; }
+}
+@container board-main (max-width:600px) {
+  .home-liked-list { grid-template-columns:1fr; }
+  .home-liked-row, .home-liked-row:first-child { padding:9px 0; border-left:0; border-top:1px solid var(--line); }
+  .home-liked-row:first-child { border-top:0; }
+}
+@container board-main (max-width:560px) {
+  .home-discovery .feed, .home-discovery .search-group > .feed { grid-template-columns:1fr; }
+}
