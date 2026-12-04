@@ -73,8 +73,11 @@ Signal 看板极度看重**每条 Post 都有清晰且 100% 可打开的封面**
 
 ### Step 5：按 Schema 同步更新 `items` 与 `brief`，并推送
 1. 将新条目合并到 `data/signals.json` 的 `items` 顶部（按 `date` 倒序），保留最近 `keep_recent_days` 天内的内容，并更新顶部 `asOf` 为当前北京时间 ISO 字符串。
-2. **同步更新 `data/signals.json` 顶部的 `brief` 对象**（驱动首页 `THE 3-DAY BRIEF` 卡片与独立可交互简报页 `brief.html` 自动换新）：
-   - 从本期新条目中精选 **3 条跨平台高能信号**（优先 X + 抖音 + 网站/GitHub 各 1 条），填入 `brief.picks`（每条含 `url`、`name`、`kicker`、`image`、`highlight`），同时更新 `issueRange`、`issueDateZh`、`emphasis`、`titleRest`、`titleLine2`、`lead` 和 `creators`（注意 `emphasis` 与 `titleRest` 会直接拼接成第一行标题，**不要重复字词**）。
+2. **同步更新 `data/signals.json` 顶部的 `brief` 对象**（驱动首页 `THE 3-DAY BRIEF` 卡片与独立可交互简报页 `brief.html` 自动换新；`brief.html` 始终作为最新一期实时简报页，不额外新建多余 HTML 文件，避免仓库冗余）：
+   - **标题排版铁律（方案 3 · 单行强锚点 + 短语导栏）**：
+     - **`emphasis` + `titleRest`** 拼接为**严格单行、6–10 字、绝对零标点符号**（不要逗号、句号，也不要重复字词），如 `emphasis: "20 天"` + `titleRest: "品牌全案交付"`，`titleLine2` 留空 `""`；
+     - **`subPicks`**：必填 3 个 **4–9 字、零标点** 的短语数组（如 `["HQForWork 一镜到底", "抖音 CLI 实测", "Qwen 4 本地部署"]`），前端会以信号红 `·` 分隔展示在主标题正下方；
+   - 从本期新条目中精选 **3 条跨平台高能信号**（优先 X + 抖音 + 网站/GitHub 各 1 条），填入 `brief.picks`（每条含 `url`、`name`、`kicker`、`image`、`highlight`），同时更新 `issueRange`、`issueDateZh`、`lead` 和 `creators`。
 3. 严格遵守单条 `item` 的 JSON Schema：
 ```json
 {

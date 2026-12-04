@@ -4,9 +4,14 @@
     "issueRange": "DEC 4 – DEC 5 · 2026",
     "issueDateZh": "2026 年 12 月 4 日 – 12 月 5 日",
     "channels": "X · 抖音",
-    "emphasis": "20 天品牌全案",
-    "titleRest": "交付整套品牌，",
-    "titleLine2": "抖音 CLI 与本地模型上新。",
+    "emphasis": "20 天",
+    "titleRest": "品牌全案交付",
+    "titleLine2": "",
+    "subPicks": [
+      "HQForWork 一镜到底",
+      "抖音 CLI 实测",
+      "Qwen 4 本地部署"
+    ],
     "lead": "本期覆盖 X、抖音各两条高能信号：看 Alex Socoloff 20 天交付 Logo、吉祥物与发布视频整套品牌，FredTalk 实测抖音官方 CLI 只读到 2 条详情，以及 Nick 一镜到底重做 HQForWork 官网。",
     "picks": [
       {

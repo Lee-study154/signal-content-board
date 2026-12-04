@@ -77,10 +77,25 @@ function renderBriefCover() {
 
   const titleEl = cover.querySelector('#brief-title');
   if (titleEl) {
-    const emphasis = brief.emphasis ? `<span class="brief-emphasis">${briefEsc(brief.emphasis)}</span> ` : '';
+    const emphasis = brief.emphasis ? `<span class="brief-emphasis">${briefEsc(brief.emphasis)}</span>` : '';
     const line1 = `${emphasis}${briefEsc(brief.titleRest || '')}`;
     const line2 = brief.titleLine2 ? `<br>${briefEsc(brief.titleLine2)}` : '';
     titleEl.innerHTML = `${line1}${line2}`;
+  }
+
+  const copyWrap = cover.querySelector('.brief-preview-copy');
+  if (copyWrap) {
+    const oldSub = copyWrap.querySelector('.brief-sub-picks');
+    if (oldSub) oldSub.remove();
+    const subPicks = Array.isArray(brief.subPicks) && brief.subPicks.length
+      ? brief.subPicks
+      : (brief.picks || []).map(p => String(p.name || '').split(' · ').pop()).filter(Boolean).slice(0, 3);
+    if (subPicks.length && titleEl) {
+      const subEl = document.createElement('div');
+      subEl.className = 'brief-sub-picks';
+      subEl.innerHTML = subPicks.map(label => `<span>${briefEsc(label)}</span>`).join('<i aria-hidden="true">·</i>');
+      titleEl.insertAdjacentElement('afterend', subEl);
+    }
   }
 
   const leadEl = cover.querySelector('.brief-preview-copy > p');
