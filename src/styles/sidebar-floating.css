@@ -260,8 +260,8 @@
     transform:none;
   }
   .app.mobile-drawer-open #workspace-navigation {
-    display:flex; flex-direction:column; align-items:stretch; flex:1 1 auto; min-height:0;
-    overflow-y:auto; gap:4px; margin:0; padding:2px 0; width:100%;
+    display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; flex:1 1 auto; min-height:0;
+    overflow-y:auto; gap:4px; margin:0; padding:4px 0; width:100%;
   }
   html .app.mobile-drawer-open #workspace-navigation > .nav {
     display:flex; align-items:center; justify-content:flex-start;
