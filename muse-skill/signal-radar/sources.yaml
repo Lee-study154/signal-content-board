@@ -74,6 +74,11 @@ x_accounts:
     name: "歸藏 (op7418)"
     focus: "AI 行业宏观动态、AI 视觉创作（图片/视频）与前沿工具评测"
     intent: "AI 视觉"
+  - handle: "socoloffalex"
+    name: "Alex Socoloff"
+    focus: "品牌艺术与品牌全案设计（Logo/字标/吉祥物/视觉系统/发布视频）"
+    intent: "设计 Skill"
+    source_note: "来自是朝朝推荐"
 
 # 2. 抖音固定关注博主（通过 TikHub API 按 sec_uid 抓取）
 douyin_accounts:
