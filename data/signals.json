@@ -1,52 +1,204 @@
 {
-  "asOf": "2026-12-04T04:25:00+08:00",
+  "asOf": "2026-12-05T04:39:24+08:00",
   "brief": {
-    "issueRange": "NOV 30 – DEC 2 · 2026",
-    "issueDateZh": "2026 年 11 月 30 日 – 12 月 2 日",
-    "channels": "X · 抖音 · 网站",
-    "emphasis": "Grok Build",
-    "titleRest": "编排团队，",
-    "titleLine2": "前沿交互与样式上新。",
-    "lead": "本期覆盖 X、抖音与网站各一条高能信号：看 Grok Build 一句话调度多智能体，抖音 5 套可试玩物理控件合集，以及原生 CSS alpha() 透明配色技巧。",
+    "issueRange": "DEC 4 – DEC 5 · 2026",
+    "issueDateZh": "2026 年 12 月 4 日 – 12 月 5 日",
+    "channels": "X · 抖音",
+    "emphasis": "20 天品牌全案",
+    "titleRest": "20 天交付整套品牌，",
+    "titleLine2": "抖音 CLI 与本地模型上新。",
+    "lead": "本期覆盖 X、抖音各两条高能信号：看 Alex Socoloff 20 天交付 Logo、吉祥物与发布视频整套品牌，FredTalk 实测抖音官方 CLI 只读到 2 条详情，以及 Nick 一镜到底重做 HQForWork 官网。",
     "picks": [
       {
-        "url": "https://x.com/chddaniel/status/2127520602160611524",
-        "name": "Grok Build",
-        "kicker": "X · 多智能体",
-        "image": "assets/previews/post-x-2127520602160611524.jpg",
-        "highlight": "一句话编排工程、设计、营销与运营多智能体团队，秒级协作上线并追踪效果。"
+        "url": "https://x.com/socoloffalex/status/2128924490163712229",
+        "name": "Alex Socoloff · 品牌全案",
+        "kicker": "X · 品牌设计",
+        "image": "assets/previews/post-x-2128924490163712229.jpg",
+        "highlight": "20 天交付 Logo、字标、吉祥物、图案与发布视频整套品牌，动画由 Dacostamotion 完成。"
       },
       {
-        "url": "https://www.douyin.com/video/7713967569375350035",
-        "name": "AI懵子 · 组件合集",
-        "kicker": "抖音 · 前端交互",
-        "image": "assets/previews/post-f38649fb4864.jpg",
-        "highlight": "一期收齐弹珠机钢珠、切开水果、肥皂膜到复古桌面 5 套可试玩控件，附代码与接入链接。"
+        "url": "https://www.douyin.com/video/7715275635031018779",
+        "name": "FredTalk · 抖音 CLI 实测",
+        "kicker": "抖音 · AI 工具",
+        "image": "assets/previews/post-fd5a6680465b.jpg",
+        "highlight": "近 30 天查到 70 条作品只读到 2 条详情，官方 CLI 详情拉取极不稳定。"
       },
       {
-        "url": "https://css-tricks.com/almanac/functions/a/alpha/",
-        "name": "CSS alpha()",
-        "kicker": "网站 · 前端样式",
-        "image": "assets/previews/post-8ad9cc678d9e.jpg",
-        "highlight": "原生 CSS alpha() 函数可直接调整已有色值的透明度，简化浅色与暗黑主题的配色层次。"
+        "url": "https://x.com/nickch/status/2128907982104904092",
+        "name": "Nick · 一镜到底官网",
+        "kicker": "X · 前端交互",
+        "image": "assets/previews/post-x-2128907982104904092.jpg",
+        "highlight": "以主视觉画作为灵感，把官网重做成一个连续运镜的品牌站。"
       }
     ],
     "creators": [
       {
-        "name": "@chddaniel",
-        "sub": "X · Grok Build",
-        "url": "https://x.com/chddaniel/status/2127520602160611524",
+        "name": "@socoloffalex",
+        "sub": "X · 品牌全案",
+        "url": "https://x.com/socoloffalex/status/2128924490163712229",
         "icon": "assets/x.svg"
       },
       {
-        "name": "AI懵子",
-        "sub": "抖音 · 5 套组件库",
-        "url": "https://www.douyin.com/video/7713967569375350035",
+        "name": "FredTalk",
+        "sub": "抖音 · CLI 实测",
+        "url": "https://www.douyin.com/video/7715275635031018779",
         "icon": "assets/tiktok.svg"
       }
     ]
   },
   "items": [
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "20天做完整套品牌：Logo、吉祥物与发布视频",
+      "keyphrase": "吉祥物",
+      "tags": [
+        "品牌",
+        "视觉"
+      ],
+      "intent": "设计 Skill",
+      "mediaType": "video",
+      "image": "assets/previews/post-x-2128924490163712229.jpg",
+      "source": "X · Alex Socoloff",
+      "url": "https://x.com/socoloffalex/status/2128924490163712229",
+      "date": "2026-12-05",
+      "id": "post-x-2128924490163712229",
+      "summary_zh": "Alex Socoloff 晒出刚完成的一整套品牌设计，Logo、字标、吉祥物、图案、平面图形加发布视频全部 20 天做完，动画由 Dacostamotion 完成。这套从 Logo 到吉祥物再到发布视频的完整品牌交付流程，正好可以对照你自己的品牌站做法，看看 20 天交付的节奏怎么排。",
+      "mentions": [
+        {
+          "type": "博主",
+          "label": "@Dacostamotion",
+          "url": "https://x.com/Dacostamotion"
+        }
+      ]
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "把HQForWork官网重做成一镜到底的运镜网站",
+      "keyphrase": "一镜到底",
+      "tags": [
+        "前端",
+        "动效"
+      ],
+      "intent": "前端交互",
+      "mediaType": "video",
+      "duration": "01:48",
+      "image": "assets/previews/post-x-2128907982104904092.jpg",
+      "source": "X · @nickch",
+      "url": "https://x.com/nickch/status/2128907982104904092",
+      "date": "2026-12-05",
+      "id": "post-x-2128907982104904092",
+      "summary_zh": "Nick 以 HQForWork 的主视觉画作为灵感，把整个官网重做成一个连续运镜的品牌站，从 hero 画作一路推镜贯穿全站。这个一镜到底的运镜思路可以直接复用到你的 AI 视觉短片和前端动效里，做连续镜头感的品牌页。",
+      "mentions": [
+        {
+          "type": "博主",
+          "label": "@HQForWork",
+          "url": "https://x.com/HQForWork"
+        },
+        {
+          "type": "网站",
+          "label": "Baked Design 品牌站",
+          "url": "https://baked.design/hq"
+        },
+        {
+          "type": "网站",
+          "label": "Baked Design 重做站点",
+          "url": "https://baked.design/hq/site"
+        }
+      ]
+    },
+    {
+      "platform": "Douyin",
+      "type": "Video",
+      "title": "抖音官方CLI实测：70条作品只读到2条",
+      "keyphrase": "抖音官方CLI",
+      "tags": [
+        "AI 工具",
+        "抖音"
+      ],
+      "intent": "可上手",
+      "mediaType": "video",
+      "duration": "01:46",
+      "image": "assets/previews/post-fd5a6680465b.jpg",
+      "source": "Douyin · FredTalk",
+      "url": "https://www.douyin.com/video/7715275635031018779",
+      "date": "2026-12-04",
+      "id": "post-fd5a6680465b",
+      "summary_zh": "FredTalk 用自己的抖音账号实测刚上线的官方 CLI，扫码授权后近 30 天查到 70 条作品，却只读到 2 条作品详情，还用同一个问题测了他的抖音数据分析 Skill。这条实测直接点出官方 CLI 只能读自己作品、详情拉取极不稳定的坑，帮你避开拿它做博主追踪的弯路。",
+      "mentions": [
+        {
+          "type": "工具",
+          "label": "抖音官方 CLI"
+        },
+        {
+          "type": "Skill",
+          "label": "抖音数据分析 Skill"
+        }
+      ]
+    },
+    {
+      "platform": "Douyin",
+      "type": "Video",
+      "title": "本周GitHub六个神级项目，AI灵动岛来了",
+      "keyphrase": "AI灵动岛",
+      "tags": [
+        "GitHub",
+        "开源"
+      ],
+      "intent": "可上手",
+      "mediaType": "video",
+      "duration": "02:32",
+      "image": "assets/previews/post-f1815d240ad2.jpg",
+      "source": "Douyin · FredTalk",
+      "url": "https://www.douyin.com/video/7715259844332129579",
+      "date": "2026-12-04",
+      "id": "post-f1815d240ad2",
+      "summary_zh": "FredTalk 盘点了本周 GitHub 涨星最快的六个开源项目，包括 Windows 11 原生 AI 灵动岛 BrimDeck 和 Vercel 官方的八大编程技能库，还有免安装的 Windows 优化神器和 Arc+Dia 质感 AI 浏览器。这六个项目里 BrimDeck 和 Vercel 技能库最值得你先试，一个是桌面动效灵感，一个是能直接装进工作流的编程技能。",
+      "mentions": [
+        {
+          "type": "工具",
+          "label": "BrimDeck"
+        },
+        {
+          "type": "Skill",
+          "label": "Vercel 编程技能库"
+        },
+        {
+          "type": "工具",
+          "label": "Arc+Dia AI 浏览器"
+        }
+      ]
+    },
+    {
+      "platform": "X",
+      "type": "Post",
+      "title": "Qwen 4本地跑起来了，35B大模型塞进16G内存",
+      "keyphrase": "本地跑",
+      "tags": [
+        "本地模型",
+        "开源"
+      ],
+      "intent": "行业动态",
+      "mediaType": "image",
+      "image": "assets/previews/post-x-2128703535592394812.jpg",
+      "source": "X · 歸藏 (op7418)",
+      "url": "https://x.com/op7418/status/2128703535592394812",
+      "date": "2026-12-04",
+      "id": "post-x-2128703535592394812",
+      "summary_zh": "Qwen 4-35B-A3B 开源了，总参数 35B、激活参数 3B，原生支持 100 万上下文且是多模态的，经 UnslothAI 的 GGUF 量化后能在 18G 内存的本地设备上跑，16G 以上内存的 Mac 就能部署。这给你提供了一条本地 Personal Agent 的路子，隐私内容不用上云，在自己电脑上就能处理。",
+      "mentions": [
+        {
+          "type": "博主",
+          "label": "@UnslothAI",
+          "url": "https://x.com/UnslothAI"
+        },
+        {
+          "type": "工具",
+          "label": "Qwen 4-35B-A3B"
+        }
+      ]
+    },
     {
       "platform": "X",
       "type": "Video",
@@ -66,7 +218,11 @@
       "summary_zh": "Daniel Ch 介绍 Grok Build for Business，输入创意后由 Shipper 在数秒内协调工程、设计、销售、营销与运营等多类智能体协作落地。系统支持自动上线发布、持续追踪各项结果并不断迭代优化。",
       "videoUrl": "assets/previews/post-x-2127520602160611524.mp4",
       "mentions": [
-        { "type": "工具", "label": "Grok Build", "url": "https://x.com/chddaniel/status/2127520602160611524" }
+        {
+          "type": "工具",
+          "label": "Grok Build",
+          "url": "https://x.com/chddaniel/status/2127520602160611524"
+        }
       ]
     },
     {
@@ -88,8 +244,16 @@
       "summary_zh": "INK 与 GAUTIER Pascal（\"4_\"）联合拆解了一套基于 Runway 节点系统搭建的视觉生成工作流。短片直观演示了多节点串联如何控制画面风格与成片节奏。",
       "videoUrl": "assets/previews/post-x-2127102020486418733.mp4",
       "mentions": [
-        { "type": "博主", "label": "GAUTIER Pascal (4_)", "url": "https://x.com/0xink_/status/2127102020486418733" },
-        { "type": "工具", "label": "Runway", "url": "https://runwayml.com/" }
+        {
+          "type": "博主",
+          "label": "GAUTIER Pascal (4_)",
+          "url": "https://x.com/0xink_/status/2127102020486418733"
+        },
+        {
+          "type": "工具",
+          "label": "Runway",
+          "url": "https://runwayml.com/"
+        }
       ]
     },
     {
@@ -111,8 +275,16 @@
       "summary_zh": "Soumya 演示用 Antigravity 构建的塔罗牌互动网站 the-arcana.ai.studio，串联塔罗历史、插画解读与在线抽三张牌体验。站点结合 Lyria 音效与 Nano Banana 牌面插画，并实现了逼真的布料物理和滚动粒子文字动效。",
       "videoUrl": "assets/previews/post-x-2120230871181721905.mp4",
       "mentions": [
-        { "type": "网站", "label": "the-arcana.ai.studio", "url": "https://the-arcana.ai.studio/" },
-        { "type": "工具", "label": "Lyria · Nano Banana", "url": "https://x.com/soumyadesign/status/2120230871181721905" }
+        {
+          "type": "网站",
+          "label": "the-arcana.ai.studio",
+          "url": "https://the-arcana.ai.studio/"
+        },
+        {
+          "type": "工具",
+          "label": "Lyria · Nano Banana",
+          "url": "https://x.com/soumyadesign/status/2120230871181721905"
+        }
       ]
     },
     {
@@ -133,99 +305,6 @@
       "id": "post-x-2120085300185833878",
       "summary_zh": "歸藏展示 Fable 5.2 自主构思的互动水墨画项目：在鼠标位置键入任意汉字，画面便会生成对应物象的实时流体水墨并伴随音效。场景中的物体与天气彼此动态交互，拖动鼠标还能直接感受墨迹流动。",
       "videoUrl": "assets/previews/post-x-2120085300185833878.mp4"
-    },
-    {
-      "platform": "X",
-      "type": "Video",
-      "title": "前 Stripe Press 艺术总监告别回顾：书籍与网页作品集锦",
-      "tags": [
-        "产品设计",
-        "排版"
-      ],
-      "intent": "品牌设计",
-      "mediaType": "video",
-      "duration": "01:19",
-      "image": "assets/previews/post-x-2113336314636689907.jpg",
-      "source": "X · @devinjacoviello",
-      "url": "https://x.com/devinjacoviello/status/2113336314636689907",
-      "date": "2026-10-23",
-      "id": "post-x-2113336314636689907",
-      "summary_zh": "在 Stripe 分别任职六年与九年后，Devin Jacoviello 与搭档 @narrowd 宣布离职并回顾了为 Stripe Press 打造书籍与网站设计的历程。视频以 79 秒混剪浓缩了团队多年来的视觉实验与出版美学。",
-      "videoUrl": "assets/previews/post-x-2113336314636689907.mp4"
-    },
-    {
-      "platform": "X",
-      "type": "Video",
-      "title": "言雨 Semantic Rain · 汉字雨滴与撑伞剪影交互实验",
-      "tags": [
-        "交互",
-        "排版"
-      ],
-      "intent": "创意编程",
-      "mediaType": "video",
-      "duration": "00:13",
-      "image": "assets/previews/post-x-2110911649171505374.jpg",
-      "source": "X · @poetengineer__",
-      "url": "https://x.com/poetengineer__/status/2110911649171505374",
-      "date": "2026-10-16",
-      "id": "post-x-2110911649171505374",
-      "summary_zh": "Kat（Poet Engineer）发布的动态视觉作品「言雨」将字符化作漫天雨滴，洒落在纯蓝底色的撑伞人物剪影与伞面上。文字落地后还会激起细密涟漪，把排版节奏与空间氛围融为一体。",
-      "videoUrl": "assets/previews/post-x-2110911649171505374.mp4"
-    },
-    {
-      "platform": "X",
-      "type": "Article",
-      "title": "硅谷设计师私藏的 10 个审美提升网站与灵感库",
-      "tags": [
-        "产品设计",
-        "设计灵感"
-      ],
-      "intent": "设计审美",
-      "mediaType": "article",
-      "image": "assets/previews/post-x-2110649301257060368.jpg",
-      "source": "X · @yanliudreamer",
-      "url": "https://x.com/yanliudreamer/status/2110649301257060368",
-      "date": "2026-10-15",
-      "id": "post-x-2110649301257060368",
-      "summary_zh": "Dreameryanyan 开启设计审美与 AI 创造力专栏，精选 Mobbin、Godly（recent.design）、Minimal Gallery 等 10 个值得反复刷的设计参考库。长文强调审美靠日常“浸泡”养成，并拆解了每个站点的使用场景与判断力训练法。"
-    },
-    {
-      "platform": "X",
-      "type": "Video",
-      "title": "纯手绘逐帧字体动效：AI 难以复刻的笔触质感",
-      "tags": [
-        "排版",
-        "动效"
-      ],
-      "intent": "视觉动效",
-      "mediaType": "video",
-      "duration": "00:20",
-      "image": "assets/previews/post-x-2107536262894915762.jpg",
-      "source": "X · @jordanarchivess",
-      "url": "https://x.com/jordanarchivess/status/2107536262894915762",
-      "date": "2026-10-07",
-      "id": "post-x-2107536262894915762",
-      "summary_zh": "Jordan Watkins 分享了一段 20 秒的高张力手绘逐帧文字动画，以马克笔笔触和纸面肌理呈现出强烈的节奏感。推文配文「很想看 AI 试着复刻这个」，引发设计师对人工手感与生成式视觉边界的讨论。",
-      "videoUrl": "assets/previews/post-x-2107536262894915762.mp4"
-    },
-    {
-      "platform": "X",
-      "type": "Video",
-      "title": "高质感国家选择器微交互：支持键盘检索与即时切换",
-      "tags": [
-        "交互",
-        "前端"
-      ],
-      "intent": "UI 组件",
-      "mediaType": "video",
-      "duration": "00:12",
-      "image": "assets/previews/post-x-2092215202397773980.jpg",
-      "source": "X · @insporadesign",
-      "url": "https://x.com/insporadesign/status/2092215202397773980",
-      "date": "2026-08-25",
-      "id": "post-x-2092215202397773980",
-      "summary_zh": "Inspora 精选了设计师 @ozzyxs1a 打造的 236 国选择器组件，采用轻量卡片层叠与清晰的国旗、国家代码对齐排版。交互支持顶部搜索框过滤以及方向键、回车与 Esc 快捷键操作，细节克制顺手。",
-      "videoUrl": "assets/previews/post-x-2092215202397773980.mp4"
     },
     {
       "platform": "GitHub",
