@@ -5,9 +5,9 @@
   if (!board || !feed || document.querySelector('.home-discovery')) return;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const creators = [
-    {id:'diygod',name:'DIYgod',platform:'GitHub · 开源阅读',url:'https://github.com/DIYgod',avatar:'assets/diygod.png',reason:'RSSHub、Folo 作者：适合继续探索多来源订阅与阅读工作流。'},
-    {id:'thysrael',name:'Thysrael',platform:'GitHub · AI 筛选',url:'https://github.com/Thysrael',avatar:'assets/thysrael.png',reason:'Horizon 作者：从开源实现了解信息筛选、去重与中文摘要。'},
-    {id:'addy',name:'Addy Osmani',platform:'Web · 前端工程',url:'https://addyosmani.com/',initials:'AO',reason:'持续分享 Web 性能、前端架构与 AI 编程实践，连接工具发现与实际使用。'}
+    {id:'diygod',name:'DIYgod',platform:'GitHub · 开源阅读',url:'https://github.com/DIYgod',avatar:'assets/diygod.png',works:['RSSHub','Folo'],reason:'RSSHub、Folo 作者：适合继续探索多来源订阅与阅读工作流。'},
+    {id:'thysrael',name:'Thysrael',platform:'GitHub · AI 筛选',url:'https://github.com/Thysrael',avatar:'assets/thysrael.png',works:['Horizon','AI 摘要'],reason:'Horizon 作者：从开源实现了解信息筛选、去重与中文摘要。'},
+    {id:'addy',name:'Addy Osmani',platform:'Web · 前端工程',url:'https://addyosmani.com/',initials:'AO',works:['Web Perf','AI Eng'],reason:'持续分享 Web 性能、前端架构与 AI 编程实践，连接工具发现与实际使用。'}
   ];
   let followed = [];
   try {
@@ -45,9 +45,12 @@
       ${liked.length ? '<div class="home-liked-list">' + liked.map(resource => `<button type="button" class="home-liked-row" data-home-resource="${esc(resource.id)}"><span class="platform-icon">${platformIcon(resource.platform)}</span><span><small>${esc(platformName(resource.platform))}</small><strong>${esc(resource.title)}</strong></span></button>`).join('') + '</div>' : '<p class="home-shortlist-empty">点推送旁的 ♡，最近喜欢的内容会出现在这里。</p>'}`;
   }
   function renderCreators() {
-    creatorPanel.innerHTML = `<div class="home-creators-heading"><h2 id="home-creators-title">People to follow<span class="dot">.</span></h2></div><p class="home-creators-note">围绕开源阅读、信息筛选与前端实践 · Follow 仅保存到本机关注列表</p><div>${creators.map(creator => {
+    const total = String(creators.length).padStart(2, '0');
+    creatorPanel.innerHTML = `<div class="home-creators-heading"><h2 id="home-creators-title">People to follow<span class="dot">.</span></h2><span class="home-creators-count">${total} CURATED</span></div><p class="home-creators-note">围绕开源阅读、信息筛选与前端实践 · Follow 仅保存到本机关注列表</p><div class="home-creators-grid">${creators.map((creator, index) => {
       const selected = followed.includes(creator.id);
-      return `<article class="home-creator"><a class="home-creator-profile" href="${creator.url}" target="_blank" rel="noopener noreferrer">${creator.avatar ? `<img src="${creator.avatar}" alt="">` : `<span class="home-creator-initials" aria-hidden="true">${creator.initials}</span>`}<span><strong>${creator.name} ↗</strong><small>${creator.platform}</small></span></a><p>${creator.reason}</p><button type="button" class="home-follow ${selected ? 'is-following' : ''}" data-home-follow="${creator.id}" aria-pressed="${selected}" aria-label="${selected ? '取消本地关注' : '保存到本地关注'} ${creator.name}">${selected ? 'Following ✓' : 'Follow +'}</button></article>`;
+      const idx = String(index + 1).padStart(2, '0');
+      const tags = (creator.works || []).map(tag => `<span>${esc(tag)}</span>`).join('');
+      return `<article class="home-creator"><div class="home-creator-top"><a class="home-creator-profile" href="${creator.url}" target="_blank" rel="noopener noreferrer">${creator.avatar ? `<img src="${creator.avatar}" alt="">` : `<span class="home-creator-initials" aria-hidden="true">${creator.initials}</span>`}<span class="home-creator-id"><strong>${esc(creator.name)} <span class="home-creator-arrow" aria-hidden="true">↗</span></strong><small>${esc(creator.platform)}</small></span></a><span class="home-creator-index" aria-hidden="true">${idx}</span></div><p class="home-creator-bio">${esc(creator.reason)}</p><div class="home-creator-foot"><div class="home-creator-tags">${tags}</div><button type="button" class="home-follow ${selected ? 'is-following' : ''}" data-home-follow="${creator.id}" aria-pressed="${selected}" aria-label="${selected ? '取消本地关注' : '保存到本地关注'} ${esc(creator.name)}">${selected ? 'Following ✓' : 'Follow +'}</button></div></article>`;
     }).join('')}</div><p class="home-follow-feedback" role="status"></p>`;
   }
   layout.addEventListener('click', event => {
