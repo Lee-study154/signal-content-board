@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-05T04:39:24+08:00",
+  "asOf": "2026-12-05T05:10:08+08:00",
   "brief": {
     "issueRange": "DEC 4 – DEC 5 · 2026",
     "issueDateZh": "2026 年 12 月 4 日 – 12 月 5 日",
     "channels": "X · 抖音",
     "emphasis": "20 天品牌全案",
-    "titleRest": "20 天交付整套品牌，",
+    "titleRest": "交付整套品牌，",
     "titleLine2": "抖音 CLI 与本地模型上新。",
     "lead": "本期覆盖 X、抖音各两条高能信号：看 Alex Socoloff 20 天交付 Logo、吉祥物与发布视频整套品牌，FredTalk 实测抖音官方 CLI 只读到 2 条详情，以及 Nick 一镜到底重做 HQForWork 官网。",
     "picks": [
@@ -70,7 +70,9 @@
           "label": "@Dacostamotion",
           "url": "https://x.com/Dacostamotion"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-x-2128924490163712229.mp4",
+      "duration": "00:07"
     },
     {
       "platform": "X",
@@ -106,7 +108,8 @@
           "label": "Baked Design 重做站点",
           "url": "https://baked.design/hq/site"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-x-2128907982104904092.mp4"
     },
     {
       "platform": "Douyin",
@@ -135,7 +138,8 @@
           "type": "Skill",
           "label": "抖音数据分析 Skill"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-fd5a6680465b.mp4"
     },
     {
       "platform": "Douyin",
@@ -168,7 +172,8 @@
           "type": "工具",
           "label": "Arc+Dia AI 浏览器"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-f1815d240ad2.mp4"
     },
     {
       "platform": "X",
