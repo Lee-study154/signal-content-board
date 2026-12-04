@@ -63,16 +63,18 @@ Signal 看板极度看重**每条 Post 都有清晰且 100% 可打开的封面**
 1. **严禁直接填外部临时图片 URL**：X、抖音的原图外链存在防盗链与签名过期问题，所有封面必须下载并本地化保存到仓库 `assets/previews/<id>.jpg`（随 GitHub Pages 永久托管）。
 2. **抖音封面强制 JPEG 规则**：TikHub 返回的抖音封面通常同时包含 `.heic` 和 `.jpeg` 地址，**必须跳过 `.heic`、优先下载 JPEG 地址**；若源接口只返回 `.heic` 或 `.webp`，必须在云端用 `ffmpeg` / `PIL` / `ImageMagick` 转码为标准 `.jpg`。
 3. **无图文章 / 设计网站 / GitHub**：使用云端自带 Chromium 打开目标页面，隐藏常见 Cookie/弹窗浮层后，按 `1280×800` 截取首屏干净画面并压缩保存为 `assets/previews/<id>.jpg`。
-4. **入库前硬校验**：写入 `data/signals.json` 前必须检查该文件存在、文件大小 `> 5KB`、且魔数确认为真实 JPEG/PNG（`width > 200`）；压缩至宽度约 `1200px`、单张 `< 180KB`。若视频拿到了可用直链，可选裁切前 6 秒 480p 静音 MP4 存为 `assets/previews/<id>.mp4` 并填 `videoUrl` 以支持卡片悬停播放。
-5. **纯文本 GitHub 连接器上传图片通道（全自动，无需人工操作）**：
-   - 若你的 GitHub 连接器仅支持上传 UTF-8 文本、无法直接传二进制 `.jpg` / `.png`，**绝对不要让用户手动下载**！
-   - 只需将校验通过的真 JPEG/PNG 转为纯 base64 文本（如 `base64 -w 0 file.jpg`），通过文本连接器上传到仓库的 **`assets/previews/inbox/<filename>.b64`**（例如 `assets/previews/inbox/post-20261205-001.jpg.b64` 或 `assets/previews/inbox/brief-og.png.b64`），同时 `data/signals.json` 里仍正常填写最终路径 `assets/previews/<filename>`。
-   - 仓库已内置 GitHub Action（`.github/workflows/decode-previews.yml`），检测到 `assets/previews/inbox/*.b64` 提交后，会在 **10 秒内自动解码为真实二进制图片并清理 `.b64` 临时文件**，GitHub Pages 随后自动生效。
+4. **入库前硬校验 + 视频 6 秒悬停预览**：
+   - 写入 `data/signals.json` 前必须检查封面文件存在、大小 `> 5KB`、且魔数确认为真实 JPEG/PNG（`width > 200`）；压缩至宽度约 `1200px`、单张 `< 180KB`。
+   - **悬停视频预览（重要）**：凡 `mediaType: "video"` 且拿到了视频直链的帖子（X 或抖音 TikHub 直链），默认用 `ffmpeg` 裁切前 6 秒、480p 静音轻量化 H.264 `.mp4`（单条 `< 700KB`，如 `ffmpeg -t 6 -an -vf scale=-2:480 -c:v libx264 -crf 28 -movflags +faststart`），存入 `assets/previews/<id>.mp4`（走文本连接器时同样传 `assets/previews/inbox/<id>.mp4.b64`），并在 `data/signals.json` 填入 `"videoUrl": "assets/previews/<id>.mp4"`，让卡片鼠标悬停即可直接播放预览。
+5. **纯文本 GitHub 连接器上传图片/视频通道（全自动，无需人工操作）**：
+   - 若你的 GitHub 连接器仅支持上传 UTF-8 文本、无法直接传二进制 `.jpg` / `.png` / `.mp4`，**绝对不要让用户手动下载**！
+   - 只需将校验通过的真 JPEG/PNG 或轻量 `< 1.5MB` 的 `.mp4` 转为纯 base64 文本（如 `base64 -w 0 file`），通过文本连接器上传到仓库的 **`assets/previews/inbox/<filename>.b64`**（例如 `post-xxx.jpg.b64`、`post-xxx.mp4.b64`、`brief-og.png.b64`），同时 `data/signals.json` 里仍正常填写最终路径 `assets/previews/<filename>`。
+   - 仓库已内置 GitHub Action（`.github/workflows/decode-previews.yml`），检测到 `assets/previews/inbox/*.b64` 提交后，会在 **10 秒内自动解码为真实二进制图片/视频并清理 `.b64` 临时文件**，GitHub Pages 随后自动生效。
 
 ### Step 5：按 Schema 同步更新 `items` 与 `brief`，并推送
 1. 将新条目合并到 `data/signals.json` 的 `items` 顶部（按 `date` 倒序），保留最近 `keep_recent_days` 天内的内容，并更新顶部 `asOf` 为当前北京时间 ISO 字符串。
 2. **同步更新 `data/signals.json` 顶部的 `brief` 对象**（驱动首页 `THE 3-DAY BRIEF` 卡片与独立可交互简报页 `brief.html` 自动换新）：
-   - 从本期新条目中精选 **3 条跨平台高能信号**（优先 X + 抖音 + 网站/GitHub 各 1 条），填入 `brief.picks`（每条含 `url`、`name`、`kicker`、`image`、`highlight`），同时更新 `issueRange`、`issueDateZh`、`emphasis`、`titleRest`、`titleLine2`、`lead` 和 `creators`。
+   - 从本期新条目中精选 **3 条跨平台高能信号**（优先 X + 抖音 + 网站/GitHub 各 1 条），填入 `brief.picks`（每条含 `url`、`name`、`kicker`、`image`、`highlight`），同时更新 `issueRange`、`issueDateZh`、`emphasis`、`titleRest`、`titleLine2`、`lead` 和 `creators`（注意 `emphasis` 与 `titleRest` 会直接拼接成第一行标题，**不要重复字词**）。
 3. 严格遵守单条 `item` 的 JSON Schema：
 ```json
 {

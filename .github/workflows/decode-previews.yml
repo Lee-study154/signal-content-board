@@ -36,7 +36,7 @@ jobs:
             print("No .b64 files in inbox, nothing to decode.")
             sys.exit(0)
 
-          name_re = re.compile(r"^[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$", re.IGNORECASE)
+          name_re = re.compile(r"^[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp|mp4)$", re.IGNORECASE)
           decoded = 0
 
           for src in b64_files:
@@ -54,8 +54,9 @@ jobs:
             is_jpg = data[:3] == b"\xff\xd8\xff"
             is_png = data[:8] == b"\x89PNG\r\n\x1a\n"
             is_webp = data[:4] == b"RIFF" and data[8:12] == b"WEBP"
-            if not (is_jpg or is_png or is_webp):
-              print(f"Skipping non-image magic bytes: {src.name}")
+            is_mp4 = len(data) <= 1_800_000 and b"ftyp" in data[4:16]
+            if not (is_jpg or is_png or is_webp or is_mp4):
+              print(f"Skipping unsupported or oversized binary: {src.name} ({len(data)} bytes)")
               continue
             dest = out_dir / target_name
             dest.write_bytes(data)
