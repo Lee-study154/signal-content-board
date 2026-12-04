@@ -79,6 +79,16 @@ x_accounts:
     focus: "品牌艺术与品牌全案设计（Logo/字标/吉祥物/视觉系统/发布视频）"
     intent: "设计 Skill"
     source_note: "来自是朝朝推荐"
+  - handle: "SilqueHQ"
+    name: "Silque AI"
+    focus: "AI 时尚摄影工作室（美妆产品/周边/服装/实物商品）"
+    intent: "AI 视觉"
+    source_note: "来自 @socoloffalex"
+  - handle: "cooldesignshit"
+    name: "Cool Design Sh*t"
+    focus: "设计内容与节目（Season One 冬季上线）"
+    intent: "设计 Skill"
+    source_note: "来自 @socoloffalex"
 
 # 2. 抖音固定关注博主（通过 TikHub API 按 sec_uid 抓取）
 douyin_accounts:
@@ -231,6 +241,12 @@ websites:
     focus: "网页创意交互、悬停效果与动态导航"
 
 # 4. 主题延展主动探索（每次运行时额外捞取 2-3 条高价值黑马）
+  - name: "Cool Design Club"
+    url: "https://www.cooldesignclub.com/"
+    mode: "web"
+    intent: "设计 Skill"
+    focus: "设计灵感与设计师社群（Mail Club）"
+
 discovery:
   enabled: true
   max_discovery_items: 3
