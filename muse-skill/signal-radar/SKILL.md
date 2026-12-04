@@ -85,7 +85,10 @@ Signal 看板极度看重**每条 Post 都有清晰且 100% 可打开的封面**
    - 判断当前北京时间：`07:00–19:00` 使用 `theme=light`（暖纸浅色），`19:00–次日 07:00` 使用 `theme=dark`（暗黑聚光灯）。
    - 用云端 Chromium 以 `1200×630` 视口打开本仓库的 `brief.html?card=1&theme=<light|dark>`，截取生成 `assets/previews/brief-og.png`（标准 Open Graph 大图卡片）。
    - 同步更新 `brief.html` 中的 `og:title`、`og:description` 与 `og:image` 查询串 `?v=YYYYMMDD`（防止聊天工具缓存旧封面），同时更新 `index.html` 的 `og:image` 查询串。
-5. 校验 `data/signals.json` 为合法 JSON 后，执行 `git add data/signals.json assets/previews/ brief.html index.html`、`git commit -m "chore(signal): update signals YYYY-MM-DD"` 并 `git push origin codex/public-demo`。
+5. **仓库 30 天自动保洁（防止图片与视频无限膨胀）**：
+   - 将超出 `keep_recent_days`（30 天）且未被 `brief.picks` 引用的旧公域条目移出 `data/signals.json`；
+   - 扫描 `assets/previews/post-*.jpg` 与 `assets/previews/post-*.mp4`，凡已不在 `data/signals.json` 中被引用的孤立文件一律删除（**严禁删除 `saved-*.jpg`、`brief-og.png` 及其他非 `post-` 前缀的永久资产**）。
+6. 校验 `data/signals.json` 为合法 JSON 后，执行 `git add -A data/signals.json assets/previews/ brief.html index.html`、`git commit -m "chore(signal): update signals YYYY-MM-DD"` 并 `git push origin codex/public-demo`。
 6. **给 Rhein 交付本期推送消息（链接卡片 + 总结 + 完整链接 + 时间）**：
    - 等待 GitHub Pages 生效后，按以下固定结构发消息给 Rhein：
      1. **独立简报链接（自动展开为带 `THE 3-DAY BRIEF` 封面的可点击链接卡片）**：`https://lee-study154.github.io/signal-content-board/brief.html?v=YYYYMMDD`（若当前聊天端不支持自动展开 OG 图，则同时附上刚生成的 `assets/previews/brief-og.png` 图片）。

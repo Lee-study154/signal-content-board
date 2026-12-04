@@ -103,7 +103,7 @@
     const context = [saved.includes(item.id) ? '已收藏，优先回看' : '', briefItemIds.includes(item.id) ? '三天简报精选' : ''].filter(Boolean);
     if (!context.length) context.push(`延伸「${selectedTopic}」主题`);
     return `<li class="weekly-resource">
-      <div class="weekly-resource-meta"><span class="platform-icon">${platformIcon(item.platform)}</span><span>${escapeHtml(displaySource(item))}</span><time datetime="${escapeHtml(item.date)}">${escapeHtml(validDay(item.date).slice(5).replace('-', '/'))}</time>${favoriteButton(item)}</div>
+      <div class="weekly-resource-meta"><span class="platform-icon">${platformIcon(item.platform)}</span><span>${escapeHtml(displaySource(item))}</span><time datetime="${escapeHtml(item.date)}">${escapeHtml(validDay(item.date))}</time>${favoriteButton(item)}</div>
       ${sourcePreview(item.url, true, item)}<h4><button type="button" data-detail="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button></h4>
       <p>${escapeHtml(item.summary_zh)}</p>${context.length ? `<small class="weekly-resource-context">${context.join(' · ')}</small>` : ''}
     </li>`;
@@ -116,7 +116,7 @@
     const focusedId = active?.getAttribute('data-save') || active?.getAttribute('data-detail');
     if (focusedId && !selectedDay && candidates.some(item => item.id === focusedId) && !candidates.slice(0, 3).some(item => item.id === focusedId)) showAll = true;
     const visible = selectedDay || showAll ? candidates : candidates.slice(0, 3);
-    const title = selectedDay ? `${selectedDay.slice(5).replace('-', '/')} 的内容` : showAll ? '全部主题内容' : '值得回看';
+    const title = selectedDay ? `${selectedDay} 的内容` : showAll ? '全部主题内容' : '本期相关内容';
     return `<section class="weekly-resources" id="weekly-resources" aria-labelledby="weekly-resources-title">
       <header><h3 id="weekly-resources-title">${title} <span>${candidates.length} 条</span></h3>
         ${selectedDay ? '<button type="button" class="weekly-text-button" data-trend-reset>查看整周</button>' : ''}</header>

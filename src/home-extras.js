@@ -39,10 +39,44 @@
   function snapshot() {
     try { return window.SignalSaved?.getSnapshot() || null; } catch { return null; }
   }
+  let shortlistTab = 'revisit';
+  function formatDateMeta(value) {
+    if (!value) return '';
+    const raw = String(value).trim();
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? new Date(`${raw}T00:00:00`) : new Date(raw);
+    if (Number.isNaN(date.getTime())) return raw.slice(0, 10);
+    const pad = n => String(n).padStart(2, '0');
+    const ymd = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    const days = Math.max(0, Math.floor((Date.now() - date.getTime()) / 86400000));
+    const age = days === 0 ? '今天' : `${days} 天前`;
+    return `${ymd} · ${age}`;
+  }
+  function getRevisitResources() {
+    const all = (snapshot()?.resources || []).filter(r => r.status !== 'tried');
+    const nowMs = Date.now();
+    const aged = all.filter(r => {
+      const t = Date.parse(r.createdAt || '');
+      return Number.isFinite(t) && (nowMs - t) >= 15 * 86400000;
+    }).sort((a, b) => Date.parse(a.createdAt || 0) - Date.parse(b.createdAt || 0));
+    if (aged.length) return { aged: true, list: aged.slice(0, 6) };
+    const fallback = all.slice().sort((a, b) => Date.parse(a.createdAt || 0) - Date.parse(b.createdAt || 0)).slice(0, 4);
+    return { aged: false, list: fallback };
+  }
   function renderShortlist() {
-    const liked = (snapshot()?.resources || []).filter(resource => resource.legacyId).slice(0, 3);
-    shortlist.innerHTML = `<div class="home-aside-heading"><h2>Recently liked<span class="dot">.</span></h2><button type="button" data-home-saved aria-label="Open liked posts">↗</button></div>
-      ${liked.length ? '<div class="home-liked-list">' + liked.map(resource => `<button type="button" class="home-liked-row" data-home-resource="${esc(resource.id)}"><span class="platform-icon">${platformIcon(resource.platform)}</span><span><small>${esc(platformName(resource.platform))}</small><strong>${esc(resource.title)}</strong></span></button>`).join('') + '</div>' : '<p class="home-shortlist-empty">点推送旁的 ♡，最近喜欢的内容会出现在这里。</p>'}`;
+    const liked = (snapshot()?.resources || []).filter(resource => resource.legacyId).slice(0, 4);
+    const revisit = getRevisitResources();
+    const activeList = shortlistTab === 'revisit' ? revisit.list : liked;
+    const subNote = shortlistTab === 'revisit'
+      ? (revisit.aged ? '收藏超过 15 天仍为 Want to try 的内容，点击可复盘或标为 Tried。' : '满 15 天未复盘的 Saved 收藏会自动归入此处；以下先按最早入库展示待试用项。')
+      : '点推送旁的 ♡，最近喜欢的内容会出现在这里。';
+    const rowHtml = resource => {
+      const plat = window.SignalSavedStore?.platformFor ? window.SignalSavedStore.platformFor(resource) : resource.platform;
+      const dateText = formatDateMeta(resource.createdAt);
+      return `<button type="button" class="home-liked-row" data-home-resource="${esc(resource.id)}"><span class="platform-icon">${platformIcon(plat)}</span><span><small>${esc(platformName(plat))}${dateText ? ` · ${esc(dateText)}` : ''}</small><strong>${esc(resource.title)}</strong></span></button>`;
+    };
+    shortlist.innerHTML = `<div class="home-aside-heading"><div class="home-shortlist-tabs" role="tablist" aria-label="收藏回看切换"><button type="button" role="tab" class="home-shortlist-tab ${shortlistTab === 'revisit' ? 'is-active' : ''}" data-shortlist-tab="revisit" aria-selected="${shortlistTab === 'revisit'}">值得回看 <span>${revisit.list.length}</span></button><button type="button" role="tab" class="home-shortlist-tab ${shortlistTab === 'liked' ? 'is-active' : ''}" data-shortlist-tab="liked" aria-selected="${shortlistTab === 'liked'}">最近喜欢 <span>${liked.length}</span></button></div><button type="button" data-home-saved aria-label="打开完整 Saved 知识库">↗</button></div>
+      <p class="home-shortlist-note">${esc(subNote)}</p>
+      ${activeList.length ? '<div class="home-liked-list">' + activeList.map(rowHtml).join('') + '</div>' : '<p class="home-shortlist-empty">暂无对应内容。</p>'}`;
   }
   function renderCreators() {
     const total = String(creators.length).padStart(2, '0');
@@ -56,6 +90,11 @@
   layout.addEventListener('click', event => {
     const target = event.target.closest('button');
     if (!target) return;
+    if (target.dataset.shortlistTab) {
+      shortlistTab = target.dataset.shortlistTab;
+      renderShortlist();
+      return;
+    }
     if (target.hasAttribute('data-home-saved')) navigateSaved();
     if (target.dataset.homeResource) {
       if (window.SignalSaved?.openResource) window.SignalSaved.openResource(target.dataset.homeResource); else navigateSaved();
