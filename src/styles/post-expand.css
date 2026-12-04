@@ -40,15 +40,13 @@ dialog button.detail-close, #modal .detail-close {
 }
 dialog button.detail-close:is(:hover, :focus-visible), #modal .detail-close:is(:hover, :focus-visible) { background: color-mix(in srgb, currentColor 10%, transparent); }
 dialog .detail-close svg { display: block; width: 16px; height: 16px; pointer-events: none; }
-#modal:not(.brief-dialog) > .detail-close { position: absolute; inset: 16px 16px auto auto; float: none; }
-#modal:not(.brief-dialog) .modal-content > :first-child { margin-top: 0; padding-right: 36px; }
-#modal.brief-dialog {
+#modal {
   scrollbar-width: none;
 }
-#modal.brief-dialog::-webkit-scrollbar {
+#modal::-webkit-scrollbar {
   display: none;
 }
-#modal.brief-dialog > .detail-close {
+#modal > .detail-close {
   position: sticky;
   top: 0;
   float: right;
@@ -61,13 +59,33 @@ dialog .detail-close svg { display: block; width: 16px; height: 16px; pointer-ev
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
-#modal.brief-dialog > .detail-close:is(:hover, :focus-visible) {
+#modal > .detail-close:is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--ink) 12%, var(--surface, #fff));
   border-color: color-mix(in srgb, var(--ink) 32%, transparent);
 }
+#modal:not(.brief-dialog) .modal-content > :first-child { margin-top: 0; padding-right: 40px; }
 .brief-dialog .digest-header { grid-template-columns: minmax(0, 1fr); padding-right: 40px; }
 
 /* Quick actions in the post detail modal (Save + jump to Saved drawer). */
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+.detail-tags .tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
 .detail-actions {
   display: flex;
   flex-wrap: wrap;
