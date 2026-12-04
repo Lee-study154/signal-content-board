@@ -123,10 +123,42 @@ html[data-theme="dark"] .modal-content .detail-actions .detail-primary-link {
   fill: #ef4444;
   stroke: #ef4444;
 }
-.tag.tag-intent {
+.feed-card .feed-bottom,
+.feed-stack .feed-card .feed-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin-top: 10px;
+}
+.feed-card .feed-bottom .tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.feed-card .feed-bottom .tag.tag-intent {
   font-weight: 650;
   color: var(--ink);
-  border: 1px solid var(--line);
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--ink) 4%, var(--surface, transparent));
+}
+.feed-card .feed-date,
+.feed-stack .feed-card .feed-date {
+  margin-left: auto;
+  padding-left: 6px;
+  font-size: 11px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
 }
 .feed-mentions {
   display: flex;
