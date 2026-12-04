@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>THE 3-DAY BRIEF · Signal</title>
+  <meta name="description" content="本期覆盖 X、抖音与网站各一条高能信号：看 Grok Build 一句话调度多智能体，抖音 5 套可试玩物理控件合集，以及原生 CSS alpha() 透明配色技巧。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Signal · Your content workspace">
+  <meta property="og:title" content="Grok Build 编排团队，前沿交互与样式上新 · THE 3-DAY BRIEF">
+  <meta property="og:description" content="本期覆盖 X、抖音与网站各一条高能信号：Grok Build 多智能体、抖音 5 套物理控件合集、原生 CSS alpha() 配色技巧。">
+  <meta property="og:url" content="https://lee-study154.github.io/signal-content-board/brief.html">
+  <meta property="og:image" content="https://lee-study154.github.io/signal-content-board/assets/previews/brief-og.png?v=20261205">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Grok Build 编排团队，前沿交互与样式上新 · THE 3-DAY BRIEF">
+  <meta name="twitter:description" content="本期覆盖 X、抖音与网站各一条高能信号：Grok Build 多智能体、抖音 5 套物理控件合集、原生 CSS alpha() 配色技巧。">
+  <meta name="twitter:image" content="https://lee-study154.github.io/signal-content-board/assets/previews/brief-og.png?v=20261205">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -339,6 +352,37 @@
     }
     .footer-cta strong { display: block; font-size: 15px; margin-bottom: 4px; }
     .footer-cta span { font-size: 13px; color: var(--muted); }
+    html.is-og-card body {
+      display: grid;
+      place-items: center;
+      padding: 0;
+      overflow: hidden;
+    }
+    html.is-og-card .shell {
+      width: 100%;
+      max-width: 1120px;
+      padding: 28px 36px;
+    }
+    html.is-og-card .topbar,
+    html.is-og-card .section-head,
+    html.is-og-card .stories,
+    html.is-og-card .footer-cta {
+      display: none !important;
+    }
+    html.is-og-card .hero-card {
+      padding: 42px 44px 38px;
+      border-radius: 28px;
+    }
+    html.is-og-card .hero-copy h1 {
+      font-size: 42px;
+    }
+    html.is-og-card .hero-copy p {
+      font-size: 18px;
+      margin-bottom: 24px;
+    }
+    html.is-og-card .collage {
+      height: 246px;
+    }
     @media (max-width: 680px) {
       .hero-card { padding: 20px 18px; }
       .hero-grid { grid-template-columns: 1fr; }
@@ -366,8 +410,11 @@
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
+      if (params.get('card') === '1') document.documentElement.classList.add('is-og-card');
       const savedTheme = (() => { try { return localStorage.getItem('signal-brief-theme'); } catch { return null; } })();
-      const initialTheme = params.get('theme') || savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const hour = new Date().getHours();
+      const timeTheme = (hour >= 7 && hour < 19) ? 'light' : 'dark';
+      const initialTheme = params.get('theme') || savedTheme || timeTheme;
       document.documentElement.dataset.theme = initialTheme === 'dark' ? 'dark' : 'light';
 
       document.getElementById('theme-toggle').addEventListener('click', () => {

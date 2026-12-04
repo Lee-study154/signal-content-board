@@ -81,13 +81,19 @@ Signal 看板极度看重**每条 Post 都有清晰且 100% 可打开的封面**
 ```
    - `platform` 仅允许使用：`GitHub`、`X`、`Douyin`、`TikTok`、`Websites`。
    - `type` 仅允许使用：`Release`、`Commit`、`Post`、`Article`、`Video`。
-4. 校验 `data/signals.json` 为合法 JSON 后，执行 `git add data/signals.json assets/previews/`、`git commit -m "chore(signal): update signals YYYY-MM-DD"` 并 `git push origin codex/public-demo`。
-5. **给 Rhein 交付本期推送（3 件套）**：
-   - **① 独立 UI 简报视觉图（PNG）**：用云端 Chromium 打开已更新的 `brief.html`（或本地渲染）截取一张干净高清的简报首屏/长图，直接发在 Muse 聊天里；
-   - **② 可点击交互的独立简报页链接**：`https://lee-study154.github.io/signal-content-board/brief.html`（所有封面、看点、提及资源均支持直接点击跳原文）；
-   - **③ 完整 Signal 工作台链接**：`https://lee-study154.github.io/signal-content-board/?view=board&theme=light&play=1`。
-6. **可选同步发送 Gmail HTML 简报邮件**：
-   - 若 Muse 已接入 Rhein 的 Gmail 连接器（或配置了 Gmail SMTP 应用专用密码），同步把本期简报渲染成一份**与 Signal 同风格的精美 HTML 邮件**（含可点击封面、3 条核心看点、提及资源链接与进入完整看板按钮）发送到 Rhein 的 Gmail；若暂未授权 Gmail，则在聊天推送末尾轻提示一次即可，绝不阻塞主流程。
+4. **按当前北京时间生成 OG 链接预览封面（白天浅色 / 夜晚暗黑）**：
+   - 判断当前北京时间：`07:00–19:00` 使用 `theme=light`（暖纸浅色），`19:00–次日 07:00` 使用 `theme=dark`（暗黑聚光灯）。
+   - 用云端 Chromium 以 `1200×630` 视口打开本仓库的 `brief.html?card=1&theme=<light|dark>`，截取生成 `assets/previews/brief-og.png`（标准 Open Graph 大图卡片）。
+   - 同步更新 `brief.html` 中的 `og:title`、`og:description` 与 `og:image` 查询串 `?v=YYYYMMDD`（防止聊天工具缓存旧封面），同时更新 `index.html` 的 `og:image` 查询串。
+5. 校验 `data/signals.json` 为合法 JSON 后，执行 `git add data/signals.json assets/previews/ brief.html index.html`、`git commit -m "chore(signal): update signals YYYY-MM-DD"` 并 `git push origin codex/public-demo`。
+6. **给 Rhein 交付本期推送消息（链接卡片 + 总结 + 完整链接 + 时间）**：
+   - 等待 GitHub Pages 生效后，按以下固定结构发消息给 Rhein：
+     1. **独立简报链接（自动展开为带 `THE 3-DAY BRIEF` 封面的可点击链接卡片）**：`https://lee-study154.github.io/signal-content-board/brief.html?v=YYYYMMDD`（若当前聊天端不支持自动展开 OG 图，则同时附上刚生成的 `assets/previews/brief-og.png` 图片）。
+     2. **本期核心总结**：用 3–4 行极简要点概括本期最值得看的 3 条信号，以及文中提及的新博主 / Skill / 网站。
+     3. **完整工作台链接**：`https://lee-study154.github.io/signal-content-board/?view=board&theme=<light|dark>&play=1`
+     4. **更新时间**：标注本次巡检的精确北京时间（如 `2026-12-05 09:00 CST`）。
+7. **可选同步发送 Gmail HTML 简报邮件**：
+   - 若 Muse 已接入 Rhein 的 Gmail 连接器（或配置了 Gmail SMTP 应用专用密码），同步把本期简报渲染成一份**与 Signal 同风格（同样按北京时间选浅色/暗黑）的精美 HTML 邮件**（含可点击封面、3 条核心看点、提及资源链接与进入完整看板按钮）发送到 Rhein 的 Gmail；若暂未授权 Gmail，则在聊天推送末尾轻提示一次即可，绝不阻塞主流程。
 
 ---
 

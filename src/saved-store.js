@@ -90,7 +90,9 @@
   function ensureCuratedPack(target, createdAt = now()) {
     let changed = false;
     const dismissed = new Set(Array.isArray(target.dismissedCurated) ? target.dismissedCurated : []);
+    const dismissedCollections = new Set(Array.isArray(target.dismissedCollections) ? target.dismissedCollections : []);
     for (const def of curatedCollections) {
+      if (dismissedCollections.has(def.id)) continue;
       if (!target.collections.some(c => c.id === def.id)) {
         target.collections.push({...def, createdAt});
         changed = true;
@@ -100,6 +102,7 @@
       if (dismissed.has(id)) continue;
       const url = normalizeUrl(rawUrl);
       const existing = target.resources.find(r => r.id === id || (r.url && r.url === url));
+      const allowedCollectionIds = dismissedCollections.has(collectionId) ? [] : [collectionId];
       if (!existing) {
         target.resources.push({
           id,
@@ -110,12 +113,12 @@
           tags,
           status: 'want',
           note: '',
-          collectionIds: [collectionId],
+          collectionIds: allowedCollectionIds,
           sources: [curatedSources[sourceKey]],
           createdAt
         });
         changed = true;
-      } else if (!existing.collectionIds.includes(collectionId)) {
+      } else if (!dismissedCollections.has(collectionId) && !existing.collectionIds.includes(collectionId)) {
         existing.collectionIds.push(collectionId);
         changed = true;
       }
@@ -287,8 +290,29 @@
     }
     throw new Error('找不到这条资源，可能已被删除。');
   }
+  function deleteCollection(id) {
+    refreshState();
+    const next = clone(state);
+    const index = next.collections.findIndex(collection => collection.id === id);
+    if (index < 0) throw new Error('找不到这个分组，可能已被删除。');
+    const [removed] = next.collections.splice(index, 1);
+    next.dismissedCollections = Array.isArray(next.dismissedCollections) ? next.dismissedCollections : [];
+    if (!next.dismissedCollections.includes(removed.id)) next.dismissedCollections.push(removed.id);
+    for (const resource of next.resources) {
+      if (Array.isArray(resource.collectionIds)) {
+        resource.collectionIds = resource.collectionIds.filter(cid => cid !== removed.id);
+      }
+    }
+    for (const meta of Object.values(next.legacyMeta || {})) {
+      if (Array.isArray(meta?.collectionIds)) {
+        meta.collectionIds = meta.collectionIds.filter(cid => cid !== removed.id);
+      }
+    }
+    commit(next);
+    return clone(removed);
+  }
   window.addEventListener?.('storage', event => {
     if (event.key === KEY || event.key === 'signal-prototype-saved') notify();
   });
-  window.SignalSavedStore = {getSnapshot,normalizeUrl,platformFor,topicTags,sharedLinks,saveShared,createCollection,updateResource,deleteResource,saveCandidates,notifyLegacyChange:notify};
+  window.SignalSavedStore = {getSnapshot,normalizeUrl,platformFor,topicTags,sharedLinks,saveShared,createCollection,deleteCollection,updateResource,deleteResource,saveCandidates,notifyLegacyChange:notify};
 })();

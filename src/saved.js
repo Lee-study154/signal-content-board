@@ -170,7 +170,12 @@
       trigger.classList.toggle('is-active',Boolean(selected.size));
       trigger.setAttribute('aria-label',name+(selected.size?' · '+selected.size+' selected':''));
     }
-    root.querySelector('#saved-collection-nav').innerHTML = '<button type="button" data-collection-filter="" aria-pressed="'+!Collection.size+'">All resources <span>'+personal.length+'</span></button>' + snapshot.collections.map(group => '<button type="button" data-collection-filter="'+esc(group.id)+'" aria-pressed="'+Collection.has(group.id)+'"><span class="collection-folder" aria-hidden="true">'+outlineIcon('<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')+'</span>'+esc(group.name)+(['frontend','motion'].includes(group.id)?' · 示例':'')+'<span>'+snapshot.resources.filter(resource=>resource.collectionIds.includes(group.id)).length+'</span></button>').join('');
+    root.querySelector('#saved-collection-nav').innerHTML = '<button type="button" data-collection-filter="" aria-pressed="'+!Collection.size+'">All resources <span>'+personal.length+'</span></button>' + snapshot.collections.map(group => {
+      const label = group.name + (['frontend','motion'].includes(group.id) ? ' · 示例' : '');
+      const count = snapshot.resources.filter(resource => resource.collectionIds.includes(group.id)).length;
+      const selected = Collection.has(group.id);
+      return '<span class="collection-chip'+(selected?' is-selected':'')+'"><button type="button" data-collection-filter="'+esc(group.id)+'" aria-pressed="'+selected+'"><span class="collection-folder" aria-hidden="true">'+outlineIcon('<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')+'</span>'+esc(label)+'<span>'+count+'</span></button><button type="button" class="collection-delete-btn" data-collection-delete="'+esc(group.id)+'" aria-label="删除分组 '+esc(group.name)+'" title="删除分组">×</button></span>';
+    }).join('') + '<button type="button" class="collection-add-chip" data-collection-add title="新建分组">+ 新建分组</button>';
     renderMenu();
     root.querySelector('[data-saved-reset]').hidden = !active;
     root.querySelector('#library-result-count').textContent = visible.length+(visible.length===1?' resource':' resources');
@@ -273,17 +278,33 @@
         notice(error.message);
       }
     }
+    const collectionDelete = event.target.closest('[data-collection-delete]');
+    if (collectionDelete) {
+      const id = collectionDelete.dataset.collectionDelete;
+      const group = store.getSnapshot().collections.find(value => value.id === id);
+      const label = group?.name ? `「${group.name}」` : '这个分组';
+      if (!confirm(`确定删除分组${label}吗？分组内的收藏仍会保留在 All resources 中。`)) return;
+      try {
+        store.deleteCollection(id);
+        facets.Collection.delete(id);
+        render();
+        notice(`已删除分组${label}。`);
+      } catch (error) {
+        notice(error.message);
+      }
+      return;
+    }
     const collectionFilter = event.target.closest('[data-collection-filter]');
     if (collectionFilter) {
       const id = collectionFilter.dataset.collectionFilter;
       if (!id) facets.Collection.clear();
       else if (facets.Collection.has(id)) facets.Collection.delete(id);
       else facets.Collection.add(id);
-      render(); root.querySelector('[data-collection-filter="'+CSS.escape(id)+'"]').focus({preventScroll:true});
+      render(); root.querySelector('[data-collection-filter="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});
     }
     if (event.target.closest('[data-collection-example]')) openCollection('frontend');
     if (event.target.closest('[data-saved-reset]')) {openLibrary(); triggerFor('Topic').focus({preventScroll:true});}
-    if (event.target.closest('#saved-new-collection')) { collectionDialog.querySelector('form').reset(); collectionDialog.querySelector('.saved-form-error').textContent = ''; collectionDialog.showModal(); }
+    if (event.target.closest('#saved-new-collection, [data-collection-add]')) { collectionDialog.querySelector('form').reset(); collectionDialog.querySelector('.saved-form-error').textContent = ''; collectionDialog.showModal(); }
     if (event.target.closest('[data-collection-close]')) collectionDialog.close();
     if (event.target.closest('[data-saved-close]')) closeDrawer();
   });
