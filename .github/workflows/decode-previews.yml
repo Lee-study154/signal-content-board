@@ -1,0 +1,79 @@
+name: Decode Preview Images
+
+on:
+  push:
+    branches:
+      - codex/public-demo
+    paths:
+      - "assets/previews/inbox/*.b64"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: codex/public-demo
+
+      - name: Decode base64 text files into real binary images
+        run: |
+          python3 - <<'PY'
+          import base64, pathlib, re, sys
+
+          inbox = pathlib.Path("assets/previews/inbox")
+          out_dir = pathlib.Path("assets/previews")
+          if not inbox.exists():
+            print("No inbox directory, nothing to decode.")
+            sys.exit(0)
+
+          b64_files = sorted(inbox.glob("*.b64"))
+          if not b64_files:
+            print("No .b64 files in inbox, nothing to decode.")
+            sys.exit(0)
+
+          name_re = re.compile(r"^[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$", re.IGNORECASE)
+          decoded = 0
+
+          for src in b64_files:
+            target_name = src.name[:-4]
+            if not name_re.match(target_name):
+              print(f"Skipping invalid filename: {src.name}")
+              continue
+            raw_text = src.read_text(encoding="utf-8").strip()
+            if "," in raw_text[:64] and raw_text.startswith("data:"):
+              raw_text = raw_text.split(",", 1)[1]
+            data = base64.b64decode("".join(raw_text.split()))
+            if len(data) < 1024:
+              print(f"Skipping too-small decoded file ({len(data)} bytes): {src.name}")
+              continue
+            is_jpg = data[:3] == b"\xff\xd8\xff"
+            is_png = data[:8] == b"\x89PNG\r\n\x1a\n"
+            is_webp = data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+            if not (is_jpg or is_png or is_webp):
+              print(f"Skipping non-image magic bytes: {src.name}")
+              continue
+            dest = out_dir / target_name
+            dest.write_bytes(data)
+            src.unlink()
+            decoded += 1
+            print(f"Decoded {src.name} -> {dest} ({len(data)} bytes)")
+
+          print(f"Total decoded: {decoded}")
+          PY
+
+      - name: Commit decoded binary images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/previews/
+          if git diff --cached --quiet; then
+            echo "No decoded image changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(previews): decode base64 preview images"
+          git push origin codex/public-demo
