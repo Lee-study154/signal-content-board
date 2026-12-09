@@ -7,16 +7,16 @@
   <meta name="description" content="本期覆盖 X、抖音与网站各一条高能信号：看 Grok Build 一句话调度多智能体，抖音 5 套可试玩物理控件合集，以及原生 CSS alpha() 透明配色技巧。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Signal · Your content workspace">
-  <meta property="og:title" content="20 天品牌全案交付 · THE 3-DAY BRIEF">
-  <meta property="og:description" content="HQForWork 一镜到底 · 抖音 CLI 实测 · Qwen 4 本地部署">
+  <meta property="og:title" content="AI 动效全链条爆发 · THE 3-DAY BRIEF">
+  <meta property="og:description" content="Gemini 4 魔改建站 · Rust 电影引擎 · 光栅卡丝滑交互">
   <meta property="og:url" content="https://lee-study154.github.io/signal-content-board/brief.html">
-  <meta property="og:image" content="https://lee-study154.github.io/signal-content-board/assets/previews/brief-og.png?v=20261205-v2">
+  <meta property="og:image" content="https://lee-study154.github.io/signal-content-board/assets/previews/brief-og.png?v=20261210">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="20 天品牌全案交付 · THE 3-DAY BRIEF">
-  <meta name="twitter:description" content="HQForWork 一镜到底 · 抖音 CLI 实测 · Qwen 4 本地部署">
-  <meta name="twitter:image" content="https://lee-study154.github.io/signal-content-board/assets/previews/brief-og.png?v=20261205-v2">
+  <meta name="twitter:title" content="AI 动效全链条爆发 · THE 3-DAY BRIEF">
+  <meta name="twitter:description" content="Gemini 4 魔改建站 · Rust 电影引擎 · 光栅卡丝滑交互">
+  <meta name="twitter:image" content="https://lee-study154.github.io/signal-content-board/assets/previews/brief-og.png?v=20261210">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -80,7 +80,29 @@
       text-decoration: none;
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+    }
+    .signal-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+    .signal-bang {
+      display: inline-block;
+      height: 0.71em;
+      width: auto;
+      margin: 0 0.045em 0 0.03em;
+      color: var(--accent);
+      vertical-align: baseline;
+      transform-origin: 50% 50%;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand:is(:hover, :focus-visible) .signal-bang {
+      transform: rotate(180deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .signal-bang { transition: none; }
+      .brand:is(:hover, :focus-visible) .signal-bang { transform: none; }
     }
     .brand-dot {
       width: 10px;
@@ -413,7 +435,7 @@
 <body>
   <div class="shell">
     <header class="topbar">
-      <a class="brand" href="./?view=board&theme=light&play=1"><span class="brand-dot"></span>Signal · 3-Day Brief</a>
+      <a class="brand" href="./?view=board&theme=light&play=1"><span class="brand-dot"></span><span class="signal-wordmark" aria-label="Signal"><span aria-hidden="true">S</span><svg class="signal-bang" viewBox="0 0 18 72" aria-hidden="true"><rect x="2" y="0" width="14" height="49" rx="1" fill="currentColor"/><rect x="2" y="58" width="14" height="14" rx="1" fill="currentColor"/></svg><span aria-hidden="true">gnal</span></span> · 3-Day Brief</a>
       <div class="top-actions">
         <button type="button" class="pill-btn" id="theme-toggle">切换明暗</button>
         <a class="pill-btn" href="./?view=board&theme=light&play=1">打开完整看板 ↗</a>
@@ -425,7 +447,7 @@
     </main>
   </div>
 
-  <script src="src/data.js?v=20261204-localmp4"></script>
+  <script src="src/data.js?v=20261210-sbang"></script>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);

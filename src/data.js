@@ -1,57 +1,341 @@
 window.SIGNAL_DEMO = {
-  "asOf": "2026-12-05T05:10:08+08:00",
+  "asOf": "2026-12-10T02:38:00+08:00",
   "brief": {
-    "issueRange": "DEC 4 – DEC 5 · 2026",
-    "issueDateZh": "2026 年 12 月 4 日 – 12 月 5 日",
+    "issueRange": "DEC 4 – DEC 10 · 2026",
+    "issueDateZh": "2026 年 12 月 4 日 – 12 月 10 日",
     "channels": "X · 抖音",
-    "emphasis": "20 天",
-    "titleRest": "品牌全案交付",
+    "emphasis": "AI 动效",
+    "titleRest": "全链条爆发",
     "titleLine2": "",
     "subPicks": [
-      "HQForWork 一镜到底",
-      "抖音 CLI 实测",
-      "Qwen 4 本地部署"
+      "Gemini 4 魔改建站",
+      "Rust 电影引擎",
+      "光栅卡丝滑交互"
     ],
-    "lead": "本期覆盖 X、抖音各两条高能信号：看 Alex Socoloff 20 天交付 Logo、吉祥物与发布视频整套品牌，FredTalk 实测抖音官方 CLI 只读到 2 条详情，以及 Nick 一镜到底重做 HQForWork 官网。",
+    "lead": "本期汇总近 7 天 X 与抖音 10 条高能点赞信号：看 Gemini 4 Neon + Nano Banana 4 魔改 Skill 直出网站，Claude Code + Rust 引擎生成纪录片，以及 Fable 5.2 光栅卡与 20 个开源动画仓库路线图。",
     "picks": [
       {
-        "url": "https://x.com/socoloffalex/status/2128924490163712229",
-        "name": "Alex Socoloff · 品牌全案",
-        "kicker": "X · 品牌设计",
-        "image": "assets/previews/post-x-2128924490163712229.jpg",
-        "highlight": "20 天交付 Logo、字标、吉祥物、图案与发布视频整套品牌，动画由 Dacostamotion 完成。"
-      },
-      {
-        "url": "https://www.douyin.com/video/7715275635031018779",
-        "name": "FredTalk · 抖音 CLI 实测",
-        "kicker": "抖音 · AI 工具",
-        "image": "assets/previews/post-fd5a6680465b.jpg",
-        "highlight": "近 30 天查到 70 条作品只读到 2 条详情，官方 CLI 详情拉取极不稳定。"
-      },
-      {
-        "url": "https://x.com/nickch/status/2128907982104904092",
-        "name": "Nick · 一镜到底官网",
+        "url": "https://x.com/thtbee_/status/2130405009238139291",
+        "name": "Bee · Gemini 4 魔改建站",
         "kicker": "X · 前端交互",
-        "image": "assets/previews/post-x-2128907982104904092.jpg",
-        "highlight": "以主视觉画作为灵感，把官网重做成一个连续运镜的品牌站。"
+        "image": "assets/previews/post-x-2130405009238139291.jpg",
+        "highlight": "Antigravity 内组合 Gemini 4 Neon + Nano Banana 4 与定制设计 Skill，直出高完成度网站。"
+      },
+      {
+        "url": "https://www.douyin.com/video/7716189472659918095",
+        "name": "BREAKOUTMISSION · 20 开源动画库",
+        "kicker": "抖音 · 动效生态",
+        "image": "assets/previews/post-dy-7716189472659918095.jpg",
+        "highlight": "四类 20 个开源动画仓库与 Agent Skills 路线图，打破千篇一律的 AI 淡入动效。"
+      },
+      {
+        "url": "https://x.com/angelomanalo_/status/2128526223823536185",
+        "name": "Angelo · Rust 电影引擎",
+        "kicker": "X · AI 视觉",
+        "image": "assets/previews/post-x-2128526223823536185.jpg",
+        "highlight": "Claude Code 插件编排 Skills 与自研 Rust 电影引擎，给一个主题直出纪录片与物理音效。"
       }
     ],
     "creators": [
       {
-        "name": "@socoloffalex",
-        "sub": "X · 品牌全案",
-        "url": "https://x.com/socoloffalex/status/2128924490163712229",
+        "name": "@thtbee_",
+        "sub": "X · Gemini 4 建站",
+        "url": "https://x.com/thtbee_/status/2130405009238139291",
         "icon": "assets/x.svg"
       },
       {
-        "name": "FredTalk",
-        "sub": "抖音 · CLI 实测",
-        "url": "https://www.douyin.com/video/7715275635031018779",
+        "name": "BREAKOUTMISSION",
+        "sub": "抖音 · 开源动效",
+        "url": "https://www.douyin.com/video/7716189472659918095",
         "icon": "assets/tiktok.svg"
       }
     ]
   },
   "items": [
+    {
+      "id": "post-x-2130405009238139291",
+      "platform": "X",
+      "type": "Video",
+      "title": "Gemini 4 Neon 配 Nano Banana 4 魔改 Skill 直出高审美网站",
+      "keyphrase": "魔改 Skill",
+      "tags": [
+        "前端",
+        "Skill",
+        "Antigravity"
+      ],
+      "intent": "前端交互",
+      "mediaType": "video",
+      "image": "assets/previews/post-x-2130405009238139291.jpg",
+      "source": "X · @thtbee_",
+      "url": "https://x.com/thtbee_/status/2130405009238139291",
+      "date": "2026-12-09",
+      "summary_zh": "Bee 实测在 Antigravity 中组合 Gemini 4 Neon 与 Nano Banana 4，并按个人审美微调了 @genevieve__h 的设计 Skill，生成出极高完成度的网页效果。证明用个人 Taste 魔改现成设计 Skill 配合新一代多模态模型，能显著拉开 AI 建站的视觉差距。",
+      "mentions": [
+        {
+          "type": "博主",
+          "label": "@genevieve__h",
+          "url": "https://x.com/genevieve__h"
+        },
+        {
+          "type": "工具",
+          "label": "Gemini 4 Neon"
+        },
+        {
+          "type": "工具",
+          "label": "Nano Banana 4"
+        },
+        {
+          "type": "工具",
+          "label": "Antigravity"
+        }
+      ]
+    },
+    {
+      "id": "post-dy-7717257247109254451",
+      "platform": "Douyin",
+      "type": "Video",
+      "title": "本周 Skills.sh 安装量前十最火 Agent Skill 榜单",
+      "keyphrase": "最火 Agent Skill",
+      "tags": [
+        "Skill",
+        "效率工具"
+      ],
+      "intent": "设计 Skill",
+      "mediaType": "video",
+      "duration": "00:32",
+      "image": "assets/previews/post-dy-7717257247109254451.jpg",
+      "source": "Douyin · 牛马AI实验室",
+      "url": "https://www.douyin.com/video/7717257247109254451",
+      "date": "2026-12-09",
+      "summary_zh": "基于 12 月 9 日 Skills.sh 近一周安装量快照盘点热度前十的 Agent Skill，并标注同名不同仓库的区分。可作为高频追踪开源 Skill 社区趋势的风向标，快速淘出值得装进个人工作流的新技能。",
+      "mentions": [
+        {
+          "type": "网站",
+          "label": "Skills.sh",
+          "url": "https://skills.sh"
+        }
+      ]
+    },
+    {
+      "id": "post-dy-7716837968698232099",
+      "platform": "Douyin",
+      "type": "Video",
+      "title": "用 Fable 5.2 把实体光栅卡搬上屏幕：Lenticular Flip 交互",
+      "keyphrase": "实体光栅卡",
+      "tags": [
+        "前端",
+        "动效",
+        "微交互"
+      ],
+      "intent": "前端交互",
+      "mediaType": "video",
+      "duration": "00:24",
+      "image": "assets/previews/post-dy-7716837968698232099.jpg",
+      "source": "Douyin · Charlex",
+      "url": "https://www.douyin.com/video/7716837968698232099",
+      "date": "2026-12-09",
+      "summary_zh": "拆解 X 创作者 @nono_ai_archive 用 Fable 5.2 实现的屏幕光栅卡「Lenticular Flip」，支持丝滑角度切换与多卡流畅过渡。这种把实体材质触感翻译到数字界面的交互思路，很适合用来升级作品集或看板卡片的微交互质感。",
+      "mentions": [
+        {
+          "type": "博主",
+          "label": "@nono_ai_archive",
+          "url": "https://x.com/nono_ai_archive"
+        },
+        {
+          "type": "工具",
+          "label": "Fable 5.2"
+        }
+      ]
+    },
+    {
+      "id": "post-dy-7716623770789645609",
+      "platform": "Douyin",
+      "type": "Post",
+      "title": "Midjourney Niji 8 三渲二 + 巨物感玩法：平行宇宙 Dior 工厂",
+      "keyphrase": "三渲二 + 巨物感",
+      "tags": [
+        "AI 视觉",
+        "Midjourney",
+        "Niji 8"
+      ],
+      "intent": "AI 视觉",
+      "mediaType": "image",
+      "image": "assets/previews/post-dy-7716623770789645609.jpg",
+      "source": "Douyin · 蛋蛋同学Ddamn",
+      "url": "https://www.douyin.com/note/7716623770789645609",
+      "date": "2026-12-09",
+      "summary_zh": "用 Midjourney 新模型 Niji 8 将 2D 平面光影与 3D 立体结构结合，融入电路板、机械臂与巨物感透视，把普通产品图升级为“平行宇宙 Dior 精密工厂”。在纯产品图容易像官方样片时，叠加工业机械叙事和广角尺度感是极有效的破局手法。",
+      "mentions": [
+        {
+          "type": "工具",
+          "label": "Midjourney Niji 8"
+        }
+      ]
+    },
+    {
+      "id": "post-dy-7716595681649353280",
+      "platform": "Douyin",
+      "type": "Post",
+      "title": "ExtractTaste 设计规范 Skill 实测：从参考图反向拆解审美规则",
+      "keyphrase": "ExtractTaste",
+      "tags": [
+        "设计 Skill",
+        "审美规范"
+      ],
+      "intent": "设计 Skill",
+      "mediaType": "image",
+      "image": "assets/previews/post-dy-7716595681649353280.jpg",
+      "source": "Douyin · 林林金",
+      "url": "https://www.douyin.com/note/7716595681649353280",
+      "date": "2026-12-08",
+      "summary_zh": "实测近期热度极高的 ExtractTaste 设计 Skill，可将单张高审美参考图的配色、排版与质感特质直接反向拆解为可复用的设计规范文档。与你正在做的 Taste Rubric 思路高度互补，可用于快速把灵感图沉淀为 Agent 可执行样式规范。",
+      "mentions": [
+        {
+          "type": "Skill",
+          "label": "ExtractTaste"
+        }
+      ]
+    },
+    {
+      "id": "post-x-2129646924685094928",
+      "platform": "X",
+      "type": "Video",
+      "title": "a16z 品牌负责人推荐的标杆级创始人发布视频",
+      "keyphrase": "创始人发布视频",
+      "tags": [
+        "品牌",
+        "发布视频",
+        "视觉"
+      ],
+      "intent": "AI 视觉",
+      "mediaType": "video",
+      "duration": "01:23",
+      "image": "assets/previews/post-x-2129646924685094928.jpg",
+      "source": "X · @richardzphotoz",
+      "url": "https://x.com/richardzphotoz/status/2129646924685094928",
+      "date": "2026-12-07",
+      "summary_zh": "a16z 品牌与媒体负责人 richard 分享了一条节奏极佳的 1 分 23 秒创始人产品发布视频，直言行业需要更多这类高质感表达。适合作为 AI 产品宣传片与个人项目 Launch Video 的分镜、口播节奏和视觉情绪参考。",
+      "mentions": [
+        {
+          "type": "博主",
+          "label": "@richardzphotoz",
+          "url": "https://x.com/richardzphotoz"
+        }
+      ]
+    },
+    {
+      "id": "post-dy-7716189472659918095",
+      "platform": "Douyin",
+      "type": "Video",
+      "title": "打破千篇一律 AI 动效：20 个最强开源动画仓库与 Skills 路线图",
+      "keyphrase": "20 个最强开源动画仓库",
+      "tags": [
+        "前端",
+        "动效",
+        "开源"
+      ],
+      "intent": "前端交互",
+      "mediaType": "video",
+      "duration": "00:56",
+      "image": "assets/previews/post-dy-7716189472659918095.jpg",
+      "source": "Douyin · BREAKOUTMISSION",
+      "url": "https://www.douyin.com/video/7716189472659918095",
+      "date": "2026-12-07",
+      "summary_zh": "按动效结构、3D 光学、代码矢量、音频导出四类梳理了 20 个开源仓库与 Agent Skills（含 motion-design-skill、GSAP、Remotion、Three.js、react-three-rapier、librosa、WhisperX 等），直击 AI 视频只会渐变背景居中淡入的通病。这份路线图可直接作为用代码做宣传片与前端交互的武器库清单。",
+      "mentions": [
+        {
+          "type": "Skill",
+          "label": "motion-design-skill"
+        },
+        {
+          "type": "工具",
+          "label": "Remotion",
+          "url": "https://github.com/remotion-dev/remotion"
+        },
+        {
+          "type": "工具",
+          "label": "GSAP",
+          "url": "https://github.com/greensock/GSAP"
+        },
+        {
+          "type": "工具",
+          "label": "Three.js",
+          "url": "https://github.com/mrdoob/three.js"
+        }
+      ]
+    },
+    {
+      "id": "post-x-2129319997876961320",
+      "platform": "X",
+      "type": "Video",
+      "title": "Fable 5.2 与 Opus 5.5 动效创作者必存的 13 个 GitHub 仓库",
+      "keyphrase": "13 个 GitHub 仓库",
+      "tags": [
+        "AI 视觉",
+        "开源",
+        "Skill"
+      ],
+      "intent": "AI 视觉",
+      "mediaType": "video",
+      "duration": "00:35",
+      "image": "assets/previews/post-x-2129319997876961320.jpg",
+      "source": "X · @flxrnc",
+      "url": "https://x.com/flxrnc/status/2129319997876961320",
+      "date": "2026-12-06",
+      "summary_zh": "Florence 精选面向 Fable 5.2 与 Opus 5.5 动效创作者的 13 个核心开源项目，覆盖 HyperFrames、Remotion、Blender MCP、OpenScreen、unslop、Impeccable 与 Taste Skill，并附《One Prompt, One Film》实战指南。把底层的渲染、去 AI 味（unslop）和品味 Skill 串成一体，极大提升 AI 影片的工业化上限。",
+      "mentions": [
+        {
+          "type": "工具",
+          "label": "HyperFrames",
+          "url": "https://github.com/heygen-com/hyperframes"
+        },
+        {
+          "type": "Skill",
+          "label": "Taste Skill",
+          "url": "https://github.com/Leonxlnx/taste-skill"
+        },
+        {
+          "type": "工具",
+          "label": "unslop",
+          "url": "https://github.com/heydamir/unslop"
+        },
+        {
+          "type": "工具",
+          "label": "Blender MCP",
+          "url": "https://github.com/ahujasid/blender-mcp"
+        }
+      ]
+    },
+    {
+      "id": "post-dy-7715800220319156841",
+      "platform": "Douyin",
+      "type": "Video",
+      "title": "Three.js + Canvas 把 16 个制片工具清单做成 15 秒揭纸动态图鉴",
+      "keyphrase": "揭纸动态图鉴",
+      "tags": [
+        "Three.js",
+        "前端",
+        "代码视频"
+      ],
+      "intent": "前端交互",
+      "mediaType": "video",
+      "duration": "00:15",
+      "image": "assets/previews/post-dy-7715800220319156841.jpg",
+      "source": "Douyin · P.p",
+      "url": "https://www.douyin.com/video/7715800220319156841",
+      "date": "2026-12-06",
+      "summary_zh": "用 Three.js 控三维镜头、Canvas 实时更新贴纸图案、Python 合成音效并由 FFmpeg 编码，把 16 个制片工具做成带卷曲投影细节的 15 秒贴纸动态索引。这种“名字旁边放一个看得懂用途的微动画”思路，极适合用来升级你的工具集展示或作品集视觉呈现。",
+      "mentions": [
+        {
+          "type": "工具",
+          "label": "Three.js"
+        },
+        {
+          "type": "工具",
+          "label": "FFmpeg"
+        }
+      ]
+    },
     {
       "platform": "X",
       "type": "Video",
@@ -115,6 +399,36 @@ window.SIGNAL_DEMO = {
         }
       ],
       "videoUrl": "assets/previews/post-x-2128907982104904092.mp4"
+    },
+    {
+      "id": "post-x-2128526223823536185",
+      "platform": "X",
+      "type": "Video",
+      "title": "Claude Code 插件 + 自研 Rust 电影引擎：给主题直出纪录片",
+      "keyphrase": "Rust 电影引擎",
+      "tags": [
+        "AI 视觉",
+        "Claude Code",
+        "Agent"
+      ],
+      "intent": "AI 视觉",
+      "mediaType": "video",
+      "duration": "01:07",
+      "image": "assets/previews/post-x-2128526223823536185.jpg",
+      "source": "X · @angelomanalo_",
+      "url": "https://x.com/angelomanalo_/status/2128526223823536185",
+      "date": "2026-12-04",
+      "summary_zh": "Angelo Manalo 指出单个 SKILL.md 无法替代 After Effects，于是打造了完整 Claude Code 插件加自研 Rust 电影引擎，编排多个 Agent Skills、真实档案素材与物理合成音效，给 Claude 5.5 一个主题即可直出高质感纪录片。展示出“轻 Skill 编排 + 确定性底层渲染引擎”这一代 AI 视频工作流的前沿架构方向。",
+      "mentions": [
+        {
+          "type": "工具",
+          "label": "Claude Code"
+        },
+        {
+          "type": "工具",
+          "label": "Rust Cinema Engine"
+        }
+      ]
     },
     {
       "platform": "Douyin",
@@ -210,113 +524,6 @@ window.SIGNAL_DEMO = {
       ]
     },
     {
-      "platform": "X",
-      "type": "Video",
-      "title": "Grok Build for Business 发布：一句话编排多智能体团队",
-      "tags": [
-        "智能体",
-        "工作流"
-      ],
-      "intent": "智能体工作流",
-      "mediaType": "video",
-      "duration": "01:36",
-      "image": "assets/previews/post-x-2127520602160611524.jpg",
-      "source": "X · @chddaniel",
-      "url": "https://x.com/chddaniel/status/2127520602160611524",
-      "date": "2026-12-01",
-      "id": "post-x-2127520602160611524",
-      "summary_zh": "Daniel Ch 介绍 Grok Build for Business，输入创意后由 Shipper 在数秒内协调工程、设计、销售、营销与运营等多类智能体协作落地。系统支持自动上线发布、持续追踪各项结果并不断迭代优化。",
-      "videoUrl": "assets/previews/post-x-2127520602160611524.mp4",
-      "mentions": [
-        {
-          "type": "工具",
-          "label": "Grok Build",
-          "url": "https://x.com/chddaniel/status/2127520602160611524"
-        }
-      ]
-    },
-    {
-      "platform": "X",
-      "type": "Video",
-      "title": "Runway 节点系统实操：INK 视觉工作流拆解",
-      "tags": [
-        "AI 视觉",
-        "工作流"
-      ],
-      "intent": "AI 视觉",
-      "mediaType": "video",
-      "duration": "00:34",
-      "image": "assets/previews/post-x-2127102020486418733.jpg",
-      "source": "X · @0xink_",
-      "url": "https://x.com/0xink_/status/2127102020486418733",
-      "date": "2026-11-30",
-      "id": "post-x-2127102020486418733",
-      "summary_zh": "INK 与 GAUTIER Pascal（\"4_\"）联合拆解了一套基于 Runway 节点系统搭建的视觉生成工作流。短片直观演示了多节点串联如何控制画面风格与成片节奏。",
-      "videoUrl": "assets/previews/post-x-2127102020486418733.mp4",
-      "mentions": [
-        {
-          "type": "博主",
-          "label": "GAUTIER Pascal (4_)",
-          "url": "https://x.com/0xink_/status/2127102020486418733"
-        },
-        {
-          "type": "工具",
-          "label": "Runway",
-          "url": "https://runwayml.com/"
-        }
-      ]
-    },
-    {
-      "platform": "X",
-      "type": "Video",
-      "title": "用 Antigravity 打造沉浸式塔罗牌叙事网站",
-      "tags": [
-        "交互",
-        "AI 视觉"
-      ],
-      "intent": "交互动效",
-      "mediaType": "video",
-      "duration": "01:03",
-      "image": "assets/previews/post-x-2120230871181721905.jpg",
-      "source": "X · @soumyadesign",
-      "url": "https://x.com/soumyadesign/status/2120230871181721905",
-      "date": "2026-11-11",
-      "id": "post-x-2120230871181721905",
-      "summary_zh": "Soumya 演示用 Antigravity 构建的塔罗牌互动网站 the-arcana.ai.studio，串联塔罗历史、插画解读与在线抽三张牌体验。站点结合 Lyria 音效与 Nano Banana 牌面插画，并实现了逼真的布料物理和滚动粒子文字动效。",
-      "videoUrl": "assets/previews/post-x-2120230871181721905.mp4",
-      "mentions": [
-        {
-          "type": "网站",
-          "label": "the-arcana.ai.studio",
-          "url": "https://the-arcana.ai.studio/"
-        },
-        {
-          "type": "工具",
-          "label": "Lyria · Nano Banana",
-          "url": "https://x.com/soumyadesign/status/2120230871181721905"
-        }
-      ]
-    },
-    {
-      "platform": "X",
-      "type": "Video",
-      "title": "歸藏实测 Fable 5.2：输入文字生成实时流体水墨画",
-      "tags": [
-        "交互",
-        "AI 视觉"
-      ],
-      "intent": "创意编程",
-      "mediaType": "video",
-      "duration": "01:06",
-      "image": "assets/previews/post-x-2120085300185833878.jpg",
-      "source": "X · @op7418",
-      "url": "https://x.com/op7418/status/2120085300185833878",
-      "date": "2026-11-10",
-      "id": "post-x-2120085300185833878",
-      "summary_zh": "歸藏展示 Fable 5.2 自主构思的互动水墨画项目：在鼠标位置键入任意汉字，画面便会生成对应物象的实时流体水墨并伴随音效。场景中的物体与天气彼此动态交互，拖动鼠标还能直接感受墨迹流动。",
-      "videoUrl": "assets/previews/post-x-2120085300185833878.mp4"
-    },
-    {
       "platform": "GitHub",
       "type": "Release",
       "title": "Astro 7.4.14 修复字体回退与内容集合缓存",
@@ -357,6 +564,32 @@ window.SIGNAL_DEMO = {
       "date": "2026-12-02",
       "id": "post-9d4e61ebfea3",
       "summary_zh": "Framer 的演示从 SEO 检查讲到把新线索推送到 Slack，展示自动化与连接器如何处理网站日常事务。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "Grok Build for Business 发布：一句话编排多智能体团队",
+      "tags": [
+        "智能体",
+        "工作流"
+      ],
+      "intent": "智能体工作流",
+      "mediaType": "video",
+      "duration": "01:36",
+      "image": "assets/previews/post-x-2127520602160611524.jpg",
+      "source": "X · @chddaniel",
+      "url": "https://x.com/chddaniel/status/2127520602160611524",
+      "date": "2026-12-01",
+      "id": "post-x-2127520602160611524",
+      "summary_zh": "Daniel Ch 介绍 Grok Build for Business，输入创意后由 Shipper 在数秒内协调工程、设计、销售、营销与运营等多类智能体协作落地。系统支持自动上线发布、持续追踪各项结果并不断迭代优化。",
+      "videoUrl": "assets/previews/post-x-2127520602160611524.mp4",
+      "mentions": [
+        {
+          "type": "工具",
+          "label": "Grok Build",
+          "url": "https://x.com/chddaniel/status/2127520602160611524"
+        }
+      ]
     },
     {
       "platform": "GitHub",
@@ -413,6 +646,37 @@ window.SIGNAL_DEMO = {
       "date": "2026-12-01",
       "id": "post-97174fffe966",
       "summary_zh": "2.1.333 让本地 /code-review 遵循默认分支根目录的 REVIEW.md；同一工作流中也能单独停止某个运行中的 agent，让其他 agent 继续。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "Runway 节点系统实操：INK 视觉工作流拆解",
+      "tags": [
+        "AI 视觉",
+        "工作流"
+      ],
+      "intent": "AI 视觉",
+      "mediaType": "video",
+      "duration": "00:34",
+      "image": "assets/previews/post-x-2127102020486418733.jpg",
+      "source": "X · @0xink_",
+      "url": "https://x.com/0xink_/status/2127102020486418733",
+      "date": "2026-11-30",
+      "id": "post-x-2127102020486418733",
+      "summary_zh": "INK 与 GAUTIER Pascal（\"4_\"）联合拆解了一套基于 Runway 节点系统搭建的视觉生成工作流。短片直观演示了多节点串联如何控制画面风格与成片节奏。",
+      "videoUrl": "assets/previews/post-x-2127102020486418733.mp4",
+      "mentions": [
+        {
+          "type": "博主",
+          "label": "GAUTIER Pascal (4_)",
+          "url": "https://x.com/0xink_/status/2127102020486418733"
+        },
+        {
+          "type": "工具",
+          "label": "Runway",
+          "url": "https://runwayml.com/"
+        }
+      ]
     },
     {
       "platform": "X",
@@ -567,6 +831,56 @@ window.SIGNAL_DEMO = {
       "date": "2026-11-26",
       "id": "post-c883eec166fe",
       "summary_zh": "Tokyo Design Forum 宣布设计工具 Paper 成为第二届活动的官方赞助方。活动将于 2027 年 2 月 17–19 日在东京涩谷举行。"
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "用 Antigravity 打造沉浸式塔罗牌叙事网站",
+      "tags": [
+        "交互",
+        "AI 视觉"
+      ],
+      "intent": "交互动效",
+      "mediaType": "video",
+      "duration": "01:03",
+      "image": "assets/previews/post-x-2120230871181721905.jpg",
+      "source": "X · @soumyadesign",
+      "url": "https://x.com/soumyadesign/status/2120230871181721905",
+      "date": "2026-11-11",
+      "id": "post-x-2120230871181721905",
+      "summary_zh": "Soumya 演示用 Antigravity 构建的塔罗牌互动网站 the-arcana.ai.studio，串联塔罗历史、插画解读与在线抽三张牌体验。站点结合 Lyria 音效与 Nano Banana 牌面插画，并实现了逼真的布料物理和滚动粒子文字动效。",
+      "videoUrl": "assets/previews/post-x-2120230871181721905.mp4",
+      "mentions": [
+        {
+          "type": "网站",
+          "label": "the-arcana.ai.studio",
+          "url": "https://the-arcana.ai.studio/"
+        },
+        {
+          "type": "工具",
+          "label": "Lyria · Nano Banana",
+          "url": "https://x.com/soumyadesign/status/2120230871181721905"
+        }
+      ]
+    },
+    {
+      "platform": "X",
+      "type": "Video",
+      "title": "歸藏实测 Fable 5.2：输入文字生成实时流体水墨画",
+      "tags": [
+        "交互",
+        "AI 视觉"
+      ],
+      "intent": "创意编程",
+      "mediaType": "video",
+      "duration": "01:06",
+      "image": "assets/previews/post-x-2120085300185833878.jpg",
+      "source": "X · @op7418",
+      "url": "https://x.com/op7418/status/2120085300185833878",
+      "date": "2026-11-10",
+      "id": "post-x-2120085300185833878",
+      "summary_zh": "歸藏展示 Fable 5.2 自主构思的互动水墨画项目：在鼠标位置键入任意汉字，画面便会生成对应物象的实时流体水墨并伴随音效。场景中的物体与天气彼此动态交互，拖动鼠标还能直接感受墨迹流动。",
+      "videoUrl": "assets/previews/post-x-2120085300185833878.mp4"
     }
   ]
 };

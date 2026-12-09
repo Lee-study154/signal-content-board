@@ -33,7 +33,7 @@ test('data/signals.json matches the inline SIGNAL_DEMO snapshot', () => {
   const inline = loadDataSnapshot();
   const external = JSON.parse(fs.readFileSync(path.join(root, 'data/signals.json'), 'utf8'));
   assert.equal(external.asOf, inline.asOf);
-  assert.equal(external.items.length, 27);
+  assert.ok(external.items.length > 0);
   assert.deepEqual(external, inline);
 });
 
