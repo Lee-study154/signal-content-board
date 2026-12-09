@@ -182,10 +182,12 @@ html[data-theme="dark"] .nav-scroll-progress { --nav-fill:#b0b0b0; }
 /* The workspace identity stays in the header across both rail states. */
 .workspace-bar .workspace-home { display:inline-flex; align-items:center; gap:9px; }
 .workspace-home strong { font-size:clamp(20px,1.65vw,25px); font-weight:650; line-height:1.1; letter-spacing:-.035em; }
-.rail-heading #title { margin:0; padding-left:5px; font-size:19px; font-weight:700; line-height:1.2; letter-spacing:-.03em; cursor:default; }
-.signal-wordmark { display:inline-flex; align-items:baseline; white-space:nowrap; }
-.signal-bang { display:inline-block; height:.71em; width:auto; margin:0 .045em 0 .03em; color:#ef4444; vertical-align:baseline; transform-origin:50% 50%; transition:transform 380ms cubic-bezier(.22,1,.36,1); }
-.rail-heading #title:is(:hover,:focus,:focus-visible) .signal-bang { transform:rotate(180deg); }
+.rail-heading #title { margin:0; padding-left:5px; font-size:19px; font-weight:600; line-height:1.2; letter-spacing:-.025em; }
+.signal-roll { display:grid; overflow:hidden; height:1.2em; line-height:1.2; }
+.signal-roll > span { grid-area:1 / 1; transition:transform 380ms var(--shell-ease); }
+.signal-roll > span:last-child { transform:translateY(110%); }
+.rail-heading #title:is(:hover,:focus) .signal-roll > span:first-child { transform:translateY(-110%); }
+.rail-heading #title:is(:hover,:focus) .signal-roll > span:last-child { transform:translateY(0); }
 .rail-collapsed .rail-heading #title { display:none; }
 .rail-heading .rail-toggle { width:36px; height:36px; border:0; background:transparent; isolation:isolate; }
 .rail-toggle::before { content:""; position:absolute; z-index:-1; inset:7px 3px; border-radius:999px; border:1px solid color-mix(in srgb,currentColor 27%,transparent); background:color-mix(in srgb,currentColor 9%,transparent); }
@@ -210,6 +212,7 @@ html[data-theme="dark"] .nav-scroll-progress { --nav-fill:#b0b0b0; }
   .workspace-home strong { font-size:18px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .signal-bang { transition:none; }
-  .rail-heading #title:is(:hover,:focus,:focus-visible) .signal-bang { transform:none; }
+  .signal-roll > span { transition:none; }
+  .rail-heading #title:is(:hover,:focus) .signal-roll > span:first-child { transform:none; }
+  .rail-heading #title:is(:hover,:focus) .signal-roll > span:last-child { transform:translateY(110%); }
 }

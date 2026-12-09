@@ -35,16 +35,9 @@ html[data-theme="dark"] #signal-intro {
 }
 #signal-intro .intro-label {
   font-size: clamp(39px, 4.6vw, 56px);
-  font-weight: 700;
-  letter-spacing: -.055em;
+  font-weight: 660;
+  letter-spacing: -.065em;
   line-height: .98;
-}
-#signal-intro .intro-label .signal-bang {
-  transform: rotate(180deg);
-  transition: transform 380ms cubic-bezier(.22,1,.36,1);
-}
-#signal-intro[data-complete] .intro-label .signal-bang {
-  transform: rotate(0deg);
 }
 #intro-percent {
   font: 500 12px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
