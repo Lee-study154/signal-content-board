@@ -40,11 +40,19 @@ html[data-theme="dark"] #signal-intro {
   line-height: .98;
 }
 #signal-intro .intro-label .signal-bang {
-  transform: rotate(180deg);
-  transition: transform 380ms cubic-bezier(.22,1,.36,1);
+  color: var(--intro-ink);
+  transform: rotate(180deg) scale(1);
+  transition: transform 460ms cubic-bezier(.34,1.56,.64,1), color 260ms ease-out;
 }
-#signal-intro[data-complete] .intro-label .signal-bang {
-  transform: rotate(0deg);
+#signal-intro[data-ignited] .intro-label .signal-bang {
+  color: #ef4444;
+  transform: rotate(0deg) scale(1);
+  animation: signal-bang-ignite 520ms cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes signal-bang-ignite {
+  0% { transform: rotate(180deg) scale(1); color: var(--intro-ink); }
+  55% { transform: rotate(-10deg) scale(1.12); color: #ef4444; }
+  100% { transform: rotate(0deg) scale(1); color: #ef4444; }
 }
 #intro-percent {
   font: 500 12px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;

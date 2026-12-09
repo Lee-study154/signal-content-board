@@ -16,7 +16,7 @@
   let frame;
   let revealTimer;
   // Release the workspace even if other startup scripts or frames stall.
-  const deadline = setTimeout(finish, 2600);
+  const deadline = setTimeout(finish, 2900);
 
   function finish() {
     if (!root.hasAttribute('data-signal-intro')) return;
@@ -71,11 +71,15 @@
       percent.textContent = value + '%';
       track.setAttribute('aria-valuenow', String(value));
       curtain.style.setProperty('--intro-fill', String(value / 100));
+      if (value >= 56 && !curtain.hasAttribute('data-ignited')) {
+        curtain.dataset.ignited = '';
+      }
       if (t < 1) {
         frame = requestAnimationFrame(advance);
       } else {
+        curtain.dataset.ignited = '';
         curtain.dataset.complete = '';
-        revealTimer = setTimeout(() => { curtain.dataset.revealing = ''; }, 90);
+        revealTimer = setTimeout(() => { curtain.dataset.revealing = ''; }, 240);
       }
     }
     frame = requestAnimationFrame(advance);

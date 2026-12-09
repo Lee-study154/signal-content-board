@@ -88,7 +88,8 @@
           "type": "工具",
           "label": "Antigravity"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-x-2130405009238139291.mp4"
     },
     {
       "id": "post-dy-7717257247109254451",
@@ -114,7 +115,8 @@
           "label": "Skills.sh",
           "url": "https://skills.sh"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-dy-7717257247109254451.mp4"
     },
     {
       "id": "post-dy-7716837968698232099",
@@ -145,7 +147,8 @@
           "type": "工具",
           "label": "Fable 5.2"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-dy-7716837968698232099.mp4"
     },
     {
       "id": "post-dy-7716623770789645609",
@@ -221,7 +224,8 @@
           "label": "@richardzphotoz",
           "url": "https://x.com/richardzphotoz"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-x-2129646924685094928.mp4"
     },
     {
       "id": "post-dy-7716189472659918095",
@@ -262,7 +266,8 @@
           "label": "Three.js",
           "url": "https://github.com/mrdoob/three.js"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-dy-7716189472659918095.mp4"
     },
     {
       "id": "post-x-2129319997876961320",
@@ -304,7 +309,8 @@
           "label": "Blender MCP",
           "url": "https://github.com/ahujasid/blender-mcp"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-x-2129319997876961320.mp4"
     },
     {
       "id": "post-dy-7715800220319156841",
@@ -334,7 +340,8 @@
           "type": "工具",
           "label": "FFmpeg"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-dy-7715800220319156841.mp4"
     },
     {
       "platform": "X",
@@ -428,7 +435,8 @@
           "type": "工具",
           "label": "Rust Cinema Engine"
         }
-      ]
+      ],
+      "videoUrl": "assets/previews/post-x-2128526223823536185.mp4"
     },
     {
       "platform": "Douyin",
