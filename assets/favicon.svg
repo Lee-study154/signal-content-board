@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bar { fill: #121215; }
+    @media (prefers-color-scheme: dark) {
+      .bar { fill: #f5f5f7; }
+    }
+  </style>
+  <g transform="translate(16 16) skewX(-13) translate(-16 -16)">
+    <rect class="bar" x="6.7" y="10.8" width="4.6" height="10.4" rx="2.3"/>
+    <rect class="bar" x="13.7" y="4" width="4.6" height="24" rx="2.3"/>
+    <rect class="bar" x="20.7" y="7.8" width="4.6" height="16.4" rx="2.3"/>
+  </g>
+</svg>
